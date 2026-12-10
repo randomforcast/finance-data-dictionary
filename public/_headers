@@ -4,3 +4,9 @@
   X-Frame-Options: SAMEORIGIN
 /*.json
   Cache-Control: public, max-age=600
+/data.json
+  Access-Control-Allow-Origin: *
+/reports.json
+  Access-Control-Allow-Origin: *
+/release/*
+  Access-Control-Allow-Origin: *
