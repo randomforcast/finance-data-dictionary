@@ -128,7 +128,11 @@ export async function onRequest({ request, env, params }) {
 
   // ---- owner only
   if (path.startsWith("admin/")) {
-    if (!isAdmin(request, env)) return J({ error: "auth" }, 401);
+    // Brute-force guard: at most 10 wrong passwords per visitor per day.
+    const ip = await ipHash(request, env), day = new Date().toISOString().slice(0, 10);
+    const f = await db.prepare("SELECT n FROM hits WHERE ip=? AND kind='adminfail' AND day=?").bind(ip, day).first();
+    if (f && f.n >= 10) return J({ error: "rate" }, 429);
+    if (!isAdmin(request, env)) { await allow(db, ip, "adminfail", 10); return J({ error: "auth" }, 401); }
     const act = path.slice(6);
     if (act === "queue" && !post) {
       const old = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
