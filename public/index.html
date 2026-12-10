@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance Research Data Dictionary</title>
+<meta name="description" content="A searchable bilingual (English/Chinese) index of free academic finance data and reports: professor data libraries, journal replication packages and official statistics from the top ten markets, plus an AI topic. Each entry lists concrete files and variables, coverage, source papers, identifiers, pitfalls and research uses. Plain catalogue layout with a scrolling conference deadline band, like a library finding aid.">
+<style>
+/* VOICE  a reference catalogue, plain and dense, like a library finding aid
+   IDEA   a data dictionary: one line per dataset, open it to read the full card
+   PICTURE the list itself with search and filters on top; no decoration (user asked for plain)
+   COLOUR white / near-black ink, one sober blue for links and state; the ticker is a thin grey band
+   TYPE   system sans with Noto Sans SC fallback
+   LAYOUT top tabs (Data / Reports / ...), sidebar of topics + list on laptop; on phone filters stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#e7e9ee);--mute:light-dark(#5b6170,#a0a6b4);--line:light-dark(#e3e5ea,#2a2e36);--soft:light-dark(#f5f6f8,#1a1d22);--blue:light-dark(#1f56c4,#7aa7ff);--warn:light-dark(#9a5b00,#e0a84e);--ok:light-dark(#1d7a3a,#6fcf8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.tick{background:var(--soft);border-bottom:1px solid var(--line);font-size:13px;display:flex;align-items:center;gap:10px;padding:0 max(4vw,16px);height:32px;overflow:hidden}
+.tick b{font-weight:600;white-space:nowrap;color:var(--mute)}
+.tw{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.tt{display:inline-flex;gap:36px;white-space:nowrap;animation:scroll 60s linear infinite;padding-left:100%}
+.tick:hover .tt,.tt:focus-within{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.tt{animation:none;padding-left:0}.tw{overflow-x:auto}}
+.tt a{color:var(--ink)}.tt .d{color:var(--warn);font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line);padding:14px max(4vw,16px) 0;background:var(--bg)}
+.hrow{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;max-width:1260px;margin:0 auto}
+h1{font-size:21px;margin:0;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:13px}
+.sp{flex:1}
+.lang{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer;min-height:32px}
+.sbox{max-width:1260px;margin:10px auto 0;display:flex;gap:8px}
+#q{flex:1;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+#q:focus,button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.tabs{max-width:1260px;margin:8px auto 0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:8px 11px;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap;font-size:14px}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--blue);font-weight:600}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;max-width:1260px;margin:0 auto;padding:18px max(4vw,16px) 60px}
+.wrap.full{grid-template-columns:minmax(0,1fr)}.wrap.full nav{display:none}
+nav{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow-y:auto}
+.grp{margin:0 0 6px}.grp>summary{cursor:pointer;list-style:none;font-size:12px;color:var(--mute);font-weight:600;margin:12px 0 4px;text-transform:uppercase;letter-spacing:.04em;padding:4px 8px;border-radius:5px;min-height:28px;display:flex;justify-content:space-between;align-items:center}.grp>summary::-webkit-details-marker{display:none}.grp>summary::after{content:"−";font-size:14px}.grp:not([open])>summary::after{content:"+"}.grp>summary:hover{background:var(--soft)}
+nav h3{font-size:12px;color:var(--mute);font-weight:600;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border-radius:5px;color:var(--ink);font-size:14px}
+nav a span{color:var(--mute);font-variant-numeric:tabular-nums}
+nav a.on{background:var(--soft);color:var(--blue);font-weight:600}
+.flt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.flt label{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}
+select{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:34px}
+.meta{color:var(--mute);font-size:13px;margin:0 0 10px}
+h2{font-size:18px;margin:0 0 8px}
+h4{font-size:15px;margin:18px 0 6px}
+.row{border-top:1px solid var(--line);scroll-margin-top:12px}
+.row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;width:100%;padding:10px 4px;cursor:pointer}
+.row>button:hover .nm{color:var(--blue)}
+.nm{font-weight:600}
+.pv{grid-column:1/-1;color:var(--mute);font-size:13.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.tg{font-size:12px;color:var(--mute);text-align:right}
+.b{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:4px;color:var(--mute);white-space:nowrap}
+.b.c{color:var(--warn);border-color:currentColor}.b.n{color:var(--ok);border-color:currentColor}
+.card{padding:4px 4px 18px}
+.card dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 14px;margin:0}
+.card dt{color:var(--mute);font-size:13px;padding-top:1px}
+.card dd{margin:0}.card ul{margin:0;padding-left:18px}
+pre{background:var(--soft);padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;margin:0;white-space:pre}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{font:inherit;font-size:13px;padding:6px 12px;min-height:36px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--blue)}.btn.on{border-color:var(--blue);color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.chip{display:inline-block;font-size:12.5px;padding:1px 8px;margin:2px 4px 2px 0;border:1px solid var(--line);border-radius:12px;color:var(--ink);cursor:pointer;background:none;font-family:inherit}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.cm{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.cm p{margin:4px 0;font-size:13.5px}small{color:var(--mute)}
+textarea,input.f{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+textarea{min-height:64px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mute);font-size:13px}
+.scroll{overflow-x:auto}
+.note{background:var(--soft);border-radius:6px;padding:10px 14px;font-size:13.5px;margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.box{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.box h4{margin:0 0 6px}.box ol{margin:0;padding-left:20px;font-size:14px}
+.form{display:grid;gap:10px;max-width:720px}.form label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.err{color:var(--warn);font-size:13px}.okm{color:var(--ok);font-size:13px}
+mark{background:light-dark(#fff1a8,#5a4b00);color:inherit}
+.empty{color:var(--mute);padding:24px 0}
+footer{max-width:1260px;margin:0 auto;padding:16px max(4vw,16px) 40px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line)}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:12px}nav{display:none}.flt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.flt label{display:grid;gap:2px}.flt select{width:100%}h1{font-size:19px}.sub{font-size:12px;width:100%}.tick{padding:0 12px}.box ol{padding-left:18px}.card dl{grid-template-columns:minmax(0,1fr)}.card dt{padding-top:6px}.tg{text-align:left;grid-column:1/-1}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}}
+</style>
+</head>
+<body>
+<div class="tick" id="tick" aria-label="Conference deadlines"><b id="tickL">Deadlines</b><div class="tw"><div class="tt" id="tt"></div></div><a href="#deadlines" id="tickAll" style="white-space:nowrap;font-size:12.5px">All</a></div>
+<header>
+ <div class="hrow"><h1 id="h1">Finance Research Data Dictionary</h1><span class="sub" id="tag"></span><span class="sp"></span><button class="lang" id="lang" aria-label="Switch language">中文</button></div>
+ <div class="sbox"><input id="q" type="search" autocomplete="off"></div>
+ <div class="tabs" id="tabs"></div>
+</header>
+<div class="wrap" id="wrap">
+ <nav id="nav"></nav>
+ <main id="main"><p class="empty">Loading…</p></main>
+</div>
+<footer id="foot"></footer>
+<script>
+{
+let D=null,R=null,RT=[],openR=null,db=null,isOwner=false,reports=[],recentCm=[],adminTok=localStorage.getItem("sfdh-admin")||"",prefs={watch:[],seen:""},openId=null,comments={},cmUnsub=null,approved=[],queue=[],decisions={},mySubs=[];
+let L=localStorage.getItem("sfdh-lang")||"en";
+const F={cat:"",country:"",tag:"",sort:"score",rt:"",yr:"",ry:""};
+const YB=[["a",0,1900,"1900 年及以前","1900 or earlier"],["b",1901,1949,"1901–1949","1901–1949"],["c",1950,1979,"1950–1979","1950–1979"],["d",1980,1999,"1980–1999","1980–1999"],["e",2000,2009,"2000–2009","2000–2009"],["f",2010,2100,"2010 年及以后","2010 or later"],["x",-1,-1,"不定/截面","Varies / cross-section"]];
+const inYB=(e,k)=>{const b=YB.find(b=>b[0]===k);if(!b)return true;if(k==="x")return e.start==null;return e.start!=null&&e.start>=b[1]&&e.start<=b[2]};
+const ryear=r=>(r.date||"").slice(0,4);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||"")||/^http:\/\//.test(u||"")?u:"#";
+const zh=()=>L==="zh";
+const T=(z,e)=>zh()?z:e;
+const P=(a)=>Array.isArray(a)?(zh()?a[0]:a[1]):a;
+const hl=(t,q)=>{t=esc(t);if(!q)return t;const k=esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return t.replace(new RegExp(k,"gi"),m=>"<mark>"+m+"</mark>")};
+const U={
+ tag:["免费、可靠的学术金融数据与报告索引 · 只收录链接，不转存数据","Free, reliable academic finance data and reports · links only, nothing rehosted"],
+ q:["搜索数据集、作者、论文、变量（如 动量、PERMNO、EPU、日本国债、AI）","Search datasets, authors, papers, variables (e.g. momentum, PERMNO, EPU, JGB, AI)"],
+ data:["数据","Data"],reports:["报告","Reports"],ai:["人工智能","AI"],starter:["入门路径","Starter paths"],factors:["因子对比","Factor comparison"],vars:["按变量反查","Variable lookup"],journals:["期刊复制包","Replication packages"],more:["更多","More"],
+ pit:["数据陷阱","Pitfalls"],freealt:["免费替代","Free alternatives"],deadlines:["会议截止日期","Conference deadlines"],submit:["提交数据","Submit data"],queue:["审核队列","Moderation queue"],watch:["我的关注","My watchlist"],changes:["更新日志","Changelog"],about:["关于与免责","About & disclaimer"],
+ topics:["研究主题","Topics"],browse:["浏览","Browse"],all:["全部","All"],country:["国家/市场","Country/market"],sort:["排序","Sort"],tagf:["标签","Tag"],
+ sScore:["影响力与可用性","Influence & usability"],sName:["名称","Name"],sNew:["最新收录","Newest"],
+ teach:["适合教学","Good for teaching"],fa:["可替代付费库","Replaces paid data"],nf:["非金融数据","Non-finance data"],community:["社区提交","Community"],
+ newm:["本月新增","New this month"],
+};
+const u=k=>P(U[k]);
+const COL=JSON.parse(localStorage.getItem("sfdh-col")||"{}");
+const grp=(k,t,h)=>`<details class="grp" data-g="${k}" ${COL[k]?"":"open"}><summary>${esc(t)}</summary>${h}</details>`;
+const cat=id=>{const c=(D.cats.find(c=>c[0]===id));return c?(zh()?c[1]:c[2]):id};
+const cname=id=>{const c=D.countries.find(c=>c[0]===id);return c?(zh()?c[1]:c[2]):id};
+const pitName=id=>{const p=D.pits.find(p=>p[0]===id);return p?(zh()?p[1]:p[2]):id};
+const byId=id=>D.entries.find(e=>e.id===id);
+const nm=e=>e.community?e.name:(zh()?e.zh.name:e.en.name);
+
+Promise.all([fetch("data.json").then(r=>r.json()),fetch("reports.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,r])=>{D=j;if(r&&r.entries){R=r.entries;RT=r.topics||[];(r.countries||[]).forEach(c=>{if(!D.countries.some(x=>x[0]===c[0]))D.countries.push(c)})}applyLang();initDb()}).catch(()=>{$("#main").innerHTML='<p class="empty">Failed to load the catalogue. Please reload.</p>'});
+
+function applyLang(){
+ document.documentElement.lang=zh()?"zh-CN":"en";$("#h1").textContent=T("金融研究数据索引","Finance Research Data Dictionary");document.title=T("金融研究数据索引","Finance Research Data Dictionary");$("#lang").textContent=zh()?"English":"中文";
+ $("#tag").textContent=u("tag");$("#q").placeholder=u("q");$("#q").setAttribute("aria-label",u("q"));
+ $("#tickL").textContent=u("deadlines");$("#tickAll").textContent=T("全部 →","All →");
+ $("#foot").innerHTML=esc(T("本站是学术索引，只提供外部链接与说明，不存储、不转载任何数据，也不对链接内容负责。数据版权与使用条款以原始来源为准。","This site is an academic index. It only links to and describes external sources; it stores no data and is not responsible for linked content. Copyright and terms belong to the original sources."))+` · ${esc(T("更新于","Updated"))} ${esc(D.updated)} · <a href="#about">${esc(u("about"))}</a>`;
+ ticker();route();
+}
+$("#lang").onclick=()=>{L=zh()?"en":"zh";localStorage.setItem("sfdh-lang",L);applyLang()};
+
+function ticker(){
+ const today=new Date().toISOString().slice(0,10);
+ const ds=D.deadlines.filter(d=>!d[1]||d[1]>=today).sort((a,b)=>(a[1]||"9")<(b[1]||"9")?-1:1);
+ $("#tt").innerHTML=ds.map(d=>`<span><a href="${esc(safeUrl(d[4]))}" target="_blank" rel="noopener">${esc(d[0])}</a> · ${d[1]?`<span class="d">${esc(d[1])}</span> `:""}${esc(zh()?d[2]:d[3])}</span>`).join("");
+}
+function view(){return location.hash.slice(1)||"data"}
+const TABS=["data","reports","ai","starter","factors","vars","journals","pit","freealt","deadlines","submit","watch","changes","about"];
+function tabs(){
+ const v=view().split("/")[0],t=TABS.concat(isOwner?["queue"]:[]);
+ $("#tabs").innerHTML=t.map(k=>`<a href="#${k}" class="${v===k?"on":""}">${esc(u(k))}${k==="queue"&&pending().length?` (${pending().length})`:""}</a>`).join("");
+}
+function allEntries(){return D.entries.concat(approved)}
+function nav(list){
+ const n=f=>list.filter(f).length,on=(k,v)=>F[k]===v?"on":"";
+ const A=(k,v,t,c)=>`<a href="#data" data-f="${k}" data-v="${esc(v)}" class="${on(k,v)}">${esc(t)}<span>${c}</span></a>`;
+ const cs=D.countries.filter(c=>n(e=>e.countries.includes(c[0])));
+ $("#nav").innerHTML=grp("topics",u("topics"),A("cat","",u("all"),list.length)+D.cats.map(c=>A("cat",c[0],zh()?c[1]:c[2],n(e=>inCat(e,c[0])))).join(""))+grp("country",u("country"),A("country","",u("all"),list.length)+cs.map(c=>A("country",c[0],zh()?c[1]:c[2],n(e=>e.countries.includes(c[0])))).join(""))+grp("yr",T("数据起始年份","Coverage starts"),A("yr","",u("all"),list.length)+YB.map(b=>A("yr",b[0],zh()?b[3]:b[4],n(e=>inYB(e,b[0])))).join(""));
+  `<h3>${esc(u("country"))}</h3>`+A("country","",u("all"),list.length)+cs.map(c=>A("country",c[0],zh()?c[1]:c[2],n(e=>e.countries.includes(c[0])))).join("")+`<h3>${esc(T("数据起始年份","Coverage starts"))}</h3>`+A("yr","",u("all"),list.length)+YB.map(b=>A("yr",b[0],zh()?b[3]:b[4],n(e=>inYB(e,b[0])))).join("");
+}
+function inCat(e,c){return e.cat===c||(c==="china"&&e.countries.includes("CN")&&e.cat!=="china")||(c==="ai"&&e.ai)}
+function text(e){if(e.community)return [e.name,e.desc,e.paper,e.author,e.url].join(" ");const a=[e.zh,e.en].map(x=>[x.name,x.what,(x.files||[]).join(" "),(x.uses||[]).join(" "),x.ids,x.cov].join(" ")).join(" ");return [a,e.papers,e.prov,e.url,e.vars.flat().join(" "),e.countries.map(cname).join(" "),cat(e.cat)].join(" ")}
+const match=(e,q)=>!q||text(e).toLowerCase().includes(q.toLowerCase());
+function filtered(q){
+ let l=allEntries().filter(e=>(!F.cat||inCat(e,F.cat))&&(!F.country||e.countries.includes(F.country))&&match(e,q));
+ if(F.yr)l=l.filter(e=>inYB(e,F.yr));if(F.tag==="teach")l=l.filter(e=>e.teach);if(F.tag==="freealt")l=l.filter(e=>e.freealt);if(F.tag==="nonfin")l=l.filter(e=>e.nonfin);if(F.tag==="community")l=l.filter(e=>e.community);
+ if(F.tag&&F.tag.startsWith("pit-"))l=l.filter(e=>(e.pit||[]).includes(F.tag.slice(4)));
+ if(F.sort==="name")l=l.slice().sort((a,b)=>nm(a).localeCompare(nm(b),zh()?"zh":"en"));
+ else if(F.sort==="new")l=l.slice().sort((a,b)=>(b.batch||0)-(a.batch||0)||b.score-a.score);
+ else l=l.slice().sort((a,b)=>b.score-a.score);
+ return l;
+}
+function route(){
+ if(!D)return;tabs();const v=view(),q=$("#q").value.trim(),w=$("#wrap");
+ const full=v!=="data"&&v!=="reports";w.classList.toggle("full",full&&!(v==="reports"&&!R));
+ if(v==="data")nav(allEntries());if(v==="reports"&&R)rnav();
+ const map={reports:renderReports,ai:renderAI,starter:renderStarter,factors:renderFactors,vars:renderVars,journals:renderJournals,pit:renderPits,freealt:renderFreeAlt,deadlines:renderDeadlines,submit:renderSubmit,queue:renderQueue,watch:renderWatch,changes:renderChanges,about:renderAbout};
+ if(map[v])return map[v](q);
+ renderData(q);
+}
+function filtersBar(){
+ const o=(v,t,s)=>`<option value="${esc(v)}" ${s===v?"selected":""}>${esc(t)}</option>`;
+ return `<div class="flt"><label>${esc(u("topics"))} <select data-sel="cat">${o("",u("all"),F.cat)}${D.cats.map(c=>o(c[0],zh()?c[1]:c[2],F.cat)).join("")}</select></label><label>${esc(u("sort"))} <select data-sel="sort">${o("score",u("sScore"),F.sort)}${o("name",u("sName"),F.sort)}${o("new",u("sNew"),F.sort)}</select></label>
+ <label>${esc(u("country"))} <select data-sel="country">${o("",u("all"),F.country)}${D.countries.map(c=>o(c[0],zh()?c[1]:c[2],F.country)).join("")}</select></label>
+ <label>${esc(T("数据起始年份","Coverage starts"))} <select data-sel="yr">${o("",u("all"),F.yr)}${YB.map(b=>o(b[0],zh()?b[3]:b[4],F.yr)).join("")}</select></label><label>${esc(u("tagf"))} <select data-sel="tag">${o("",u("all"),F.tag)}${o("teach",u("teach"),F.tag)}${o("freealt",u("fa"),F.tag)}${o("nonfin",u("nf"),F.tag)}${o("community",u("community"),F.tag)}${D.pits.map(p=>o("pit-"+p[0],T("陷阱：","Pitfall: ")+(zh()?p[1]:p[2]),F.tag)).join("")}</select></label></div>`;
+}
+function renderData(q){
+ const list=filtered(q),home=!q&&!F.cat&&!F.country&&!F.tag;
+ let h="";
+ if(home){const nw=D.entries.filter(e=>e.batch===3).sort((a,b)=>b.score-a.score);
+  h+=`<div class="note"><b>${esc(u("newm"))}</b> (${nw.length}) · ${nw.slice(0,14).map(e=>`<a href="#data" data-goto="${e.id}">${esc(nm(e))}</a>`).join(" · ")}${nw.length>14?` · <a href="#data" data-f="sort" data-v="new">${esc(T("查看全部","see all"))}</a>`:""}</div>`}
+ h+=filtersBar();
+ h+=`<p class="meta">${list.length} ${esc(T("条","entries"))}${F.cat?" · "+esc(cat(F.cat)):""}${F.country?" · "+esc(cname(F.country)):""}${F.yr?" · "+esc(T("起始 ","starts ")+(zh()?YB.find(b=>b[0]===F.yr)[3]:YB.find(b=>b[0]===F.yr)[4])):""}${q?` · “${esc(q)}”`:""}${F.sort==="score"?" · "+esc(T("按数据/论文/作者影响力与可用性排序","sorted by influence of data/paper/author and usability")):""}</p>`;
+ if(F.cat==="china")h+=`<div class="note">${esc(T("包含中国专门数据源与覆盖中国的国际数据。CSMAR、Wind、CNRDS 等订阅库不收录。","Includes China-specific sources and international data covering China. Subscription databases such as CSMAR, Wind and CNRDS are not listed."))}</div>`;
+ $("#main").innerHTML=h+(list.length?list.map(e=>row(e,q)).join(""):`<p class="empty">${esc(T("没有匹配的条目。换个关键词，或试试“按变量反查”。","No matches. Try another keyword or the variable lookup."))}</p>`);
+}
+function updated(e){return prefs.watch.includes(e.id)&&D.changes.some(c=>c[3]===e.id&&c[0]>(prefs.seen||""))}
+function badges(e){
+ let b="";if(e.community)b+=`<span class="b c">${esc(u("community"))}</span>`;if(e.batch===3)b+=`<span class="b n">${esc(T("新","New"))}</span>`;
+ if(e.teach)b+=`<span class="b">${esc(T("教学","Teaching"))}</span>`;if(e.freealt)b+=`<span class="b">${esc(T("免费替代","Free alt"))}</span>`;if(e.ai&&e.cat!=="ai")b+=`<span class="b">AI</span>`;
+ if(updated(e))b+=`<span class="b c">${esc(T("有更新","Updated"))}</span>`;return b;
+}
+function row(e,q){
+ const o=openId===e.id,x=e.community?null:(zh()?e.zh:e.en);
+ const cs=e.countries.slice(0,4).map(cname).join(", ")+(e.countries.length>4?" +"+(e.countries.length-4):"");
+ return `<div class="row" id="r-${esc(e.id)}"><button aria-expanded="${o}" data-id="${esc(e.id)}"><span class="nm">${hl(nm(e),q)}</span><span class="tg">${esc(cat(e.cat))} · ${esc(cs)}${badges(e)}</span><span class="pv">${hl(e.community?e.desc:x.what,q)}</span></button>${o?(e.community?ccard(e):card(e)):""}</div>`;
+}
+const li=a=>a&&a.length?"<ul>"+a.map(s=>"<li>"+esc(s)+"</li>").join("")+"</ul>":"";
+function card(e){
+ const x=zh()?e.zh:e.en,Fd=(k,v)=>v&&v!=="—"?`<dt>${esc(k)}</dt><dd>${v}</dd>`:"",w=prefs.watch.includes(e.id);
+ const rel=R?R.filter(r=>(r.datasets||[]).some(d=>d.id===e.id)):[];
+ return `<div class="card"><dl>
+ ${Fd(T("链接","Link"),`<a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${esc(e.url)}</a> <small>· ${esc(P(e.check))}</small>`)}
+ ${Fd(T("提供者","Provider"),esc(e.prov))}${Fd(T("是什么","What it is"),esc(x.what))}
+ ${Fd(T("具体文件/变量","Files and variables"),li(x.files))}${Fd(T("研究用途","Research uses"),li(x.uses))}
+ ${Fd(T("覆盖期","Coverage"),esc(x.cov))}${Fd(T("频率","Frequency"),esc(x.freq))}${Fd(T("格式","Format"),esc(x.fmt))}
+ ${Fd(T("国家/市场","Countries"),esc(e.countries.map(cname).join(", ")))}
+ ${Fd(T("来源论文","Source papers"),esc(e.papers))}${Fd(T("标识与合并","Identifiers and merging"),esc(x.ids))}${Fd(T("版本提示","Version notes"),esc(x.ver)+` <small>${esc(T("建议保存下载日期与原始文件。","Keep the download date and the raw file."))}</small>`)}
+ ${Fd(T("引用与条款","Citation and terms"),esc(x.cite))}
+ ${e.pit&&e.pit.length?Fd(T("注意陷阱","Pitfalls"),e.pit.map(p=>`<a href="#pit">${esc(pitName(p))}</a>`).join(", ")):""}
+ ${e.freealt?Fd(T("可替代","Free alternative to"),esc(P(e.freealt))):""}
+ ${Fd(T("相关变量","Related variables"),e.vars.map(v=>`<button class="chip" data-var="${esc(P(v))}">${esc(P(v))}</button>`).join(""))}
+ ${rel.length?Fd(T("使用该数据的报告","Reports using it"),rel.map(r=>`<a href="#reports" data-rgoto="${esc(r.id)}">${esc(zh()?r.zh.name:r.en.name)}</a> <small>· ${esc(r.prov)} ${esc(r.date)}</small>`).join("<br>")):""}
+ ${e.snip?Fd(T("读取代码","Loading code"),`<pre>${esc(e.snip)}</pre>`):""}
+ </dl>
+ <div class="acts"><button class="btn" data-copy="${e.id}">${esc(T("复制条目信息","Copy entry"))}</button><button class="btn ${w?"on":""}" data-watch="${e.id}">${esc(w?T("已关注","Watching"):T("关注更新","Watch"))}</button><button class="btn" data-broken="${e.id}">${esc(T("报告链接失效/问题","Report broken link or problem"))}</button></div>
+ <div class="cm" id="cm-${e.id}">${cmHtml(e.id)}</div></div>`;
+}
+function ccard(e){
+ const Fd=(k,v)=>v?`<dt>${esc(k)}</dt><dd>${v}</dd>`:"";
+ return `<div class="card"><div class="note">${esc(T("社区提交，已经站长审核链接，但内容由提交者负责。","Community submission. The owner reviewed the link, but the submitter is responsible for its content."))}</div><dl>
+ ${Fd(T("链接","Link"),`<a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener nofollow ugc">${esc(e.url)}</a>`)}${Fd(T("说明","Description"),esc(e.desc))}${Fd(T("具体文件/变量","Files and variables"),esc(e.files))}
+ ${Fd(T("来源论文","Source paper"),esc(e.paper))}${Fd(T("作者/维护者","Author/maintainer"),esc(e.author))}${Fd(T("国家/市场","Countries"),esc(e.countries.map(cname).join(", ")))}</dl>
+ <div class="acts"><button class="btn" data-broken="${esc(e.id)}">${esc(T("举报","Report"))}</button></div><div class="cm" id="cm-${esc(e.id)}">${cmHtml(e.id)}</div></div>`;
+}
+function cmHtml(id){
+ if(!db)return `<small>${esc(T("讨论区暂时不可用。","Discussion is unavailable right now."))}</small>`;
+ const Lc=comments[id]||[];
+ return `<small>${esc(T("讨论与使用经验","Discussion and usage notes"))} (${Lc.length})</small>`+Lc.map(c=>`<p>${esc(c.t)} <small>· ${esc(c.name||T("读者","Reader"))} · ${esc((c.ts||"").slice(0,10))}</small></p>`).join("")+`<input class="f" id="nm-${esc(id)}" maxlength="40" placeholder="${esc(T("署名（可选）","Name (optional)"))}" style="margin:4px 0;max-width:260px"><input id="hp-${esc(id)}" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><textarea id="ta-${esc(id)}" maxlength="1000" placeholder="${esc(T("分享使用经验、合并时踩过的坑、新的引用论文…（含链接的留言需审核后显示）","Share usage tips, merge pitfalls, papers that use it… (comments with links appear after review)"))}"></textarea><div class="acts"><button class="btn" data-post="${esc(id)}">${esc(T("发表","Post"))}</button> <small id="cmm-${esc(id)}"></small></div>`;
+}
+// ---- Reports
+const rtName=id=>{const t=RT.find(t=>t[0]===id);return t?(zh()?t[1]:t[2]):id};
+const rn=r=>zh()?r.zh.name:r.en.name;
+function rtext(r){return [r.zh.name,r.en.name,r.zh.what,r.en.what,(r.zh.uses||[]).join(" "),(r.en.uses||[]).join(" "),r.prov,r.date,(r.topics||[]).map(rtName).join(" "),(r.countries||[]).map(cname).join(" "),(r.datasets||[]).map(d=>d.name).join(" ")].join(" ")}
+function rfilt(q){let l=R.filter(r=>(!F.ry||ryear(r)===F.ry)&&(!F.rt||(r.topics||[]).includes(F.rt))&&(!F.country||(r.countries||[]).includes(F.country))&&(!q||rtext(r).toLowerCase().includes(q.toLowerCase())));
+ if(F.sort==="name")l=l.slice().sort((a,b)=>rn(a).localeCompare(rn(b)));else if(F.sort==="new")l=l.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));else l=l.slice().sort((a,b)=>b.score-a.score);return l}
+function rnav(){
+ const on=(k,v)=>F[k]===v?"on":"",n=f=>R.filter(f).length;
+ const A=(k,v,t,c)=>`<a href="#reports" data-rf="${k}" data-v="${esc(v)}" class="${on(k,v)}">${esc(t)}<span>${c}</span></a>`;
+ $("#nav").innerHTML=grp("rtopics",u("topics"),A("rt","",u("all"),R.length)+RT.map(t=>A("rt",t[0],zh()?t[1]:t[2],n(r=>(r.topics||[]).includes(t[0])))).join(""))+grp("ry",T("发布年份","Year"),A("ry","",u("all"),R.length)+[...new Set(R.map(ryear).filter(Boolean))].sort().reverse().map(y=>A("ry",y,y,n(r=>ryear(r)===y))).join(""))+grp("rcountry",u("country"),A("country","",u("all"),R.length)+D.countries.filter(c=>n(r=>(r.countries||[]).includes(c[0]))).map(c=>A("country",c[0],zh()?c[1]:c[2],n(r=>(r.countries||[]).includes(c[0])))).join(""));
+  `<h3>${esc(T("发布年份","Year"))}</h3>`+A("ry","",u("all"),R.length)+[...new Set(R.map(ryear).filter(Boolean))].sort().reverse().map(y=>A("ry",y,y,n(r=>ryear(r)===y))).join("")+`<h3>${esc(u("country"))}</h3>`+A("country","",u("all"),R.length)+D.countries.filter(c=>n(r=>(r.countries||[]).includes(c[0]))).map(c=>A("country",c[0],zh()?c[1]:c[2],n(r=>(r.countries||[]).includes(c[0])))).join("");
+}
+function rrow(r,q){
+ const o=openR===r.id,x=zh()?r.zh:r.en;
+ return `<div class="row" id="rr-${esc(r.id)}"><button aria-expanded="${o}" data-rid="${esc(r.id)}"><span class="nm">${hl(x.name,q)}</span><span class="tg">${esc(r.prov)}${r.date?" · "+esc(r.date):""} · ${esc((r.topics||[]).slice(0,2).map(rtName).join(", "))}${r.ai?'<span class="b">AI</span>':""}</span><span class="pv">${hl(x.what,q)}</span></button>${o?rcard(r):""}</div>`;
+}
+function rcard(r){
+ const x=zh()?r.zh:r.en,Fd=(k,v)=>v?`<dt>${esc(k)}</dt><dd>${v}</dd>`:"";
+ return `<div class="card"><dl>${Fd(T("链接","Link"),`<a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.url)}</a> <small>· ${esc(P(r.check))}</small>`+(r.url_en?`<br><a href="${esc(safeUrl(r.url_en))}" target="_blank" rel="noopener">${esc(T("英文版","English version"))}</a>`:""))}
+ ${Fd(T("发布机构","Publisher"),esc(r.prov))}${Fd(T("日期","Date"),esc(r.date))}${Fd(T("频率","Frequency"),esc(P(r.freq)))}
+ ${Fd(T("内容","What it covers"),esc(x.what))}${Fd(T("研究中怎么用","How to use it in research"),li(x.uses))}
+ ${Fd(T("主题","Topics"),esc((r.topics||[]).map(rtName).join(", ")))}${Fd(T("国家/市场","Countries"),esc((r.countries||[]).map(cname).join(", ")))}
+ ${(r.datasets||[]).length?Fd(T("使用的数据","Data it uses"),r.datasets.map(d=>byId(d.id)?`<a href="#data" data-goto="${esc(d.id)}">${esc(nm(byId(d.id)))}</a>`:`<a href="${esc(safeUrl(d.url))}" target="_blank" rel="noopener">${esc(d.name)}</a>`).join(" · ")):""}</dl></div>`;
+}
+function renderReports(q){
+ if(!R){$("#main").innerHTML=`<h2>${esc(u("reports"))}</h2><p class="empty">${esc(T("报告列表加载失败。","Could not load the report list."))}</p>`;return}
+ const l=rfilt(q),o=(v,t,s)=>`<option value="${esc(v)}" ${s===v?"selected":""}>${esc(t)}</option>`;
+ $("#main").innerHTML=`<div class="flt"><label>${esc(u("topics"))} <select data-sel="rt">${o("",u("all"),F.rt)}${RT.map(t=>o(t[0],zh()?t[1]:t[2],F.rt)).join("")}</select></label><label>${esc(T("发布年份","Year"))} <select data-sel="ry">${o("",u("all"),F.ry)}${[...new Set(R.map(ryear).filter(Boolean))].sort().reverse().map(y=>o(y,y,F.ry)).join("")}</select></label><label>${esc(u("sort"))} <select data-sel="sort">${o("score",u("sScore"),F.sort)}${o("new",T("最新发布","Most recent"),F.sort)}${o("name",u("sName"),F.sort)}</select></label><label>${esc(u("country"))} <select data-sel="country">${o("",u("all"),F.country)}${D.countries.map(c=>o(c[0],zh()?c[1]:c[2],F.country)).join("")}</select></label></div>
+ <p class="meta">${l.length} ${esc(T("份报告 · 近 1–5 年免费、权威的金融报告，链接均已核实","reports · free, authoritative finance reports from the last 1–5 years, every link checked"))}${q?` · “${esc(q)}”`:""}</p>`+(l.length?l.map(r=>rrow(r,q)).join(""):`<p class="empty">${esc(T("没有匹配的报告。","No matching reports."))}</p>`);
+}
+// ---- AI topic page
+function renderAI(q){
+ const ds=D.entries.filter(e=>e.ai).sort((a,b)=>b.score-a.score);
+ const rs=R?R.filter(r=>r.ai).sort((a,b)=>b.score-a.score):[];
+ const papers=[...new Set(ds.map(e=>e.papers).filter(Boolean))];
+ $("#main").innerHTML=`<h2>${esc(T("人工智能专题","Artificial intelligence"))}</h2><div class="note">${esc(T("汇集 AI 相关数据集（AI 暴露度、AI 专利、算力与模型、AI 使用、金融 NLP 数据与模型）、相关报告与代表性论文。","AI datasets (AI exposure, AI patents, compute and models, AI usage, financial NLP data and models), related reports and representative papers."))}</div>
+ <h4>${esc(T("数据集","Datasets"))} (${ds.length})</h4>${ds.map(e=>row(e,q)).join("")}
+ <h4>${esc(T("报告","Reports"))} (${rs.length})</h4>${rs.length?rs.map(r=>rrow(r,q)).join(""):`<p class="empty">${esc(T("报告列表整理中。","Report list in progress."))}</p>`}
+ <h4>${esc(T("代表性论文","Representative papers"))}</h4><ul>${papers.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`;
+}
+function renderStarter(){
+ $("#main").innerHTML=`<h2>${esc(u("starter"))}</h2><div class="note">${esc(T("给博士生的入门清单：每个方向先掌握这些数据。点名称查看完整条目。","A starter list for PhD students: learn these first in each area. Click a name for the full entry."))}</div><div class="grid2">`+
+ D.starter.map(s=>`<div class="box"><h4>${esc(zh()?s[0]:s[1])}</h4><ol>${s[2].filter(byId).map(id=>`<li><a href="#data" data-goto="${id}">${esc(nm(byId(id)))}</a></li>`).join("")}</ol></div>`).join("")+"</div>";
+}
+function renderFactors(){
+ $("#main").innerHTML=`<h2>${esc(u("factors"))}</h2><div class="note">${esc(T("常用因子模型的构造与覆盖对比。不同来源的同名因子（如 SMB）构造不同，做稳健性检验时应说明来源。","How common factor models are built and what they cover. Same-named factors (e.g. SMB) differ across sources, so name the source in robustness tests."))}</div><div class="scroll"><table class="stack"><thead><tr><th>${esc(T("模型","Model"))}</th><th>${esc(T("因子","Factors"))}</th><th>${esc(T("构造","Construction"))}</th><th>${esc(T("覆盖","Coverage"))}</th><th>${esc(T("频率","Frequency"))}</th></tr></thead><tbody>`+
+ D.factors.map(f=>`<tr><td><a href="#data" data-goto="${f[8]}">${esc(f[0])}</a></td><td>${esc(f[1])}</td><td>${esc(zh()?f[2]:f[3])}</td><td>${esc(zh()?f[4]:f[5])}</td><td>${esc(zh()?f[6]:f[7])}</td></tr>`).join("")+"</tbody></table></div>";
+}
+function renderVars(q){
+ const m={};D.entries.forEach(e=>e.vars.forEach(v=>{const k=P(v);(m[k]=m[k]||[]).push(e)}));
+ let ks=Object.keys(m).sort((a,b)=>m[b].length-m[a].length||a.localeCompare(b));
+ if(q)ks=ks.filter(k=>k.toLowerCase().includes(q.toLowerCase())||m[k].some(e=>match(e,q)));
+ $("#main").innerHTML=`<h2>${esc(u("vars"))}</h2><p class="meta">${ks.length} ${esc(T("个变量/指标","variables"))}</p><div class="scroll"><table class="stack"><thead><tr><th>${esc(T("变量","Variable"))}</th><th>${esc(T("数据集","Datasets"))}</th></tr></thead><tbody>`+
+ ks.map(k=>`<tr><td><b>${hl(k,q)}</b></td><td>${m[k].map(e=>`<a href="#data" data-goto="${e.id}">${esc(nm(e))}</a>`).join("; ")}</td></tr>`).join("")+"</tbody></table></div>";
+}
+function renderJournals(){
+ $("#main").innerHTML=`<h2>${esc(u("journals"))}</h2><div class="note">${esc(T("很多顶刊论文的变量构造代码和清洗后数据在复制包里。找不到作者主页数据时，先查这里。","Many top-journal papers put variable construction code and cleaned data in replication packages. Check here when there is no author data page."))}</div><div class="scroll"><table class="stack"><thead><tr><th>${esc(T("期刊","Journal"))}</th><th>${esc(T("政策","Policy"))}</th><th>${esc(T("在哪里","Where"))}</th><th>${esc(T("怎么找","How to use"))}</th></tr></thead><tbody>`+
+ D.journals.map(j=>`<tr><td><a href="${esc(safeUrl(j[5]))}" target="_blank" rel="noopener">${esc(j[0])}</a></td><td>${esc(zh()?j[1]:j[2])}</td><td>${esc(zh()?j[3]:j[4])}</td><td>${esc(zh()?j[6]:j[7])}</td></tr>`).join("")+"</tbody></table></div>";
+}
+function renderPits(){
+ $("#main").innerHTML=`<h2>${esc(u("pit"))}</h2><div class="note">${esc(T("条目上的陷阱标签说明使用该数据时最常见的偏差。","Pitfall tags on entries mark the most common biases when using the data."))}</div>`+
+ D.pits.map(p=>{const es=D.entries.filter(e=>(e.pit||[]).includes(p[0]));return `<h4>${esc(zh()?p[1]:p[2])}</h4><p>${esc(zh()?p[3]:p[4])}</p><p><small>${esc(T("相关条目：","Entries: "))}</small>${es.map(e=>`<a href="#data" data-goto="${e.id}">${esc(nm(e))}</a>`).join(" · ")}</p>`}).join("");
+}
+function renderFreeAlt(){
+ const es=D.entries.filter(e=>e.freealt);
+ $("#main").innerHTML=`<h2>${esc(u("freealt"))}</h2><div class="note">${esc(T("没有 WRDS 或 Wind 时可以先用的免费数据。免费替代通常只覆盖付费库的一部分，论文中应说明差异。","Free data to start with when you lack WRDS or Wind. Free alternatives usually cover only part of the paid source; note the difference in your paper."))}</div><div class="scroll"><table class="stack"><thead><tr><th>${esc(T("付费来源","Paid source"))}</th><th>${esc(T("免费替代","Free alternative"))}</th></tr></thead><tbody>`+
+ es.map(e=>`<tr><td>${esc(P(e.freealt))}</td><td><a href="#data" data-goto="${e.id}">${esc(nm(e))}</a></td></tr>`).join("")+"</tbody></table></div>";
+}
+function renderDeadlines(){
+ $("#main").innerHTML=`<h2>${esc(u("deadlines"))}</h2><div class="note">${esc(T("日期均来自各会议官网（2026-12-10 核对）。官网未公布的只给链接。以官网为准。","Dates come from each conference's official site (checked 2026-12-10). Where none is posted we only link. The official site prevails."))}</div><div class="scroll"><table class="stack"><thead><tr><th>${esc(T("会议","Conference"))}</th><th>${esc(T("日期","Date"))}</th><th>${esc(T("说明","Note"))}</th></tr></thead><tbody>`+
+ D.deadlines.map(d=>`<tr><td><a href="${esc(safeUrl(d[4]))}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td style="white-space:nowrap">${esc(d[1]||"—")}</td><td>${esc(zh()?d[2]:d[3])}</td></tr>`).join("")+"</tbody></table></div>";
+}
+function renderWatch(){
+ const l=allEntries().filter(e=>prefs.watch.includes(e.id));
+ $("#main").innerHTML=`<h2>${esc(u("watch"))}</h2><div class="note">${esc(T("关注的数据集在更新日志中有新记录时，会在条目上标“有更新”。关注列表只保存在你这台设备的浏览器里，不需要登录，也不发邮件。","Watched datasets get an “Updated” badge when the changelog has a new record for them. The watchlist is kept in this browser only: no sign-in, no email."))}</div>`+(l.length?l.map(e=>row(e,"")).join(""):`<p class="empty">${esc(T("还没有关注的数据集。","Nothing watched yet."))}</p>`);
+}
+function renderChanges(){
+ $("#main").innerHTML=`<h2>${esc(u("changes"))}</h2><div class="scroll"><table><thead><tr><th>${esc(T("日期","Date"))}</th><th>${esc(T("内容","Change"))}</th></tr></thead><tbody>`+D.changes.slice().reverse().map(c=>`<tr><td style="white-space:nowrap">${esc(c[0])}</td><td>${c[3]?`<a href="#data" data-goto="${esc(c[3])}">${esc(zh()?c[1]:c[2])}</a>`:esc(zh()?c[1]:c[2])}</td></tr>`).join("")+"</tbody></table></div>";
+ {const d=D.changes.map(c=>c[0]).sort().pop();if(d>(prefs.seen||"")){prefs.seen=d;savePrefs()}}
+}
+function renderAbout(){
+ $("#main").innerHTML=`<h2>${esc(u("about"))}</h2>
+ <p>${esc(T("金融研究数据索引收录免费、可靠的学术金融数据：教授个人数据库、期刊复制包、央行与统计机构等官方来源。不收录需要订阅的数据库。每条都经人工打开核实，写明具体有哪些文件和变量、能做什么研究。","Finance Research Data Dictionary lists free, reliable academic finance data: professor data libraries, journal replication packages and official sources such as central banks and statistics offices. Subscription databases are excluded. Every entry was opened and checked by hand and states which files and variables it has and what research it serves."))}</p>
+ <h4>${esc(T("免责声明","Disclaimer"))}</h4><p>${esc(T("本站只负责学术索引，提供外部链接与说明，不存储、不转载任何数据，不对外部链接的内容、可用性或合法性负责。数据版权与使用条款以原始来源为准。社区提交的条目由提交者负责，站长审核后才会公开；发现问题请点“举报”。","This site is an academic index only. It links to and describes external sources, stores and rehosts no data, and is not responsible for the content, availability or legality of linked sites. Copyright and terms belong to the original sources. Community submissions are the submitter's responsibility and are published only after the owner reviews them; use “Report” if you see a problem."))}</p>
+ <h4>${esc(T("排序方法","How entries are ranked"))}</h4><p>${esc(T("默认按数据、来源论文或作者的影响力（引用与学界使用程度），以及数据可用性（免费直接下载、文档完整、持续更新）综合打分，好的排在前面。","By default, entries are ranked on the influence of the data, source paper or author (citations and use in the literature) and on usability (free direct download, documentation, ongoing updates), best first."))}</p>`;
+}
+// ---- Submissions
+const SHORT=/^(bit\.ly|tinyurl\.com|t\.co|goo\.gl|ow\.ly|is\.gd|buff\.ly|rebrand\.ly|cutt\.ly|shorturl\.at|t\.cn|dwz\.cn|url\.cn|tiny\.cc|s\.id|rb\.gy)$/i;
+const EXE=/\.(exe|msi|apk|bat|cmd|scr|dmg|pkg|jar|vbs|ps1|sh|com|app|iso)(\?|#|$)/i;
+const TRUST=/(\.edu|\.ac\.[a-z]+|\.gov|\.gov\.[a-z]+|github\.com|zenodo\.org|osf\.io|data\.mendeley\.com|dataverse\.|openicpsr\.org|ssrn\.com|nber\.org|huggingface\.co|figshare\.com|\.int|\.org)$/i;
+function checkUrl(s){
+ let x;try{x=new URL(s)}catch(e){return T("链接格式不对。","That is not a valid link.")}
+ if(x.protocol!=="https:")return T("只接受 https 链接。","Only https links are accepted.");
+ if(/^\d+\.\d+\.\d+\.\d+$/.test(x.hostname)||x.hostname.includes(":")||x.hostname==="localhost")return T("不接受 IP 地址或本地地址。","IP or local addresses are not accepted.");
+ if(SHORT.test(x.hostname))return T("不接受短链接，请给出原始地址。","Short links are not accepted; use the original address.");
+ if(EXE.test(x.pathname))return T("不接受可执行文件或安装包链接。","Links to executables or installers are not accepted.");
+ if(x.username||x.password)return T("链接中不能包含用户名或密码。","Links cannot contain a username or password.");
+ return "";
+}
+function renderSubmit(){
+ const cs=D.countries.map(c=>`<label style="display:inline-flex;gap:4px;margin-right:10px"><input type="checkbox" name="sc" value="${c[0]}">${esc(zh()?c[1]:c[2])}</label>`).join("");
+ $("#main").innerHTML=`<h2>${esc(u("submit"))}</h2>
+ <div class="note">${esc(T("欢迎提交你知道的免费金融数据，或你自己研究公开的数据。提交后进入站长审核队列，审核通过才会公开。请注意：本站只负责学术索引，不负责链接内容；提交者对所提交内容负责。禁止提交盗版、需付费破解、侵犯隐私或其他违法内容的链接。","Submit free finance data you know of, or data you released with your own research. Submissions go to the owner's review queue and appear only after approval. This site is an academic index only and is not responsible for linked content; submitters are responsible for what they submit. Links to pirated, cracked, privacy-violating or otherwise illegal content are forbidden."))}</div>
+ ${db?`<div class="form">
+ <label>${esc(T("数据名称 *","Dataset name *"))}<input class="f" id="s-name" maxlength="150"></label>
+ <label>${esc(T("链接（https）*","Link (https) *"))}<input class="f" id="s-url" maxlength="400" placeholder="https://"></label>
+ <label>${esc(T("是什么、能做什么研究 *（至少 40 字符）","What it is and what research it serves * (40+ characters)"))}<textarea id="s-desc" maxlength="1500"></textarea></label>
+ <label>${esc(T("具体文件/变量","Files and variables"))}<textarea id="s-files" maxlength="1500"></textarea></label>
+ <label>${esc(T("来源论文（期刊、年份）","Source paper (journal, year)"))}<input class="f" id="s-paper" maxlength="300"></label>
+ <label>${esc(T("作者/维护者","Author/maintainer"))}<input class="f" id="s-author" maxlength="200"></label>
+ <div><small>${esc(T("国家/市场","Countries"))}</small><br>${cs}</div>
+ <label style="display:flex;gap:6px;align-items:flex-start"><input type="checkbox" id="s-ok"> <span>${esc(T("我确认该数据免费、合法公开，并理解本站不对链接内容负责。","I confirm the data are free and lawfully public, and understand this site is not responsible for linked content."))}</span></label>
+ <input id="s-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><div><button class="btn pri" id="s-go">${esc(T("提交审核","Submit for review"))}</button> <span id="s-msg"></span></div></div>
+ ${mySubs.length?`<h4>${esc(T("我的提交","My submissions"))}</h4>`+mySubs.map(s=>`<p>${esc(s.name)} <small>· ${esc(s.ts.slice(0,10))} · ${esc(statusTxt(s.k))}</small></p>`).join(""):""}`
+ :`<p class="empty">${esc(T("提交功能暂时不可用，请稍后再试。","Submissions are unavailable right now. Please try again later."))}</p>`}`;
+}
+function statusTxt(k){const s=decisions[k];return s==="ok"?T("已通过","Approved"):s==="no"?T("未通过","Not approved"):T("待审核","Pending review")}
+async function submit(){
+ const g=id=>$("#"+id).value.trim(),msg=$("#s-msg");msg.className="err";
+ const s={name:g("s-name"),url:g("s-url"),desc:g("s-desc"),files:g("s-files"),paper:g("s-paper"),author:g("s-author"),countries:[...document.querySelectorAll('input[name=sc]:checked')].map(x=>x.value)};
+ if(!s.name)return msg.textContent=T("请填写名称。","Please enter a name.");
+ const e=checkUrl(s.url);if(e)return msg.textContent=e;
+ if(s.desc.length<40)return msg.textContent=T("请具体说明数据内容和研究用途（至少 40 字符）。","Describe the data and research use (40+ characters).");
+ if(!s.paper&&!s.author)return msg.textContent=T("请至少填写来源论文或作者之一。","Give at least a source paper or an author.");
+ if(!$("#s-ok").checked)return msg.textContent=T("请勾选确认。","Please tick the confirmation.");
+ if(allEntries().some(x=>x.url===s.url)||mySubs.some(x=>x.url===s.url))return msg.textContent=T("该链接已收录或已提交。","That link is already listed or submitted.");
+ s.hp=($("#s-hp")||{}).value||"";
+ try{const j=await api("/submit",{body:s});mySubs=mySubs.concat([{k:j.k,name:s.name,url:s.url,ts:new Date().toISOString()}]);localStorage.setItem("sfdh-subs",JSON.stringify(mySubs));msg.className="okm";msg.textContent=T("已提交，等待审核。谢谢！","Submitted for review. Thank you!");setTimeout(route,1500)}
+ catch(err){msg.textContent=errTxt(err)}
+}
+function errTxt(e){const c=e&&e.message;return c==="rate"?T("今天提交次数太多，请明天再试。","Too many submissions today. Please try again tomorrow."):c==="dup"?T("该链接已收录或已提交。","That link is already listed or submitted."):c==="bad"?T("内容未通过检查，请核对链接和说明。","The submission did not pass checks. Please review the link and description."):T("提交失败，请稍后再试。","Could not submit. Please try again later.")}
+function pending(){return queue.filter(s=>!decisions[s.k])}
+function renderQueue(){
+ if(!isOwner){$("#main").innerHTML=`<h2>${esc(u("queue"))}</h2><p>${esc(T("站长登录：输入管理密码。","Owner sign-in: enter the admin password."))}</p><div class="form"><input class="f" type="password" id="adm-pw" autocomplete="current-password"><div><button class="btn pri" id="adm-go">${esc(T("登录","Sign in"))}</button> <span id="adm-msg" class="err"></span></div></div>`;return}
+ const p=pending();
+ $("#main").innerHTML=`<h2>${esc(u("queue"))}</h2><div class="note">${esc(T("逐条打开链接核实后再通过。非常见学术域名会标出提醒。","Open each link and check before approving. Uncommon (non-academic) domains are flagged."))}</div>`+
+ (p.length?p.map(s=>{let host="";try{host=new URL(s.url).hostname}catch(e){}const bad=checkUrl(s.url),flag=!TRUST.test(host);
+  return `<div class="box" style="margin-bottom:10px"><b>${esc(s.name)}</b> <small>· ${esc(s.ts.slice(0,10))}</small>${flag?` <span class="b c">${esc(T("非常见域名","Uncommon domain"))}</span>`:""}${bad?` <span class="b c">${esc(bad)}</span>`:""}
+  <p><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener nofollow">${esc(s.url)}</a></p><p>${esc(s.desc)}</p>${s.files?`<p><small>${esc(T("文件/变量：","Files: "))}</small>${esc(s.files)}</p>`:""}<p><small>${esc(s.paper)} · ${esc(s.author)} · ${esc((s.countries||[]).join(", "))}</small></p>
+  <div class="acts"><button class="btn pri" data-ok="${esc(s.k)}">${esc(T("通过并公开","Approve and publish"))}</button><button class="btn" data-no="${esc(s.k)}">${esc(T("拒绝","Reject"))}</button></div></div>`}).join(""):`<p class="empty">${esc(T("没有待审核的提交。","Nothing waiting for review."))}</p>`)+
+ (reports.length?`<h4>${esc(T("链接问题报告","Link problem reports"))}</h4>`+reports.map(c=>`<p><a href="#data" data-goto="${esc(c.e)}">${esc(c.e)}</a> ${esc(c.t)} <small>· ${esc((c.ts||"").slice(0,10))}</small> <button class="btn" data-hidecm="${esc(c.id)}">${esc(T("已处理","Done"))}</button></p>`).join(""):"")+
+ (recentCm.length?`<h4>${esc(T("最近留言（含待审核）","Recent comments (incl. held)"))}</h4>`+recentCm.map(c=>`<p>${c.status==="held"?`<span class="b c">${esc(T("待审核","Held"))}</span> `:""}<a href="#data" data-goto="${esc(c.e)}">${esc(c.e)}</a> ${esc(c.t)} <small>· ${esc(c.name||"")} · ${esc((c.ts||"").slice(0,10))}</small> ${c.status==="held"?`<button class="btn" data-showcm="${esc(c.id)}">${esc(T("公开","Publish"))}</button>`:""}<button class="btn" data-hidecm="${esc(c.id)}">${esc(T("删除","Delete"))}</button></p>`).join(""):"")+
+ (approved.length?`<h4>${esc(T("已公开的社区条目","Published community entries"))}</h4>`+approved.map(a=>`<p>${esc(a.name)} <button class="btn" data-unpub="${esc(a.id)}">${esc(T("撤下","Take down"))}</button></p>`).join(""):"")+
+ `<p><button class="btn" id="adm-out">${esc(T("退出站长登录","Sign out"))}</button></p>`;
+}
+async function decide(k,ok){
+ const s=queue.find(x=>x.k===k);if(!s)return;
+ if(ok&&checkUrl(s.url))return;
+ try{await api("/admin/decide",{body:{k,ok}});decisions[k]=ok?"ok":"no";await loadApproved();await loadQueue()}catch(e){}
+ route();
+}
+// ---- events
+document.addEventListener("click",ev=>{
+ const t=ev.target.closest("button,a");if(!t)return;
+ if(t.dataset.f){ev.preventDefault();F[t.dataset.f]=t.dataset.v;openId=null;if(location.hash!=="#data"&&location.hash!=="")location.hash="data";else route();return}
+ if(t.dataset.rf){ev.preventDefault();F[t.dataset.rf]=t.dataset.v;openR=null;route();return}
+ if(t.dataset.rid){openR=openR===t.dataset.rid?null:t.dataset.rid;route();return}
+ if(t.dataset.rgoto){ev.preventDefault();$("#q").value="";F.rt=F.country="";openR=t.dataset.rgoto;if(location.hash!=="#reports")history.pushState(null,"","#reports");route();const r=document.getElementById("rr-"+openR);r&&r.scrollIntoView({block:"start"});return}
+ if(t.dataset.id){openId=openId===t.dataset.id?null:t.dataset.id;route();if(openId)subComments(openId);return}
+ if(t.dataset.var){$("#q").value=t.dataset.var;location.hash="vars";route();return}
+ if(t.dataset.goto){ev.preventDefault();$("#q").value="";F.cat=F.country=F.tag="";openId=t.dataset.goto;if(location.hash!=="#data")history.pushState(null,"","#data");route();subComments(openId);const r=document.getElementById("r-"+openId);r&&r.scrollIntoView({block:"start"});return}
+ if(t.dataset.copy){const e=byId(t.dataset.copy),x=zh()?e.zh:e.en;navigator.clipboard?.writeText([x.name,e.url,x.what,(x.files||[]).join("; "),e.papers].join("\n")).then(()=>{t.textContent=T("已复制","Copied")},()=>{t.textContent=T("复制失败","Copy failed")});return}
+ if(t.dataset.watch){toggleWatch(t.dataset.watch,t);return}
+ if(t.dataset.broken){if(!db){t.textContent=T("暂时无法报告","Reporting unavailable");return}postComment(t.dataset.broken,T("该链接可能已失效、内容已变动或有问题。","This link may be broken, changed or problematic."),"broken").then(()=>t.textContent=T("已报告，谢谢","Reported, thanks"));return}
+ if(t.dataset.post){const ta=$("#ta-"+t.dataset.post),v=ta.value.trim();if(v)postComment(t.dataset.post,v,"comment");return}
+ if(t.id==="adm-go"){adminLogin();return}
+ if(t.id==="adm-out"){adminTok="";isOwner=false;localStorage.removeItem("sfdh-admin");route();return}
+ if(t.dataset.hidecm){api("/admin/comment",{body:{id:t.dataset.hidecm,status:"hidden"}}).then(loadQueue).then(route).catch(()=>{});return}
+ if(t.dataset.showcm){api("/admin/comment",{body:{id:t.dataset.showcm,status:"ok"}}).then(loadQueue).then(route).catch(()=>{});return}
+ if(t.id==="s-go"){submit();return}
+ if(t.dataset.ok){decide(t.dataset.ok,true);return}if(t.dataset.no){decide(t.dataset.no,false);return}
+ if(t.dataset.unpub){api("/admin/unpublish",{body:{id:t.dataset.unpub}}).then(loadApproved).then(route).catch(()=>{});return}
+});
+document.addEventListener("toggle",ev=>{const d=ev.target;if(d.classList&&d.classList.contains("grp")){COL[d.dataset.g]=!d.open;localStorage.setItem("sfdh-col",JSON.stringify(COL))}},true);
+document.addEventListener("change",ev=>{const s=ev.target.closest("select[data-sel]");if(s){F[s.dataset.sel]=s.value;route()}});
+let tm;$("#q").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{const v=view();if(!["data","vars","reports","ai"].includes(v))location.hash="data";route()},150)});
+window.addEventListener("hashchange",()=>{openId=null;openR=null;route();window.scrollTo(0,0)});
+
+async function api(path,opt={}){
+ const h={"content-type":"application/json"};if(adminTok)h["x-admin-token"]=adminTok;
+ const r=await fetch("/api"+path,{method:opt.body?"POST":"GET",headers:h,body:opt.body?JSON.stringify(opt.body):undefined});
+ const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||String(r.status));e.status=r.status;throw e}return j;
+}
+const toEntry=x=>({id:"c-"+x.id,community:true,cat:"",countries:(x.countries&&x.countries.length?x.countries:["GL"]).slice(),score:5,batch:0,vars:[],name:x.name,url:x.url,desc:x.desc,files:x.files,paper:x.paper,author:x.author});
+async function loadApproved(){const j=await api("/approved");approved=(j.items||[]).map(toEntry).filter(a=>!checkUrl(a.url))}
+async function loadQueue(){
+ if(!adminTok)return;
+ try{const j=await api("/admin/queue");isOwner=true;queue=j.subs||[];reports=j.reports||[];recentCm=j.comments||[]}
+ catch(e){if(e.status===401||e.status===403){isOwner=false;adminTok="";localStorage.removeItem("sfdh-admin")}}
+}
+async function adminLogin(){
+ const pw=$("#adm-pw").value.trim();if(!pw)return;adminTok=pw;await loadQueue();
+ if(isOwner){localStorage.setItem("sfdh-admin",pw);route()}else{const m=$("#adm-msg");if(m)m.textContent=T("密码不对，或后台未配置。","Wrong password, or the backend is not set up.")}
+}
+async function initDb(){
+ try{const p=JSON.parse(localStorage.getItem("sfdh-prefs")||"{}");prefs={watch:[...(p.watch||[])],seen:p.seen||""}}catch(e){}
+ try{mySubs=JSON.parse(localStorage.getItem("sfdh-subs")||"[]")}catch(e){mySubs=[]}
+ try{await loadApproved();db=true}catch(e){db=false}
+ if(db&&mySubs.length){try{const j=await api("/status?k="+encodeURIComponent(mySubs.map(s=>s.k).join(",")));Object.assign(decisions,j.s||{})}catch(e){}}
+ if(db)await loadQueue();
+ route();
+}
+function savePrefs(){localStorage.setItem("sfdh-prefs",JSON.stringify({watch:prefs.watch,seen:prefs.seen}))}
+function toggleWatch(id,btn){const i=prefs.watch.indexOf(id);i<0?prefs.watch.push(id):prefs.watch.splice(i,1);savePrefs();route()}
+async function subComments(id){
+ if(!db)return;
+ try{const j=await api("/comments?e="+encodeURIComponent(id));comments[id]=j.items||[];
+  const el=document.getElementById("cm-"+id);if(el){const keep=document.getElementById("ta-"+id)?.value||"";el.innerHTML=cmHtml(id);const ta=document.getElementById("ta-"+id);if(ta)ta.value=keep}}catch(e){}
+}
+async function postComment(id,text,k){
+ const name=(document.getElementById("nm-"+id)?.value||"").trim(),hp=document.getElementById("hp-"+id)?.value||"";
+ const m=()=>document.getElementById("cmm-"+id);
+ try{const j=await api("/comment",{body:{e:id,t:text.slice(0,1000),k,name,hp}});
+  if(k==="comment"){const ta=document.getElementById("ta-"+id);if(ta)ta.value="";if(j.held){if(m())m().textContent=T("含链接，审核后显示。","Contains a link; it will appear after review.")}else await subComments(id)}}
+ catch(e){if(m())m().textContent=e.message==="rate"?T("今天留言太多，请明天再试。","Too many posts today. Please try tomorrow."):T("发表失败，请稍后再试。","Could not post. Please try later.");throw e}
+}
+}
+</script>
+</body>
+</html>

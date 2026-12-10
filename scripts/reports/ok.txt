@@ -1,0 +1,212 @@
+bis-aer25|https://www.bis.org/publications/aer-2025|BIS Annual Economic Report 2025
+bis-aer24|https://www.bis.org/publications/aer-2024|BIS Annual Economic Report 2024
+bis-aer23|https://www.bis.org/publications/aer-2023|BIS Annual Economic Report 2023
+bis-aer22|https://www.bis.org/publications/aer-2022|BIS Annual Economic Report 2022
+bis-aer24-ai|https://www.bis.org/publications/aer-2024/artificial-intelligence-economy-implications-central-banks|AER 2024 ch III AI and the economy
+bis-qr|https://www.bis.org/publications/qr|BIS Quarterly Review
+bis-tri25|https://www.bis.org/publications/triennial-central-bank-survey-foreign-exchange-and-over-the-counter-otc-derivatives-markets-2025|Triennial Survey 2025
+bis-cbdc24|https://www.bis.org/publications/paper-147-embracing-diversity-advancing-together-results-2023-bis-survey-central-bank-digital-currencies-and-crypto|BIS Papers 147 CBDC survey 2023 (pub 2024)
+bis-fsi-ai|https://www.bis.org/publications/fsi-insight-63-regulating-ai-financial-sector-recent-developments-and-main-challenges|FSI Insights 63 Regulating AI
+bis-bull-llm|https://www.bis.org/publications/bulletin-83-testing-cognitive-limits-large-language-models|BIS Bulletin 83 LLM cognitive limits
+bcbs-digit|https://www.bis.org/publications/digitalisation-finance|BCBS Digitalisation of finance
+bis-ai-gov|https://www.bis.org/publications/governance-ai-adoption-central-banks|Governance of AI adoption in central banks (BIS CGRM, 2025)
+fsb-ai24|https://www.fsb.org/2024/11/the-financial-stability-implications-of-artificial-intelligence/|FSB Financial Stability Implications of AI 2024-11
+fsb-ai25|https://www.fsb.org/2025/10/monitoring-adoption-of-artificial-intelligence-and-related-vulnerabilities-in-the-financial-sector/|FSB Monitoring AI adoption 2025-10
+fsb-nbfi24|https://www.fsb.org/2024/12/global-monitoring-report-on-non-bank-financial-intermediation-2024/|FSB GMR NBFI 2024-12
+fsb-gsib25|https://www.fsb.org/2025/11/2025-list-of-global-systemically-important-banks-g-sibs/|2025 G-SIB list
+fsb-crypto23|https://www.fsb.org/2023/07/high-level-recommendations-for-the-regulation-supervision-and-oversight-of-crypto-asset-activities-and-markets-final-report/|FSB crypto HLR 2023-07
+fsb-aisound26|https://www.fsb.org/2026/10/sound-practices-for-responsible-adoption-of-artificial-intelligence-ai-final-report/|FSB Sound practices responsible AI adoption final 2026-10, 12 practices
+fsb-xb26|https://www.fsb.org/2026/11/g20-roadmap-for-enhancing-cross-border-payments-consolidated-progress-report-for-2026/|G20 cross-border payments progress 2026-11
+fsb-stable26|https://www.fsb.org/2026/10/global-stablecoin-arrangements-cross-border-vulnerabilities-and-financial-stability-monitoring/|Global stablecoin arrangements note to G20 2026-10, with data
+fsb-gsib26|https://www.fsb.org/2026/11/2026-list-of-global-systemically-important-banks-g-sibs/|2026 G-SIB list
+fsb-ar25|https://www.fsb.org/2026/03/promoting-global-financial-stability-2025-fsb-annual-report/|FSB 2025 annual report 2026-03
+fsb-otc26|https://www.fsb.org/2026/11/otc-derivatives-market-reforms-implementation-progress-in-2026/|OTC derivatives reforms final progress report 2026-11
+bis-aer26|https://www.bis.org/publications/aer-2026|AER 2026 (28 Jun 2026): ch I Progress and peril (AI investment vs tariffs), ch II High public debt & shifting financial markets, ch III Anchoring trust in money: innovation beyond stablecoins
+bis-qr2612|https://www.bis.org/publications/qr-202612|QR Dec 2026: remittances as stabilisers, households' views on AI & stablecoins (global survey), central banks buyers of last resort, foreign participation in renminbi bond market
+bis-qr-rmb|https://www.bis.org/publications/qr-202612/foreign-participation-renminbi-bond-market|QR Dec 2026 special feature renminbi bonds
+bis-qr-hh|https://www.bis.org/publications/qr-202612/households-views-digital-innovation|QR Dec 2026 households views AI/stablecoins survey
+bis-aer25-ch3|https://www.bis.org/publications/aer-2025/next-generation-monetary-financial-system|AER 2025 ch III tokenised unified ledger, stablecoins
+bis-bull84|https://www.bis.org/publications/bulletin-84-artificial-intelligence-central-banking|Bulletin 84 AI in central banking Jan 2024
+bis-ifc18|https://www.bis.org/publications/ifc-report-18-governance-and-implementation-artificial-intelligence-central-banks|IFC Report 18 Apr 2025 survey AI/ML use end-2024
+bis-wp1194|https://www.bis.org/publications/working-paper-1194-intelligent-financial-system-how-ai-transforming-finance|WP1194 Jun 2024 intelligent financial system
+bis-bp174|https://www.bis.org/publications/paper-174-artificial-intelligence-and-climate-change-balancing-innovation-and-sustainability|BIS Paper 174 Oct 2026 AI & climate
+bis-bp145|https://www.bis.org/publications/paper-145-generative-artificial-intelligence-and-cyber-security-central-banking|BIS Paper 145 May 2024 GenAI cyber security survey
+bis-wp1244|https://www.bis.org/publications/working-paper-1244-artificial-intelligence-and-relationship-lending|WP1244 Feb 2025 AI credit scoring Italian banks
+bis-bull100|https://www.bis.org/publications/bulletin-100-artificial-intelligence-and-human-capital-challenges-central-banks|Bulletin 100 Apr 2025
+bis-wp1291|https://www.bis.org/publications/working-paper-1291-harnessing-artificial-intelligence-monitoring-financial-markets|WP1291 Sep 2025 ML predicting market stress
+bis-wp1321|https://www.bis.org/publications/working-paper-1321-artificial-intelligence-and-growth-advanced-and-emerging-economies-short-run-impact|WP1321 Dec 2025 gen AI and growth across countries
+iosco-quantum|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD833.pdf|2026 Implications of Quantum Computing on Financial Markets
+iosco-token26|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD832.pdf|2026 Tokenization of Financial Assets: 2026 Monitoring Report
+iosco-aitool|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD823.pdf|2026 Supervisory Toolkit for AI Use in Capital Markets
+iosco-suptech|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD826.pdf|2026 SupTech: Mapping the Use of Technology in Financial Supervision
+iosco-ai25|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD788.pdf|2025-03 AI in Capital Markets: Use Cases, Risks, and Challenges (consultation report CR/01/2025)
+iosco-neo|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD810.pdf|2025-11 Neo-Brokers final report
+iosco-token25|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD809.pdf|2025-11 Tokenization of Financial Assets final report
+iosco-cds|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD806.pdf|2025-11 Single-Name CDS Market
+iosco-esgidx|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD804.pdf|2025-10 ESG Indices as Benchmarks
+iosco-finfl|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD795.pdf|2025-05 Finfluencers final report
+iosco-crypto23|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD747.pdf|2023-11 Policy Recommendations for Crypto and Digital Asset Markets
+iosco-defi23|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD754.pdf|2023-12 DeFi policy recommendations
+iosco-private|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD745.pdf|2023-09 Thematic Analysis: Emerging Risks in Private Finance
+iosco-exch|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD779.pdf|2024-11 Evolution in operation, governance & business models of exchanges
+iosco-outage|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD767.pdf|2024-06 Market Outages final
+iosco-clo|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD766.pdf|2024-06 Leveraged Loans and CLOs good practices
+iosco-vcm|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD774.pdf|2024-11 Voluntary Carbon Markets final
+iosco-liq|https://www.iosco.org/library/pubdocs/pdf/IOSCOPD798.pdf|2025-05 Revised Recommendations Liquidity Risk Management for CIS
+fed-fsr|https://www.federalreserve.gov/publications/financial-stability-report.htm|Fed FSR semiannual, latest Nov 2026 (pdf financial-stability-report-20261113.pdf); archive back to 2018; chart data tables
+fed-mpr|https://www.federalreserve.gov/monetarypolicy/publications/mpr_default.htm|Fed Monetary Policy Report semiannual latest Jul 2026
+fed-shed|https://www.federalreserve.gov/consumerscommunities/shed.htm|SHED: Economic Well-Being of US Households in 2025 (May 2026), microdata
+fed-scf25|https://www.federalreserve.gov/publications/files/scf26.pdf|SCF 2025 Bulletin article (scf26.pdf) + data on econres/scfindex.htm
+fed-sr|https://www.federalreserve.gov/publications/supervision-and-regulation-report.htm|Supervision and Regulation Report semiannual latest Jun 2026
+fed-stress26|https://www.federalreserve.gov/supervisionreg/dfa-stress-tests-2026.htm|DFAST 2026 page, scenarios, market shock files
+fed-frps|https://www.federalreserve.gov/paymentsystems/fr-payments-study.htm|Federal Reserve Payments Study
+nyfed-hhdc|https://www.newyorkfed.org/microeconomics/hhdc|NY Fed Quarterly Report on Household Debt and Credit (CCP/Equifax)
+ust-ai24|https://home.treasury.gov/system/files/136/Artificial-Intelligence-in-Financial-Services.pdf|US Treasury AI in Financial Services report Dec 2024 (RFI responses)
+fsoc-ar25|https://home.treasury.gov/system/files/261/FSOC2025AnnualReport.pdf|FSOC 2025 Annual Report + chart data xlsx
+ofr-ar26|https://www.financialresearch.gov/annual-reports/2026-annual-report/|OFR 2026 Annual Report to Congress
+finra-oversight26|https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report|FINRA 2026 Annual Regulatory Oversight Report (incl GenAI section)
+finra-snap26|https://www.finra.org/media-center/reports-studies/2026-industry-snapshot|FINRA 2026 Industry Snapshot (broker-dealer statistics)
+fdic-hh25|https://www.fdic.gov/household-survey|2025 FDIC How America Banks household survey (unbanked/underbanked), data downloads
+fdic-qbp|https://www.fdic.gov/quarterly-banking-profile|FDIC Quarterly Banking Profile
+gao-ai25|https://www.gao.gov/products/gao-25-107197|GAO-25-107197 AI: Use and Oversight in Financial Services May 2025
+ecb-fsr2611|https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202611~e03b919d36.en.html|ECB FSR Nov 2026: AI valuations repricing risk, fiscal, Box 3 debt financing of AI, Box 4 big tech euro bonds, SRT box, statistical annex zip
+ecb-fsr2605|https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202605~50566915a7.en.html|ECB FSR May 2026
+ecb-fsr2511|https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202511~263b5810d4.en.html|ECB FSR Nov 2025
+ecb-fsr24-ai|https://www.ecb.europa.eu/press/financial-stability-publications/fsr/special/html/ecb.fsrart202405_02~58c3ce5246.en.html|ECB FSR May 2024 special feature: The rise of AI: benefits and risks for financial stability
+ecb-ire26|https://www.ecb.europa.eu/press/other-publications/ire/html/ecb.ire202606.en.html|International role of the euro June 2026 + statistical annex + chart data
+ecb-ar25|https://www.ecb.europa.eu/press/annual-reports-financial-statements/annual/html/ecb.ar2025~b7f898b33d.en.html|ECB Annual Report 2025 (May 2026)
+ecb-conv26|https://www.ecb.europa.eu/press/other-publications/convergence/html/ecb.cr202606~30e75ae1c2.en.html|ECB Convergence Report June 2026
+ecb-hfcs|https://www.ecb.europa.eu/stats/ecb_surveys/hfcs/html/index.en.html|HFCS wave 2023 statistical tables (Oct 2026)
+ecb-safe|https://www.ecb.europa.eu/stats/ecb_surveys/safe/html/index.en.html|SAFE survey access to finance of enterprises
+ecb-eb|https://www.ecb.europa.eu/press/economic-bulletin/html/index.en.html|ECB Economic Bulletin (8 issues/yr), latest Issue 7 2026
+ecb-de|https://www.ecb.europa.eu/euro/digital_euro/progress/html/index.en.html|Digital euro progress
+esma-trv226|https://www.esma.europa.eu/sites/default/files/2026-09/ESMA50-1949966494-4282_TRV_Risk_Monitor_2_2026.pdf|ESMA TRV Risk Monitor No.2 2026 (Sep 2026) + statistical annex
+esma-carbon26|https://www.esma.europa.eu/sites/default/files/2026-07/ESMA50-481369926-34622_Carbon_markets_report_2026.pdf|ESMA EU carbon markets 2026
+esma-crowd25|https://www.esma.europa.eu/sites/default/files/2025-12/ESMA50-481369926-30854_ESMA_Market_Report_Crowdfunding_in_the_EU_2025.pdf|ESMA Crowdfunding in the EU 2025
+esma-retail25|https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf|ESMA Costs and Performance of EU Retail Investment Products 2025 (Mar 2026)
+esma-costs25|https://www.esma.europa.eu/sites/default/files/2025-11/ESMA50-1949966494-3918_Report_on_total_costs_of_investing_in_UCITS_and_AIFs.pdf|ESMA total costs of investing in UCITS and AIFs 2025
+esma-prosp25|https://www.esma.europa.eu/sites/default/files/2025-12/ESMA50-801628861-4422_ESMA_Market_Report_-_EU_prospectuses_2025.pdf|ESMA EU prospectuses 2025
+esrb-nbfi26|https://www.esrb.europa.eu/pub/nbfi/html/esrb.nbfi202612.en.html|ESRB EU NBFI Risk Monitoring Chart Pack 2026 (Dec 2026)
+esrb-nbfi25|https://www.esrb.europa.eu/pub/nbfi/html/esrb.nbfi202509.en.html|ESRB EU NBFI Risk Monitor 2025 (Sep 2025)
+esrb-aicyber26|https://www.esrb.europa.eu/pub/pdf/reports/esrb.report202607_AImodelscybercapabilites.en.pdf|ESRB Jul 2026 Addressing frontier AI models with cyber capabilities from a financial stability perspective
+esrb-geo26|https://www.esrb.europa.eu/pub/pdf/reports/esrb.report202601_financialstabilityrisks.en.pdf|ESRB Jan 2026 financial stability risks from geoeconomic fragmentation
+esrb-banknbfi26|https://www.esrb.europa.eu/pub/pdf/reports/esrb.report202602_financialstabilityrisks.en.pdf|ESRB Feb 2026 risks from bank-NBFI linkages
+esrb-crypto25|https://www.esrb.europa.eu/pub/pdf/reports/esrb.report202510_cryptoassets.en.pdf|ESRB Oct 2025 Crypto-assets and DeFi
+esrb-liq25|https://www.esrb.europa.eu/pub/pdf/reports/esrb.report202501_systemicliquidityrisk~90f2044791.en.pdf|ESRB Jan 2025 Systemic liquidity risk monitoring framework
+boe-fsr2611|https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026|BoE FSR Nov 2026 (26 Nov 2026): AI-related interconnections, cyber/operational, bank capital review
+boe-fsr2607|https://www.bankofengland.co.uk/financial-stability-report/2026/july-2026|BoE FSR July 2026
+boe-fsif-ai|https://www.bankofengland.co.uk/financial-stability-in-focus/2025/april-2025|BoE FS in Focus: AI in the financial system Apr 2025
+boe-ai24|https://www.bankofengland.co.uk/report/2024/artificial-intelligence-in-uk-financial-services-2024|BoE/FCA third survey AI & ML in UK financial services Nov 2024
+boe-srs|https://www.bankofengland.co.uk/systemic-risk-survey/2026/2026-h2|BoE Systemic Risk Survey 2026 H2
+boe-mpr2611|https://www.bankofengland.co.uk/monetary-policy-report/2026/november-2026|BoE MPR Nov 2026
+fca-fls24|https://www.fca.org.uk/financial-lives/financial-lives-2024|FCA Financial Lives 2024 survey (UK adults, ~17,950 respondents; data tables)
+eba-rar26|https://eba.europa.eu/publications-and-media/publications/risk-assessment-report-autumn-2026|EBA RAR Autumn 2026: Box 1 AI risks & opportunities, Box 2 quantum, asset quality, funding, op risk
+eiopa-fsr25|https://www.eiopa.europa.eu/publications/financial-stability-report-december-2025_en|EIOPA FSR Dec 2025: private credit, weakening dollar
+boj-fsr2610|https://www.boj.or.jp/en/research/brp/fsr/fsr261023.htm|BoJ Financial System Report Oct 2026
+boj-fsr2604|https://www.boj.or.jp/en/research/brp/fsr/fsr260421.htm|BoJ FSR Apr 2026
+boj-genai26|https://www.boj.or.jp/en/research/brp/fsr/fsrb260824.htm|BoJ Aug 2026 Use and Risk Management of Generative AI by Japanese Financial Institutions (survey)
+boj-banks25|https://www.boj.or.jp/en/research/brp/fsr/fsrb260904.htm|BoJ Financial Results of Japan's Banks for Fiscal 2025
+boj-outlook|https://www.boj.or.jp/en/mopo/outlook/index.htm|BoJ Outlook for Economic Activity and Prices quarterly, latest Oct 2026
+jfsa-ai|https://www.fsa.go.jp/en/news/2025/20250304/aidp.html|Japan FSA AI Discussion Paper Mar 2025 (updated Mar 2026)
+pboc-fsr26|https://www.pbc.gov.cn/jinrongwendingju/146766/146772/2026113009574722361/index.html|PBoC China Financial Stability Report 2026 (released ~30 Nov 2026)
+pboc-fsr25|https://www.pbc.gov.cn/jinrongwendingju/146766/146772/2026010418480420064/index.html|PBoC China Financial Stability Report 2025 (released Jan 2026)
+pboc-fsr24|https://www.pbc.gov.cn/jinrongwendingju/146766/146772/08b4b564775242619f8386232f9f4fae/index.html|PBoC China Financial Stability Report 2024
+pboc-mpr26|https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/2026nhbzczxbg/index.html|PBoC Monetary Policy Implementation Reports 2026 (quarterly)
+pboc-mpr25|https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/f5c4690f2cbd40918bf24c2d39ac58af/index.html|PBoC MPR 2025 quarterly
+rbi-fsr|https://www.rbi.org.in/Scripts/FsReports.aspx|RBI Financial Stability Report semiannual latest June 2026
+rbi-ar26|https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx?year=2026|RBI Annual Report 2025-26 (29 May 2026)
+rbi-freeai|https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?UrlPage=&ID=1306|RBI FREE-AI Committee Report Aug 2025
+boc-fsr26|https://www.bankofcanada.ca/publications/financial-stability-report/financial-stability-report-2026/|Bank of Canada Financial Stability Report 2026
+osfi-ai24|https://www.osfi-bsif.gc.ca/en/about-osfi/reports-publications/osfi-fcac-risk-report-ai-uses-risks-federally-regulated-financial-institutions|OSFI-FCAC Risk Report AI uses and risks at FRFIs (Sep 2024)
+rba-fsr2610|https://www.rba.gov.au/publications/fsr/2026/oct/|RBA Financial Stability Review Oct 2026
+asic-ai24|https://www.asic.gov.au/regulatory-resources/find-a-document/reports/rep-798-beware-the-gap-governance-arrangements-in-the-face-of-ai-innovation|ASIC REP 798 Beware the gap: AI governance at 23 licensees, 624 use cases (Oct 2024)
+snb-fsr26|https://www.snb.ch/en/publications/financial-stability-report/2026/stabrep_2026|SNB Financial Stability Report 2026
+mas-fsr26|https://www.mas.gov.sg/publications/financial-stability-review/2026/financial-stability-review-2026|MAS Financial Stability Review 2026
+mas-mindforge|https://www.mas.gov.sg/schemes-and-initiatives/project-mindforge|MAS Project MindForge: GenAI risk framework whitepaper & AI risk management handbook with banks
+imf-gfsr2610|https://www.imf.org/en/publications/gfsr/issues/2026/10/13/global-financial-stability-report-october-2026|IMF GFSR Oct 2026 Resilience, Risk, and Transformation: ch1 AI corrections, sovereign yields, cyber; ch2 hedge funds (~13tn); ch3 tokenization [WebFetch]
+imf-gfsr2604|https://www.imf.org/en/publications/gfsr/issues/2026/04/14/global-financial-stability-report-april-2026|IMF GFSR Apr 2026: Middle East war, ch2 capital flows to EMs role of nonbank investors [WebFetch]
+imf-gfsr2510|https://www.imf.org/en/publications/gfsr/issues/2025/10/14/global-financial-stability-report-october-2025|IMF GFSR Oct 2025 Shifting Ground beneath the Calm: ch2 FX market risk & resilience; ch3 EM sovereign debt landscape [WebFetch]
+imf-gfsr2410|https://www.imf.org/en/publications/gfsr/issues/2024/10/22/global-financial-stability-report-october-2024|IMF GFSR Oct 2024, ch3 Advances in AI: implications for capital market activities [search]
+imf-weo2610|https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026|IMF WEO Oct 2026 Resilience Under Strain: ch2 cost-of-living crises lessons, ch3 spillovers from corporate income taxation [WebFetch]
+imf-sdn-ai|https://www.imf.org/en/publications/staff-discussion-notes/issues/2024/01/14/gen-ai-artificial-intelligence-and-the-future-of-work-542379|IMF SDN 2024/001 Gen-AI and the Future of Work (AI exposure ~40% jobs, AI preparedness) [search]
+wb-gep|https://www.worldbank.org/en/publication/global-economic-prospects|World Bank Global Economic Prospects (Jan/Jun), latest 2026 'Navigating a Cloudy Outlook' Middle East energy shock
+wb-findex25|https://www.worldbank.org/en/publication/globalfindex|Global Findex Database 2025 (financial inclusion survey, ~140 economies)
+wb-wdr24|https://www.worldbank.org/en/publication/wdr2024|WDR 2024 The Middle-Income Trap
+wb-wdr26|https://www.worldbank.org/en/publication/wdr2026|WDR 2026 The Promise of Artificial Intelligence
+wb-carbon26|https://www.worldbank.org/en/publication/state-and-trends-of-carbon-pricing|State and Trends of Carbon Pricing 2026
+wb-dpt|https://www.worldbank.org/en/publication/digital-progress-and-trends-report|Digital Progress and Trends Report
+wb-finpro26|https://www.worldbank.org/en/publication/finance-and-prosperity-2026|Finance & Prosperity 2026 (financial sector in LMICs: supervision, safety nets)
+wb-finpro24|https://www.worldbank.org/en/publication/finance-and-prosperity-2024|Finance & Prosperity 2024 (first edition: sovereign-bank nexus)
+wb-eap|https://www.worldbank.org/en/publication/east-asia-and-pacific-economic-update|East Asia & Pacific Economic Update Oct 2026 (AI supply chains, China)
+oecd-eo262|https://www.oecd.org/en/publications/oecd-economic-outlook-volume-2026-issue-2_7d1b78b8-en.html|OECD Economic Outlook 2026 Issue 2 (Dec 2026): Middle East supply constraints, rising long-term rates
+oecd-gio|https://www.oecd.org/en/publications/global-investment-outlook_77e85b04-en.html|OECD Global Investment Outlook (inaugural, 2026): FDI, geoeconomic competition, tech
+oecd-aisup|https://www.oecd.org/en/publications/supervision-of-artificial-intelligence-in-finance_92743dc1-en.html|OECD Supervision of AI in finance
+oecd-aiopen|https://www.oecd.org/en/publications/artificial-intelligence-and-open-finance_eb511c3c-en.html|OECD AI and open finance
+oecd-acmr26|https://www.oecd.org/en/publications/asia-capital-markets-report-2026_08f87bed-en.html|OECD Asia Capital Markets Report 2026
+oecd-genai|https://www.oecd.org/en/publications/generative-artificial-intelligence-in-finance_ac7149cc-en.html|OECD Generative AI in finance (Dec 2023)
+oecd-aireg|https://www.oecd.org/en/publications/regulatory-approaches-to-artificial-intelligence-in-finance_f1498c02-en.html|OECD Regulatory approaches to AI in finance (Sep 2024), 49 jurisdictions survey
+oecd-finlit23|https://www.oecd.org/en/publications/oecd-infe-2023-international-survey-of-adult-financial-literacy_56003a32-en.html|OECD/INFE 2023 adult financial literacy survey 39 countries
+oecd-gdr26|https://www.oecd.org/en/publications/global-debt-report-2026_e9d80efd-en.html|OECD Global Debt Report 2026 (Mar 2026): sovereign & corporate bond markets, refinancing, AI financing
+oecd-pmf25|https://www.oecd.org/en/publications/pension-markets-in-focus-2025_b095d0a0-en.html|OECD Pension Markets in Focus 2025 data to end-2024
+oecd-pag25|https://www.oecd.org/en/publications/pensions-at-a-glance-2025_e40274c1-en.html|OECD Pensions at a Glance 2025
+oecd-cgf25|https://www.oecd.org/en/publications/oecd-corporate-governance-factbook-2025_f4f43735-en.html|OECD Corporate Governance Factbook 2025 (~50 jurisdictions)
+oecd-po26|https://www.oecd.org/en/publications/oecd-pensions-outlook-2026_a51aa775-en.html|OECD Pensions Outlook 2026 (8th edition)
+sifma-fb|https://www.sifma.org/research/statistics/fact-book|SIFMA Capital Markets Fact Book (annual)
+ai-index26|https://hai.stanford.edu/ai-index/2026-ai-index-report|Stanford HAI AI Index Report 2026
+ai-index25-econ|https://hai.stanford.edu/ai-index/2025-ai-index-report/economy|AI Index 2025 Economy chapter (AI investment, adoption, labor)
+stateofai26|https://www.stateof.ai/|State of AI Report 2026 (Air Street Capital)
+ngfs-p5|https://www.ngfs.net/en/publications-and-statistics/publications/ngfs-climate-scenarios-central-banks-and-supervisors-phase-v|NGFS climate scenarios Phase V (Nov 2024)
+wef-grr26|https://www.weforum.org/publications/global-risks-report-2026|WEF Global Risks Report 2026
+wef-foj25|https://www.weforum.org/publications/the-future-of-jobs-report-2025|WEF Future of Jobs 2025
+cpi-glcf25|https://www.climatepolicyinitiative.org/publication/global-landscape-of-climate-finance-2025/|CPI Global Landscape of Climate Finance 2025
+ebrd-tr|https://www.ebrd.com/transition-report|EBRD Transition Report (annual)
+wef-aifs25|https://www.weforum.org/publications/artificial-intelligence-in-financial-services|WEF AI in Financial Services white paper (Jan 2025, Industries in the Intelligent Age series)
+wef-aiplay|https://www.weforum.org/publications/the-ai-playbook-for-financial-services/|WEF The AI Playbook for Financial Services (2026)
+wef-fintech25|https://www.weforum.org/publications/the-future-of-global-fintech-2025/|WEF/CCAF Future of Global Fintech 2nd ed (2025) global fintech survey
+ccaf-ai26|https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/2026-global-ai-in-financial-services-report/|CCAF 2026 Global AI in Financial Services Report (Apr 2026) adoption, impact, risks survey
+cfa-xai25|https://rpc.cfainstitute.org/research/reports/2025/explainable-ai-in-finance|CFA Institute Explainable AI in Finance (2025)
+cfa-aiwash25|https://rpc.cfainstitute.org/research/reports/2025/ai-washing|CFA Institute AI Washing: Risks and Solutions for Investors (2025)
+imf-esr26|https://www.imf.org/en/publications/esr/issues/2026/07/30/external-sector-report-2026|IMF External Sector Report 2026: Amid Rising Imbalances, the Case for Rebalancing [search]
+bis-bp141|https://www.bis.org/publications/paper-141-will-real-stablecoin-please-stand-up|BIS Paper 141 Nov 2023: 68 stablecoins, none held peg at all times
+bis-wp1340|https://www.bis.org/publications/working-paper-1340-stablecoin-flows-and-spillovers-fx-markets|WP1340 Mar 2026: 4 USD stablecoins vs 27 fiat currencies, FX spillovers
+bis-wp1359|https://www.bis.org/publications/working-paper-1359-anatomy-stablecoin-transactions|WP1359 Jun 2026 anatomy of stablecoin transactions (on-chain)
+bis-wp1382|https://www.bis.org/publications/working-paper-1382-are-stablecoins-and-bank-deposits-substitutes|WP1382 Oct 2026 stablecoins vs bank deposits, weekly US data
+cpmi-stable23|https://www.bis.org/publications/considerations-use-stablecoin-arrangements-cross-border-payments|CPMI Oct 2023 stablecoin arrangements in cross-border payments
+bis-bull106|https://www.bis.org/publications/bulletin-106-retail-investors-private-credit|BIS Bulletin 106 Jul 2025 retail investors in private credit (BDCs, ETFs)
+bis-wp1267|https://www.bis.org/publications/working-paper-1267-collateralized-lending-private-credit|WP1267 May 2025 collateralized lending in private credit, US loan-level data
+bis-fsi65|https://www.bis.org/publications/fsi-insight-65-mind-climate-related-protection-gap-reinsurance-pricing-and-underwriting-considerations|FSI Insights 65 Mar 2025 climate protection gap reinsurance
+bcbs-wp40|https://www.bis.org/publications/effects-climate-change-related-risks-banks-literature-review|BCBS WP40 Dec 2023 literature review climate risks & banks
+bis-fsiop23|https://www.bis.org/publications/fsi-paper-23-rising-tide-climate-finance-scope-adjust-prudential-treatment|FSI OP23 Nov 2024 climate finance prudential treatment
+pboc-rmb26|https://www.pbc.gov.cn/huobizhengceersi/214481/3871621/2026092417255087166/index.html|PBoC 2026 RMB Internationalization Report (Sep 2026)
+pboc-rmb25|https://www.pbc.gov.cn/huobizhengceersi/214481/3871621/5885243/index.html|PBoC 2025 RMB Internationalization Report
+pboc-regional24|https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125960/126049/5415491/73300d7391b844e5958cfd6fd8d18f59/index.html|PBoC China Regional Financial Operation Report 2024
+pboc-aml24|https://www.pbc.gov.cn/fanxiqianju/135153/135282/index.html|PBoC China Anti-Money Laundering Report 2024 (Jan 2026) & ML/TF national risk assessment summary 2025
+buba-fsr26|https://www.bundesbank.de/en/tasks/topics/finanzstabilitaetsbericht-1014304|Bundesbank Financial Stability Review 2026 (12 Nov 2026)
+hkma-mfsr2609|https://www.hkma.gov.hk/eng/data-publications-and-research/publications/half-yearly-monetary-financial-stability-report/202609/|HKMA Half-Yearly Monetary & Financial Stability Report Sep 2026
+imf-weo2604|https://www.imf.org/en/publications/weo/issues/2026/04/14/world-economic-outlook-april-2026|IMF WEO Apr 2026 Global Economy in the Shadow of War [search]
+mercer-gpi26|https://www.mercer.com/insights/investments/market-outlook-and-trends/mercer-cfa-global-pension-index/|Marsh (Mercer) CFA Institute Global Pension Index 2026
+swissre-wi26|https://www.swissre.com/institute/research/sigma-research/sigma-2026-07-world-insurance.html|Swiss Re sigma World Insurance in 2026 (Jul 2026): premiums by country, AI investment boom insurance
+bcg-gam26|https://www.bcg.com/publications/2026/an-imperative-for-growth-and-the-new-economics-of-asset-management|BCG Global Asset Management Report 2026 (AuM 147tn end-2025)
+mck-gbar26|https://www.mckinsey.com/industries/financial-services/our-insights/global-banking-annual-review-may-2026|McKinsey Global Banking Annual Review 2026: Precision with speed [WebFetch]
+imf-fm2604|https://www.imf.org/en/publications/fm/issues/2026/04/15/fiscal-monitor-april-2026|IMF Fiscal Monitor Apr 2026 Fiscal Policy under Pressure: High Debt, Rising Risks [search]
+imf-aicyber26|https://www.imf.org/en/publications/imf-notes/issues/2026/06/29/artificial-intelligence-and-cybersecurity-in-the-financial-sector-576706|IMF Note Jun 2026 AI and Cybersecurity in the Financial Sector [WebFetch]
+imf-tnm-ai25|https://www.imf.org/en/publications/tnm/issues/2025/12/24/regulatory-considerations-regarding-accelerated-use-of-ai-in-securities-markets-571909|IMF Technical Note 2025/016 Regulatory considerations accelerated use of AI in securities markets [WebFetch]
+rbi-tpb25|https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61902|RBI Report on Trend and Progress of Banking in India 2024-25 (Dec 2025)
+bis-cgide-token25|https://www.bis.org/publications/leveraging-tokenisation-payments-and-financial-transactions|BIS CGIDE (Americas) Apr 2025 Leveraging tokenisation for payments and financial transactions
+bis-bull107|https://www.bis.org/publications/bulletin-107-tokenisation-government-bonds-assessment-and-roadmap|BIS Bulletin 107 Jul 2025 Tokenisation of government bonds
+cpmi-token24|https://www.bis.org/publications/tokenisation-context-money-and-other-assets-concepts-and-implications-central-banks|CPMI/MC Oct 2024 Tokenisation of money and other assets
+bis-agora26|https://www.bis.org/publications/project-agora-shared-programmable-platform-wholesale-cross-border-payments|BIS Innovation Hub Project Agora report May 2026 (7 central banks, 40+ banks)
+bis-wp1250|https://www.bis.org/publications/working-paper-1250-predicting-financial-market-stress-machine-learning|WP1250 Mar 2025 ML predicting market stress with market condition indicators (Treasury, FX, money markets)
+bis-aurora23|https://www.bis.org/publications/project-aurora-power-data-technology-and-collaboration-combat-money-laundering-across-institutions-and-borders|BIS Innovation Hub Project Aurora May 2023: ML & graph analytics for AML on synthetic data
+bis-gingado|https://www.bis.org/publications/working-paper-1122-gingado-machine-learning-library-focused-economics-and-finance|BIS WP1122 Sep 2023 gingado open-source ML library for economics & finance
+fsb-nbfi25|https://www.fsb.org/2025/12/global-monitoring-report-on-nonbank-financial-intermediation-2025/|FSB GMR NBFI 2025 (Dec 2025): NBFI assets USD 256.8tn end-2024, wholesale funding, finance companies' loans
+esma-aifunds25|https://www.esma.europa.eu/sites/default/files/2025-02/ESMA50-43599798-9923_TRV_Article_Artificial_intelligence_in_EU_investment_funds.pdf|ESMA TRV article Feb 2025 AI in EU investment funds: adoption, strategies, portfolio exposures to AI
+ngfs-nature26|https://www.ngfs.net/en/press-release/ngfs-provides-new-tools-manage-nature-related-financial-risks|NGFS Apr 2026 nature-related financial risks package (supervision note, nature data note, nature scenarios modelling)
+amf-mro26|https://www.amf-france.org/en/news-publications/publications/reports-research-and-analysis/2026-markets-and-risks-outlook|AMF (France) 2026 Markets and Risks Outlook
+bcb-fsr2610|https://www.bcb.gov.br/content/publications/financialstabilityreport/202610/fsrFullRep.pdf|Banco Central do Brasil Financial Stability Report Oct 2026 (English full report)
+fca-ailive25|https://www.fca.org.uk/publications/feedback-statements/fs25-5-ai-live-testing|FCA FS25/5 AI Live Testing feedback statement (2025)
+bok-fsr|https://www.bok.or.kr/eng/singl/newsDataEng/list.do?menuNo=400219|Bank of Korea Financial Stability Report (semiannual, English) list, latest Jun 2026
+saif-shesg24|https://imsportal.saif.sjtu.edu.cn/statics/uploadfiles/proffiles/8c5e73d5-d58d-44da-b535-1a351c8954df-1.pdf|SAIF official Chinese PDF (104 pp), listed on saif.sjtu.edu.cn/research-report
+saif-shesg25|https://en.saif.sjtu.edu.cn/uploads/reports/The%20Implementation%20of%20Sustainable%20Development-The%20Shanghai%20ESG%20Development%20Report%202025.pdf|SAIF English PDF; no official Chinese full text found
+saif-shfesg25|https://desk.sh.gov.cn/zyfw/fxbg/20260129/b3feb52455104f0395b49e945f019f50.html|Shanghai govt going-global platform page with PDF
+saif-shesg26|https://www.saif.sjtu.edu.cn/uploads/file/reports/%E8%B7%B5%E8%A1%8C%E5%8F%AF%E6%8C%81%E7%BB%AD%E5%8F%91%E5%B1%95%E4%B9%8B%E8%B7%AF--2026%E4%B8%8A%E6%B5%B7ESG%E5%8F%91%E5%B1%95%E6%8A%A5%E5%91%8A.pdf|SAIF official Chinese PDF, decoded from user poster QR; verified 200 application/pdf

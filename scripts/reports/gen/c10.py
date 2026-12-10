@@ -1,0 +1,67 @@
+# ---------- IMF ----------
+E('imf-gfsr2610','2026-10','IMF',['GL'],['finstab','ai','nbfi','digital'],['imf'],10,'S',
+ 'IMF Global Financial Stability Report, October 2026: Resilience, Risk, and Transformation','IMF《全球金融稳定报告》2026年10月：韧性、风险与转型',
+ 'Ch. 1: elevated risks from possible AI-related equity corrections, sovereign-yield spikes and cyber threats; Ch. 2: hedge funds (~USD 13 trillion) as liquidity providers and amplifiers of stress; Ch. 3: tokenisation of assets and its leverage, liquidity and technology risks.',
+ '第一章：AI 相关股市回调、主权收益率飙升和网络威胁带来的高风险；第二章：对冲基金（约 13 万亿美元）作为流动性提供者和压力放大器；第三章：资产代币化及其杠杆、流动性和技术风险。',
+ ['Flagship global risk assessment to cite','Hedge-fund leverage facts and tokenisation evidence'],
+ ['可引用的全球风险旗舰评估','对冲基金杠杆事实和代币化证据'])
+E('imf-gfsr2604','2026-04','IMF',['GL'],['finstab','nbfi','macro'],['imf'],9,'S',
+ 'IMF Global Financial Stability Report, April 2026','IMF《全球金融稳定报告》2026年4月',
+ 'Markets confronting the war in the Middle East and amplification risks; Ch. 2 on capital flows to emerging markets and the role of global non-bank investors (hedge funds, passive funds and ETFs most sensitive to global risk).',
+ '市场面对中东战争和风险放大；第二章讨论流向新兴市场的资本和全球非银投资者的作用（对冲基金、被动基金和 ETF 对全球风险最敏感）。',
+ ['EM portfolio-flow sensitivity estimates','Investor-type heterogeneity'],
+ ['新兴市场组合资本流动敏感度估计','投资者类型异质性'])
+E('imf-gfsr2510','2025-10','IMF',['GL'],['finstab','macro','bond'],['imf'],9,'S',
+ 'IMF Global Financial Stability Report, October 2025: Shifting Ground beneath the Calm','IMF《全球金融稳定报告》2025年10月：平静之下的暗流',
+ 'Ch. 1 elevated risks from stretched valuations and NBFI-bank links; Ch. 2 risk and resilience in the global FX market; Ch. 3 the changing landscape of emerging-market sovereign debt (local-currency markets).',
+ '第一章：估值偏高和非银-银行关联带来的风险；第二章：全球外汇市场的风险与韧性；第三章：新兴市场主权债务格局变化（本币市场）。',
+ ['FX-market structure facts','EM local-currency debt research'],
+ ['外汇市场结构事实','新兴市场本币债务研究'])
+E('imf-gfsr2410','2024-10','IMF',['GL'],['ai','finstab','inst'],['imf'],9,'O',
+ 'IMF GFSR October 2024 (incl. Ch. 3: Advances in AI: implications for capital market activities)','IMF《全球金融稳定报告》2024年10月（含第三章：AI 进展对资本市场活动的影响）',
+ 'Ch. 3 uses patent data, fund filings and market data to show AI could raise market efficiency but also volatility and speed of reactions; documents AI-driven ETF trading and higher turnover.',
+ '第三章利用专利数据、基金披露和市场数据，显示 AI 可能提高市场效率，但也会增加波动和反应速度；记录 AI 驱动的 ETF 交易和更高换手率。',
+ ['Core IMF empirical chapter on AI in markets','Data sources to replicate (AI patents, fund text)'],
+ ['IMF 关于 AI 与市场的核心实证章节','可复制的数据来源（AI 专利、基金文本）'])
+E('imf-weo2610','2026-10','IMF',['GL'],['macro'],['imf'],10,'S',
+ 'IMF World Economic Outlook, October 2026: Resilience Under Strain, Urgent Choices','IMF《世界经济展望》2026年10月：承压的韧性与紧迫的选择',
+ 'Global and country forecasts (WEO database); Ch. 2 lessons from cost-of-living crises (targeted transfers vs price suppression); Ch. 3 spillovers from corporate income taxation and profit shifting.',
+ '全球和国别预测（WEO 数据库）；第二章：生活成本危机的经验（定向转移支付 vs 压价）；第三章：企业所得税溢出与利润转移。',
+ ['WEO forecasts as control variables','Tax-spillover evidence'],
+ ['用 WEO 预测作控制变量','税收溢出证据'])
+E('imf-weo2604','2026-04','IMF',['GL'],['macro'],['imf'],9,'S',
+ 'IMF World Economic Outlook, April 2026: Global Economy in the Shadow of War','IMF《世界经济展望》2026年4月：战争阴影下的全球经济',
+ 'Spring WEO with forecasts after the Middle East conflict and energy shock, analytical chapters and statistical appendix.',
+ '春季《世界经济展望》，含中东冲突和能源冲击后的预测、分析章节和统计附录。',
+ ['Forecast vintages for real-time analysis','Statistical appendix tables'],
+ ['实时分析的预测版本','统计附录表格'])
+E('imf-fm2604','2026-04','IMF',['GL'],['macro','bond'],['imf'],8,'S',
+ 'IMF Fiscal Monitor, April 2026: Fiscal Policy under Pressure: High Debt, Rising Risks','IMF《财政监测报告》2026年4月：承压的财政政策——高债务与上升的风险',
+ 'Public debt and deficit projections for all countries, debt-at-risk analysis and fiscal policy recommendations.',
+ '所有国家的公共债务和赤字预测、风险债务分析及财政政策建议。',
+ ['Government debt projections','Sovereign-risk research'],
+ ['政府债务预测','主权风险研究'])
+E('imf-esr26','2026-07','IMF',['GL','CN','US'],['macro'],['imf'],8,'A',
+ 'IMF External Sector Report 2026: Amid Rising Imbalances, the Case for Rebalancing','IMF《2026年外部部门报告》：失衡上升下的再平衡',
+ 'Assessment of current-account balances, exchange rates and external positions of the largest economies (incl. China and US) using the EBA methodology, with online annexes.',
+ '用 EBA 方法评估主要经济体（包括中国和美国）的经常账户、汇率和对外头寸，附在线附录。',
+ ['Current-account gap estimates by country','Global imbalance research'],
+ ['各国经常账户缺口估计','全球失衡研究'])
+E('imf-sdn-ai','2024-01','IMF',['GL'],['ai','macro'],['aioe'],9,'O',
+ 'IMF Staff Discussion Note: Gen-AI: Artificial Intelligence and the Future of Work','IMF 工作人员讨论说明：生成式 AI——人工智能与工作的未来',
+ 'Estimates that about 40% of global employment is exposed to AI (60% in advanced economies), distinguishes complementarity vs substitution, and introduces an AI Preparedness Index for 125 countries.',
+ '估计全球约 40% 的就业暴露于 AI（发达经济体 60%），区分互补与替代，并提出覆盖 125 个国家的 AI 准备度指数。',
+ ['Cite AI-exposure shares','Country AI Preparedness Index as a variable'],
+ ['引用 AI 暴露比例','国家 AI 准备度指数作为变量'])
+E('imf-aicyber26','2026-06','IMF',['GL'],['ai','finstab'],[],7,'O',
+ 'IMF Note: Artificial Intelligence and Cybersecurity in the Financial Sector','IMF 说明：金融业的人工智能与网络安全',
+ 'Argues the main stability threat is AI-enabled attacks spreading through shared infrastructure and common service providers; recommends limiting breach impact, stronger recovery and international cooperation.',
+ '认为主要稳定威胁是 AI 驱动的攻击通过共享基础设施和共同服务商扩散；建议限制入侵影响、加强恢复和国际合作。',
+ ['AI-cyber systemic-risk framing','Policy recommendations'],
+ ['AI 网络系统性风险框架','政策建议'])
+E('imf-tnm-ai25','2025-12','IMF',['GL'],['ai','reg','inst'],[],7,'O',
+ 'IMF Technical Note 2025/016: Regulatory considerations for accelerated use of AI in securities markets','IMF 技术说明 2025/016：证券市场加速使用 AI 的监管考量',
+ 'Reviews AI and gen-AI adoption in securities markets in advanced and emerging economies, supervisory responses to data, model, cyber and stability risks, and recommended practices.',
+ '审视发达和新兴经济体证券市场的 AI 与生成式 AI 采用、监管机构对数据、模型、网络和稳定风险的应对，以及建议做法。',
+ ['Cross-country regulatory comparison','EM-specific AI issues'],
+ ['跨国监管比较','新兴市场特有的 AI 问题'])

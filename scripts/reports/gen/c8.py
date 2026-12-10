@@ -1,0 +1,117 @@
+# ---------- Japan ----------
+E('boj-fsr2610','2026-10','Bank of Japan',['JP'],['finstab','bank'],['boj'],8,'S',
+ 'Bank of Japan Financial System Report, October 2026','日本银行《金融系统报告》2026年10月',
+ 'Semiannual assessment of Japan\'s financial system: bank and shinkin profitability, interest-rate risk as policy rates rise, overseas credit exposures, macro stress tests; with charts.',
+ '日本金融体系的半年度评估：银行和信用金库盈利、加息下的利率风险、海外信贷敞口、宏观压力测试；附图表。',
+ ['Japanese bank risk indicators','Effects of BoJ policy normalisation on banks'],
+ ['日本银行风险指标','日本央行政策正常化对银行的影响'])
+E('boj-fsr2604','2026-04','Bank of Japan',['JP'],['finstab','bank'],['boj'],7,'S',
+ 'Bank of Japan Financial System Report, April 2026','日本银行《金融系统报告》2026年4月',
+ 'Previous edition, with macro stress testing and analysis of financial cycle indicators (heat map).',
+ '上一期，含宏观压力测试和金融周期指标分析（热力图）。',
+ ['Financial activity heat map','Time comparison'],
+ ['金融活动热力图','时间比较'])
+E('boj-genai26','2026-08','Bank of Japan',['JP'],['ai','bank'],[],7,'O',
+ 'BoJ: Use and Risk Management of Generative AI by Japanese Financial Institutions','日本银行：日本金融机构对生成式 AI 的使用与风险管理',
+ 'Survey results on how Japanese banks and other institutions use generative AI (internal efficiency, customer service), governance arrangements and risk-management challenges.',
+ '调查日本银行等金融机构如何使用生成式 AI（内部效率、客服）、治理安排和风险管理挑战。',
+ ['Japanese AI adoption statistics','Cross-country comparison with UK survey'],
+ ['日本 AI 采用统计','与英国调查的跨国比较'])
+E('boj-banks25','2026-09','Bank of Japan',['JP'],['bank'],['boj'],6,'A',
+ "BoJ: Financial Results of Japan's Banks for Fiscal 2025","日本银行：日本银行业 2025 财年财务结果",
+ 'Analysis of Japanese banks\' FY2025 profits, net interest income, credit costs, securities gains/losses and capital ratios.',
+ '分析日本银行业 2025 财年利润、净利息收入、信用成本、证券损益和资本充足率。',
+ ['Aggregate Japanese bank financials','Net interest income response to rate hikes'],
+ ['日本银行汇总财务数据','净利息收入对加息的反应'])
+E('boj-outlook','2026-10','Bank of Japan',['JP'],['mp','macro'],['boj'],7,'Q',
+ 'BoJ Outlook for Economic Activity and Prices','日本银行《经济活动与物价展望》',
+ 'Quarterly outlook report with the Policy Board\'s growth and inflation forecasts (median and range) and risk assessment; full text and "The Bank\'s View" summary.',
+ '季度展望报告，含政策委员会对增长和通胀的预测（中位数和区间）及风险评估；有全文和"本行观点"摘要。',
+ ['BoJ forecast data for expectations research','Policy narrative for Japan'],
+ ['预期研究中的日本央行预测数据','日本政策叙述'])
+E('jfsa-ai','2025-03','Japan FSA',['JP'],['ai','reg'],[],7,'O',
+ 'Japan FSA AI Discussion Paper','日本金融厅 AI 讨论文件',
+ 'FSA discussion paper (updated March 2026) on promoting sound AI use in Japanese finance: use cases, risks, and FSA\'s supervisory stance and support measures.',
+ '金融厅讨论文件（2026 年 3 月更新），关于促进日本金融业稳健使用 AI：用例、风险、监管立场和支持措施。',
+ ['Japan AI regulatory approach','Comparative regulation coding'],
+ ['日本 AI 监管思路','比较监管编码'])
+# ---------- China ----------
+E('pboc-fsr26','2026-11','People\'s Bank of China',['CN'],['finstab','china','bank'],['pboc'],9,'A',
+ 'China Financial Stability Report 2026','中国人民银行《中国金融稳定报告（2026）》',
+ 'PBoC\'s annual assessment of China\'s macro-financial environment, banking, securities, insurance and financial markets, with bank stress tests and central bank ratings of financial institutions.',
+ '人民银行年度评估中国宏观金融环境、银行业、证券业、保险业和金融市场，包含银行压力测试和央行金融机构评级结果。',
+ ['Official stress-test results for Chinese banks','Data on high-risk institutions from central bank ratings'],
+ ['中国银行业官方压力测试结果','央行评级中高风险机构数据'])
+E('pboc-fsr25','2026-01','People\'s Bank of China',['CN'],['finstab','china','bank'],['pboc'],8,'A',
+ 'China Financial Stability Report 2025','中国人民银行《中国金融稳定报告（2025）》',
+ 'Previous edition: risks in property, local government financing vehicles, small and medium banks, and results of stress tests on 4,000+ banks.',
+ '上一期：房地产、地方融资平台、中小银行风险，以及对 4000 多家银行的压力测试结果。',
+ ['LGFV and property risk facts','Time comparison'],
+ ['地方融资平台和房地产风险事实','时间比较'])
+E('pboc-fsr24','2024','People\'s Bank of China',['CN'],['finstab','china'],['pboc'],7,'A',
+ 'China Financial Stability Report 2024','中国人民银行《中国金融稳定报告（2024）》',
+ 'Earlier edition covering 2023 developments and risk resolution of small and medium financial institutions.',
+ '较早一期，涵盖 2023 年情况和中小金融机构风险化解。',
+ ['Panel of annual official assessments','Risk resolution history'],
+ ['年度官方评估面板','风险化解历史'])
+E('pboc-mpr26','2026','People\'s Bank of China',['CN'],['mp','china'],['pboc','chinabond'],8,'Q',
+ 'PBoC China Monetary Policy Report 2026 (quarterly)','中国人民银行《2026年中国货币政策执行报告》（季度）',
+ 'Quarterly reports on money and credit, interest rates (LPR), RMB exchange rate, policy operations and outlook, with special columns (专栏) on policy topics.',
+ '季度报告，介绍货币信贷、利率（LPR）、人民币汇率、政策操作和展望，并附政策专栏。',
+ ['Text source for Chinese monetary-policy sentiment indices','Official explanations of policy tools'],
+ ['构建中国货币政策文本情绪指数的来源','政策工具的官方解释'])
+E('pboc-mpr25','2025','People\'s Bank of China',['CN'],['mp','china'],['pboc'],7,'Q',
+ 'PBoC China Monetary Policy Report 2025 (quarterly)','中国人民银行《2025年中国货币政策执行报告》（季度）',
+ 'The four 2025 quarterly reports; useful as a consistent text corpus for China monetary-policy research.',
+ '2025 年四期季度报告；可作为中国货币政策研究的一致文本语料。',
+ ['Text corpus','Policy timeline'],
+ ['文本语料','政策时间线'])
+E('pboc-rmb26','2026-09','People\'s Bank of China',['CN','GL'],['china','macro','digital'],[],8,'A',
+ 'RMB Internationalization Report 2026','中国人民银行《2026年人民币国际化报告》',
+ 'Annual report on cross-border RMB receipts and payments, RMB in trade and investment, offshore markets, swap lines, CIPS and the RMB\'s share in global payments and reserves.',
+ '年度报告：跨境人民币收付、贸易和投资中的人民币、离岸市场、货币互换、CIPS，以及人民币在全球支付和储备中的份额。',
+ ['Official data on RMB cross-border use','Pair with BIS triennial and ECB international role report'],
+ ['人民币跨境使用的官方数据','可与 BIS 三年调查和欧洲央行报告配合'])
+E('pboc-rmb25','2025','People\'s Bank of China',['CN','GL'],['china','macro'],[],7,'A',
+ 'RMB Internationalization Report 2025','中国人民银行《2025年人民币国际化报告》',
+ 'Previous edition with 2024 data on RMB cross-border flows and international use.',
+ '上一期，含 2024 年人民币跨境流动和国际使用数据。',
+ ['Time series of RMB internationalisation','Data appendix'],
+ ['人民币国际化时间序列','数据附录'])
+E('pboc-regional24','2024','People\'s Bank of China',['CN'],['china','macro','bank'],['pboc'],6,'A',
+ 'China Regional Financial Operation Report 2024','中国人民银行《中国区域金融运行报告（2024）》',
+ 'Annual report on regional credit, deposits, financial institutions and economic conditions across China\'s provinces and regions.',
+ '关于中国各省和区域信贷、存款、金融机构和经济状况的年度报告。',
+ ['Province-level financial facts','Regional heterogeneity in credit'],
+ ['省级金融事实','信贷的区域异质性'])
+E('pboc-aml24','2026-01','People\'s Bank of China',['CN'],['china','reg'],[],5,'A',
+ 'China Anti-Money Laundering Report 2024 and national ML/TF risk assessment','中国人民银行《2024年中国反洗钱报告》及洗钱风险评估',
+ 'Annual AML report (enforcement statistics, suspicious transaction reports) and the 2025 national money laundering/terrorist financing risk assessment summary (Chinese and English).',
+ '年度反洗钱报告（执法统计、可疑交易报告）及 2025 年国家洗钱和恐怖融资风险评估摘要（中英文）。',
+ ['AML enforcement statistics','Background for financial crime research'],
+ ['反洗钱执法统计','金融犯罪研究背景'])
+# ---------- India ----------
+E('rbi-fsr','2026-06','Reserve Bank of India',['IN'],['finstab','bank'],['rbi'],8,'S',
+ 'RBI Financial Stability Report (semiannual)','印度储备银行《金融稳定报告》（半年度）',
+ 'Semiannual report on Indian banks and NBFCs: asset quality (GNPA), capital, macro stress tests, systemic risk survey and interconnectedness; latest June 2026.',
+ '关于印度银行和非银金融公司的半年度报告：资产质量（不良率）、资本、宏观压力测试、系统性风险调查和关联度；最新为 2026 年 6 月。',
+ ['Indian bank NPA and stress-test data','Systemic risk survey'],
+ ['印度银行不良资产和压力测试数据','系统性风险调查'])
+E('rbi-ar26','2026-05','Reserve Bank of India',['IN'],['mp','bank'],['rbi'],7,'A',
+ 'RBI Annual Report 2025-26','印度储备银行 2025-26 年年报',
+ 'Review of the Indian economy, monetary policy operations, banking regulation, payments (UPI) and the RBI balance sheet.',
+ '回顾印度经济、货币政策操作、银行监管、支付（UPI）和央行资产负债表。',
+ ['Official statistics and narrative for India','UPI and payments facts'],
+ ['印度官方统计和叙述','UPI 与支付事实'])
+E('rbi-tpb25','2025-12','Reserve Bank of India',['IN'],['bank'],['rbi'],7,'A',
+ 'RBI Report on Trend and Progress of Banking in India 2024-25','印度储备银行《印度银行业趋势与进展报告 2024-25》',
+ 'Statutory annual report on Indian banks, cooperative banks and NBFCs: balance sheets, profitability, asset quality, regulatory developments.',
+ '关于印度商业银行、合作银行和非银金融公司的法定年度报告：资产负债表、盈利、资产质量、监管进展。',
+ ['Sector-level Indian banking data','Regulatory timeline'],
+ ['印度银行业部门数据','监管时间线'])
+E('rbi-freeai','2025-08','Reserve Bank of India',['IN'],['ai','reg'],[],8,'O',
+ 'RBI FREE-AI Committee Report: Framework for Responsible and Ethical Enablement of AI','印度储备银行 FREE-AI 委员会报告：负责任和合乎伦理地推动 AI 的框架',
+ 'Committee report proposing 7 principles ("sutras") and 26 recommendations for AI adoption in Indian finance, including infrastructure, governance, consumer protection and an AI innovation sandbox; based on surveys of regulated entities.',
+ '委员会报告提出 7 项原则和 26 条建议，涉及基础设施、治理、消费者保护和 AI 创新沙盒，基于对受监管机构的调查。',
+ ['Emerging-market AI regulation reference','Survey of AI adoption in Indian finance'],
+ ['新兴市场 AI 监管参考','印度金融业 AI 采用调查'])
