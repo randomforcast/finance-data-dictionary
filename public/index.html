@@ -35,9 +35,10 @@ h1{font-size:21px;margin:0;letter-spacing:-.01em}
 .sbox{max-width:1260px;margin:10px auto 0;display:flex;gap:8px}
 #q{flex:1;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 #q:focus,button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
-.tabs{max-width:1260px;margin:8px auto 0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs{max-width:1260px;margin:8px auto 0;display:flex;flex-wrap:wrap;gap:0 2px}
 .tabs a{flex:none;padding:8px 11px;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap;font-size:14px}
 .tabs a.on{color:var(--ink);border-bottom-color:var(--blue);font-weight:600}
+@media (max-width:700px){.tabs a{padding:5px 8px;font-size:13.5px}}
 .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;max-width:1260px;margin:0 auto;padding:18px max(4vw,16px) 60px}
 .wrap.full{grid-template-columns:minmax(0,1fr)}.wrap.full nav{display:none}
 nav{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow-y:auto}
