@@ -89,6 +89,8 @@ mark{background:light-dark(#fff1a8,#5a4b00);color:inherit}
 footer{max-width:1260px;margin:0 auto;padding:16px max(4vw,16px) 40px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line)}
 @media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:12px}nav{display:none}.flt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.flt label{display:grid;gap:2px}.flt select{width:100%}h1{font-size:19px}.sub{font-size:12px;width:100%}.tick{padding:0 12px}.box ol{padding-left:18px}.card dl{grid-template-columns:minmax(0,1fr)}.card dt{padding-top:6px}.tg{text-align:left;grid-column:1/-1}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}}
+/* long URLs and identifiers must wrap on phones instead of widening the page */
+#main a,#main code,#main p,#main li,#main dd{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
