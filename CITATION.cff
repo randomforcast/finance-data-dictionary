@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this catalogue, please cite it as below."
+title: "Finance Research Data Dictionary: a bilingual catalogue of free data and reports for academic finance research"
+type: dataset
+authors:
+  - family-names: Sun
+    given-names: Yuanchi
+    affiliation: University of Bristol
+version: v1.0
+date-released: 2026-12-11
+doi: 10.5281/zenodo.25074701
+license: CC-BY-4.0
+url: "https://finance-data-dictionary.pages.dev"
+repository-code: "https://github.com/randomforcast/finance-data-dictionary"
+keywords:
+  - finance
+  - asset pricing
+  - open data
+  - data catalogue
+  - replication

@@ -19,3 +19,6 @@ Submissions go to a moderation queue and are published only after the owner appr
 
 ## Contributing
 Know a free, reliable finance dataset that is missing? Use the "Submit data" page on the site, or open an issue here.
+
+## How to cite
+Sun, Yuanchi (2026). *Finance Research Data Dictionary* (catalogue release, v1.0). Zenodo. https://doi.org/10.5281/zenodo.25074701 — see `CITATION.cff`.
