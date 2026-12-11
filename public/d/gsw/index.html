@@ -34,6 +34,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
 footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
 <script type="application/ld+json">
 {
@@ -84,7 +86,62 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <dl><dt>Coverage</dt><dd>1961–present</dd><dt>Frequency</dt><dd>Daily</dd><dt>Format</dt><dd>CSV/XLS</dd><dt>Identifiers and merging</dt><dd>Time series; merge on date.</dd><dt>Versions</dt><dd>Updated daily; parameters occasionally revised.</dd></dl>
 <h3>Free alternative to</h3><p>Bloomberg yield curves</p>
 <h3>Source papers</h3><p>Gürkaynak, Sack &amp; Wright (2007 JME)</p>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Tested 2026-12-11: ran end to end against the official link. The code downloads from the official source; this site stores no data. Follow the source's terms of use. </p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/gsw.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;Gurkaynak-Sack-Wright (2007) US Treasury zero-coupon yield curve, daily (Fed staff).
 
+Source : https://www.federalreserve.gov/data/nominal-yield-curve.htm
+File   : https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv  (~17 MB)
+Units  : PERCENT. SVENYnn = zero-coupon yield, continuously compounded, maturity nn years;
+         SVENPYnn = par yield (coupon-equivalent); SVENFnn = instantaneous forward;
+         BETA0..TAU2 = Svensson parameters. NA before a maturity is available.
+Keys   : date (trading day).
+Terms  : public staff research product (not an official release; may be revised without notice).
+         Cite Gurkaynak, Sack &amp; Wright (2007 JME).
+Needs  : pip install pandas requests
+&quot;&quot;&quot;
+import io
+
+import pandas as pd
+import requests
+
+URL = &quot;https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv&quot;
+
+
+def load_gsw(prefix=&quot;SVENY&quot;):
+    text = requests.get(URL, timeout=120, headers={&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;}).text
+    lines = text.splitlines()
+    start = next(i for i, l in enumerate(lines) if l.startswith(&quot;Date,&quot;))  # skip the notes block
+    df = pd.read_csv(io.StringIO(&quot;\n&quot;.join(lines[start:])), na_values=[&quot;NA&quot;])
+    df[&quot;Date&quot;] = pd.to_datetime(df[&quot;Date&quot;])
+    df = df.set_index(&quot;Date&quot;).rename_axis(&quot;date&quot;)
+    return df.filter(regex=&quot;^%s\\d+$&quot; % prefix) if prefix else df
+
+
+if __name__ == &quot;__main__&quot;:
+    y = load_gsw()  # zero-coupon yields, 1-30 years
+    print(y[[&quot;SVENY01&quot;, &quot;SVENY02&quot;, &quot;SVENY05&quot;, &quot;SVENY10&quot;]].dropna().tail())
+    # Month-end curve: y.resample(&quot;ME&quot;).last()
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/gsw.R" download>Download .R</a></div><pre class="code" id="code-r"># Gurkaynak-Sack-Wright (2007) US Treasury zero-coupon yield curve, daily (Fed staff).
+# Source : https://www.federalreserve.gov/data/nominal-yield-curve.htm  (file ~17 MB)
+# Units  : PERCENT. SVENYnn = zero-coupon yield, continuously compounded, nn years;
+#          SVENPYnn par yield; SVENFnn instantaneous forward; BETA0..TAU2 Svensson parameters.
+# Keys   : date (trading day). NA before a maturity is available.
+# Terms  : public staff research product (may be revised without notice). Cite GSW (2007 JME).
+# Needs  : base R only.
+
+load_gsw &lt;- function(prefix = &quot;SVENY&quot;) {
+  tmp &lt;- tempfile(fileext = &quot;.csv&quot;)
+  download.file(&quot;https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv&quot;, tmp, quiet = TRUE)
+  lines &lt;- readLines(tmp, warn = FALSE)
+  start &lt;- which(startsWith(lines, &quot;Date,&quot;))[1]            # skip the notes block at the top
+  df &lt;- read.csv(text = lines[start:length(lines)], na.strings = &quot;NA&quot;)
+  df$Date &lt;- as.Date(df$Date)
+  names(df)[1] &lt;- &quot;date&quot;
+  if (is.null(prefix)) df else df[, c(&quot;date&quot;, grep(paste0(&quot;^&quot;, prefix, &quot;[0-9]+$&quot;), names(df), value = TRUE))]
+}
+
+gsw &lt;- load_gsw()
+tail(na.omit(gsw[, c(&quot;date&quot;, &quot;SVENY01&quot;, &quot;SVENY02&quot;, &quot;SVENY05&quot;, &quot;SVENY10&quot;)]))
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：美联储 Gürkaynak-Sack-Wright 国债收益率曲线</h2>
 <p class="meta">Federal Reserve Board · 债券、利率与期权 · 美国 · 免费</p>
@@ -94,6 +151,7 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>研究用途</h3><ul><li>计算债券超额收益、期限溢价</li><li>货币政策公告日的利率事件研究</li><li>用 SVENY10−SVENY02 等构造期限利差</li></ul>
 <dl><dt>覆盖范围</dt><dd>1961 年至今</dd><dt>频率</dt><dd>日</dd><dt>格式</dt><dd>CSV/XLS</dd><dt>标识符与合并</dt><dd>时间序列，按日合并。</dd><dt>版本说明</dt><dd>每日更新，参数偶有修订。</dd></dl>
 <h3>可替代的付费数据</h3><p>Bloomberg 收益率曲线</p>
+<h3>下载与清洗代码</h3><p><a href="/code/python/gsw.py">Python 代码文件</a> · <a href="/code/r/gsw.R">R 代码文件</a>（代码见上方英文部分）。已从官方链接完整运行测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/ebp/">Gilchrist-Zakrajšek excess bond premium (EBP)</a> <span class="m">· Federal Reserve Board（FEDS Notes 更新）</span></li><li><a href="/d/h15/">Fed H.15 selected interest rates</a> <span class="m">· </span></li><li><a href="/d/ustyield/">US Treasury daily interest rates</a> <span class="m">· </span></li><li><a href="/d/osbap/">Open Source Bond Asset Pricing</a> <span class="m">· Alexander Dickerson, Philippe Mueller, Cesare Robotti 等</span></li><li><a href="/d/liuwu/">Liu-Wu Treasury yield curve</a> <span class="m">· Yan Liu, Jing Cynthia Wu</span></li><li><a href="/d/acm/">NY Fed ACM term premia and other indicators</a> <span class="m">· Federal Reserve Bank of New York</span></li></ul>
 </main>

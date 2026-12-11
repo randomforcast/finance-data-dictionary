@@ -34,6 +34,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
 footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
 <script type="application/ld+json">
 {
@@ -83,7 +85,43 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>Research uses</h3><ul><li>Measure credit-market risk appetite</li><li>Forecast recessions</li></ul>
 <dl><dt>Coverage</dt><dd>1973–present</dd><dt>Frequency</dt><dd>Monthly</dd><dt>Format</dt><dd>CSV</dd><dt>Identifiers and merging</dt><dd>Time series; merge on month.</dd><dt>Versions</dt><dd>Monthly; model re-estimation revises history.</dd></dl>
 <h3>Source papers</h3><p>Gilchrist &amp; Zakrajšek (2012 AER), Credit Spreads and Business Cycle Fluctuations</p>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Tested 2026-12-11: ran end to end against the official link. The code downloads from the official source; this site stores no data. Follow the source's terms of use. </p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/ebp.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;Gilchrist-Zakrajsek credit spread (GZ spread) and excess bond premium (EBP), monthly.
 
+Source : https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html
+File   : https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv  (updated monthly by Fed staff)
+Units  : PERCENTAGE POINTS (gz_spread, ebp); est_prob = model probability of recession
+         in the next 12 months (0-1).
+Keys   : date = first day of the month. Merge on month.
+Terms  : public; cite Gilchrist &amp; Zakrajsek (2012 AER) and Favara et al. (2016 FEDS Notes).
+Needs  : pip install pandas
+&quot;&quot;&quot;
+import pandas as pd
+
+URL = &quot;https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv&quot;
+
+
+def load_ebp():
+    df = pd.read_csv(URL, parse_dates=[&quot;date&quot;], storage_options={&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;})
+    return df.set_index(&quot;date&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    df = load_ebp()
+    print(df.tail())
+    print(df.index.min(), df.index.max(), df.shape)
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/ebp.R" download>Download .R</a></div><pre class="code" id="code-r"># Gilchrist-Zakrajsek credit spread (GZ spread) and excess bond premium (EBP), monthly.
+# Source : https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html
+# Units  : PERCENTAGE POINTS (gz_spread, ebp); est_prob = probability of recession within 12 months (0-1).
+# Keys   : date = first day of the month.
+# Terms  : public; cite Gilchrist &amp; Zakrajsek (2012 AER) and Favara et al. (2016 FEDS Notes).
+# Needs  : base R only.
+
+tmp &lt;- tempfile(fileext = &quot;.csv&quot;)
+download.file(&quot;https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv&quot;, tmp, quiet = TRUE)
+ebp &lt;- read.csv(tmp)
+ebp$date &lt;- as.Date(ebp$date)
+tail(ebp)
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：Gilchrist-Zakrajšek 超额债券溢价（EBP）</h2>
 <p class="meta">Federal Reserve Board（FEDS Notes 更新） · 债券、利率与期权 · 美国 · 免费</p>
@@ -92,6 +130,7 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>主要变量</h3><p class="tags"><span>超额债券溢价 EBP</span><span>GZ 利差</span><span>衰退概率</span></p>
 <h3>研究用途</h3><ul><li>衡量信贷市场风险偏好，作金融状况状态变量</li><li>预测衰退和宏观活动</li></ul>
 <dl><dt>覆盖范围</dt><dd>1973 年至今</dd><dt>频率</dt><dd>月</dd><dt>格式</dt><dd>CSV</dd><dt>标识符与合并</dt><dd>时间序列，按月合并。</dd><dt>版本说明</dt><dd>每月更新，模型重估会修订历史值。</dd></dl>
+<h3>下载与清洗代码</h3><p><a href="/code/python/ebp.py">Python 代码文件</a> · <a href="/code/r/ebp.R">R 代码文件</a>（代码见上方英文部分）。已从官方链接完整运行测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/gsw/">Fed Gürkaynak-Sack-Wright Treasury yield curve</a> <span class="m">· Federal Reserve Board</span></li><li><a href="/d/h15/">Fed H.15 selected interest rates</a> <span class="m">· </span></li><li><a href="/d/ustyield/">US Treasury daily interest rates</a> <span class="m">· </span></li><li><a href="/d/osbap/">Open Source Bond Asset Pricing</a> <span class="m">· Alexander Dickerson, Philippe Mueller, Cesare Robotti 等</span></li><li><a href="/d/liuwu/">Liu-Wu Treasury yield curve</a> <span class="m">· Yan Liu, Jing Cynthia Wu</span></li><li><a href="/d/acm/">NY Fed ACM term premia and other indicators</a> <span class="m">· Federal Reserve Bank of New York</span></li></ul>
 </main>

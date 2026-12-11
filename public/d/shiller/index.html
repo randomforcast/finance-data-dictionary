@@ -34,6 +34,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
 footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
 <script type="application/ld+json">
 {
@@ -86,7 +88,86 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <dl><dt>Coverage</dt><dd>1871–present</dd><dt>Frequency</dt><dd>Monthly</dd><dt>Format</dt><dd>XLS</dd><dt>Identifiers and merging</dt><dd>Time series; merge on year-month.</dd><dt>Versions</dt><dd>Updated irregularly; recent months are estimates.</dd><dt>How to cite</dt><dd>Cite the Shiller data page.</dd></dl>
 <h3>Pitfalls</h3><ul><li><b>Revisions</b>: The provider revises history (macro revisions, factor recomputation); results depend on download date. Save the date or use vintages.</li></ul>
 <h3>Source papers</h3><p>Shiller (1981 AER)；Campbell &amp; Shiller (1988, 1998)</p>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Tested 2026-12-11: ran end to end against the official link. The code downloads from the official source; this site stores no data. Follow the source's terms of use. Real (inflation-adjusted) columns change every month as the CPI base moves.</p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/shiller.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;Robert Shiller&#x27;s US stock market data (Irrational Exuberance): S&amp;P price, dividends, earnings, CPI, CAPE, since 1871.
 
+Source : https://shillerdata.com/  (moved from econ.yale.edu/~shiller/data.htm)
+File   : ie_data.xls, sheet &quot;Data&quot;. The download link (a GoDaddy CDN address with a version tag)
+         changes when the file is updated, so the script reads the current link from the page.
+Units  : P = S&amp;P Composite price (monthly average of daily closes); D, E = 12-month dividends and
+         earnings per share (interpolated before 1926); CPI index; GS10 = 10-year Treasury yield in
+         PERCENT; CAPE = real price / 10-year average real earnings. &quot;Real&quot; series are in today&#x27;s dollars,
+         so ALL real values change every month when the CPI base moves.
+Keys   : date (month-end). The sheet stores months as 1871.01 ... 1871.1 (October!) ... 1871.12;
+         the script converts them correctly.
+Terms  : free; cite Shiller (2015) Irrational Exuberance, 3rd ed. Recent months are preliminary.
+Needs  : pip install pandas requests xlrd
+&quot;&quot;&quot;
+import io
+import re
+
+import pandas as pd
+import requests
+
+PAGE = &quot;https://shillerdata.com/&quot;
+UA = {&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;}
+
+
+def load_shiller():
+    html = requests.get(PAGE, timeout=60, headers=UA).text
+    m = re.search(r&#x27;(?:https:)?//img1\.wsimg\.com/[^&quot;\&#x27; ]*?ie_data\.xls[^&quot;\&#x27; ]*&#x27;, html)
+    if not m:
+        raise RuntimeError(&quot;ie_data.xls link not found on %s; the page layout changed&quot; % PAGE)
+    url = m.group(0) if m.group(0).startswith(&quot;http&quot;) else &quot;https:&quot; + m.group(0)
+    raw = pd.read_excel(io.BytesIO(requests.get(url, timeout=120, headers=UA).content),
+                        sheet_name=&quot;Data&quot;, header=None)
+    hdr = raw.index[raw.iloc[:, 0].astype(str).str.strip() == &quot;Date&quot;][0]
+    names = [str(c).strip().replace(&quot;\n&quot;, &quot; &quot;) for c in raw.iloc[hdr]]
+    df = raw.iloc[hdr + 1:].copy()
+    df.columns = [n if n != &quot;nan&quot; else &quot;col%d&quot; % i for i, n in enumerate(names)]
+    df = df[pd.to_numeric(df[&quot;Date&quot;], errors=&quot;coerce&quot;).notna()]
+    x = df[&quot;Date&quot;].astype(float)
+    year = x.astype(int)
+    month = ((x - year) * 100).round().astype(int)          # 1871.1 -&gt; 10, 1871.01 -&gt; 1
+    df[&quot;date&quot;] = pd.to_datetime(dict(year=year, month=month, day=1)) + pd.offsets.MonthEnd(0)
+    df = df.drop(columns=[&quot;Date&quot;] + [c for c in df.columns if c.startswith(&quot;col&quot;)]).set_index(&quot;date&quot;)
+    return df.apply(pd.to_numeric, errors=&quot;coerce&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    sh = load_shiller()
+    print(list(sh.columns))
+    print(sh[[&quot;P&quot;, &quot;D&quot;, &quot;E&quot;, &quot;CPI&quot;, &quot;CAPE&quot;]].dropna(how=&quot;all&quot;).tail())
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/shiller.R" download>Download .R</a></div><pre class="code" id="code-r"># Robert Shiller&#x27;s US stock market data: S&amp;P price, dividends, earnings, CPI, CAPE, since 1871.
+# Source : https://shillerdata.com/  (file ie_data.xls, sheet &quot;Data&quot;; link read from the page)
+# Units  : P = S&amp;P Composite (monthly average of daily closes); D, E = 12-month dividends/earnings;
+#          GS10 in PERCENT; CAPE = real price / 10-year average real earnings. &quot;Real&quot; series are in
+#          today&#x27;s dollars, so they all change each month as the CPI base moves.
+# Keys   : date (month-end). Months are stored as 1871.01 ... 1871.1 (= October) ... 1871.12.
+# Terms  : free; cite Shiller (2015) Irrational Exuberance, 3rd ed. Recent months are preliminary.
+# Needs  : install.packages(&quot;readxl&quot;)
+
+page &lt;- tempfile(fileext = &quot;.html&quot;)
+download.file(&quot;https://shillerdata.com/&quot;, page, quiet = TRUE)
+html &lt;- paste(readLines(page, warn = FALSE), collapse = &quot;\n&quot;)
+link &lt;- regmatches(html, regexpr(&quot;//img1\\.wsimg\\.com/[^\&quot;&#x27; ]*?ie_data\\.xls[^\&quot;&#x27; ]*&quot;, html))
+if (length(link) == 0) stop(&quot;ie_data.xls link not found; the page layout changed&quot;)
+xls &lt;- tempfile(fileext = &quot;.xls&quot;)
+download.file(paste0(&quot;https:&quot;, sub(&quot;^https:&quot;, &quot;&quot;, link)), xls, mode = &quot;wb&quot;, quiet = TRUE)
+
+raw &lt;- as.data.frame(suppressMessages(readxl::read_excel(xls, sheet = &quot;Data&quot;, col_names = FALSE, col_types = &quot;text&quot;)))
+hdr &lt;- which(trimws(raw[[1]]) == &quot;Date&quot;)[1]
+sh &lt;- raw[(hdr + 1):nrow(raw), ]
+names(sh) &lt;- make.unique(ifelse(is.na(raw[hdr, ]), &quot;blank&quot;, gsub(&quot;\\s+&quot;, &quot; &quot;, trimws(as.character(raw[hdr, ])))))
+x &lt;- suppressWarnings(as.numeric(sh$Date))
+sh &lt;- sh[!is.na(x), ]; x &lt;- x[!is.na(x)]
+month &lt;- round((x - floor(x)) * 100)                           # 1871.1 -&gt; 10
+d1 &lt;- as.Date(sprintf(&quot;%d-%02d-01&quot;, as.integer(floor(x)), as.integer(month)))
+sh$date &lt;- as.Date(format(d1 + 31, &quot;%Y-%m-01&quot;)) - 1
+keep &lt;- setdiff(names(sh), c(&quot;Date&quot;, grep(&quot;^blank&quot;, names(sh), value = TRUE)))
+sh[setdiff(keep, &quot;date&quot;)] &lt;- lapply(sh[setdiff(keep, &quot;date&quot;)], function(v) suppressWarnings(as.numeric(v)))
+sh &lt;- sh[, c(&quot;date&quot;, setdiff(keep, &quot;date&quot;))]
+tail(sh[, c(&quot;date&quot;, &quot;P&quot;, &quot;D&quot;, &quot;E&quot;, &quot;CPI&quot;, &quot;CAPE&quot;)])
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：Robert Shiller 在线数据</h2>
 <p class="meta">Robert Shiller (Yale) · 宏观金融与国际金融 · 美国 · 免费</p>
@@ -96,6 +177,7 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>研究用途</h3><ul><li>用 CAPE 或 D/P 预测长期收益</li><li>泡沫与估值研究的长样本</li></ul>
 <dl><dt>覆盖范围</dt><dd>1871 年至今</dd><dt>频率</dt><dd>月</dd><dt>格式</dt><dd>XLS</dd><dt>标识符与合并</dt><dd>时间序列，按年月合并。</dd><dt>版本说明</dt><dd>不定期更新，最近月份为估计值。</dd><dt>引用方式</dt><dd>引用 Shiller 数据页。</dd></dl>
 <h3>常见陷阱</h3><ul><li><b>数据修订</b>: 发布方会修订历史数值（宏观修订、因子重新计算），不同下载日期结果不同；保存下载日期或用 vintage 数据。</li></ul>
+<h3>下载与清洗代码</h3><p><a href="/code/python/shiller.py">Python 代码文件</a> · <a href="/code/r/shiller.R">R 代码文件</a>（代码见上方英文部分）。已从官方链接完整运行测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。实际值（经通胀调整）各列每月都会随 CPI 基期变化。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/jst/">Jordà-Schularick-Taylor Macrohistory Database</a> <span class="m">· Òscar Jordà, Moritz Schularick, Alan Taylor</span></li><li><a href="/d/imf/">IMF data (IFS, BOP, DOTS, COFER)</a> <span class="m">· </span></li><li><a href="/d/wdi/">World Bank World Development Indicators (WDI)</a> <span class="m">· </span></li><li><a href="/d/wid/">World Inequality Database (WID)</a> <span class="m">· </span></li><li><a href="/d/maddison/">Maddison Historical Statistics</a> <span class="m">· </span></li><li><a href="/d/tic/">Treasury International Capital (TIC) System</a> <span class="m">· </span></li></ul>
 </main>

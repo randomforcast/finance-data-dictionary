@@ -34,6 +34,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
 footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
 <script type="application/ld+json">
 {
@@ -89,9 +91,104 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>Pitfalls</h3><ul><li><b>Revisions</b>: The provider revises history (macro revisions, factor recomputation); results depend on download date. Save the date or use vintages.</li></ul>
 <h3>Free alternative to</h3><p>CRSP/Compustat-built factors</p>
 <h3>Source papers</h3><p>Fama &amp; French (1993 JFE)；Fama &amp; French (2015 JFE)；Carhart (1997 JF)</p>
-<h3>Code to load it</h3><pre>Python: import pandas_datareader.data as web
-ff = web.DataReader(&#x27;F-F_Research_Data_5_Factors_2x3&#x27;, &#x27;famafrench&#x27;, start=&#x27;1963&#x27;)[0]
-R: install.packages(&#x27;frenchdata&#x27;); frenchdata::download_french_data(&#x27;Fama/French 5 Factors (2x3)&#x27;)</pre>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Tested 2026-12-11: ran end to end against the official link. The code downloads from the official source; this site stores no data. Follow the source's terms of use. </p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/french.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;Kenneth R. French Data Library: Fama-French 5 factors (2x3) + momentum, monthly.
+
+Source : https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+Files  : F-F_Research_Data_5_Factors_2x3_CSV.zip, F-F_Momentum_Factor_CSV.zip (official links)
+Units  : PERCENT per month (1.23 = 1.23%). Divide by 100 for decimal returns.
+Keys   : date (month-end). No firm identifiers; merge on month.
+Terms  : free; cite Fama &amp; French (1993, 2015) and Carhart (1997). History is revised as
+         CRSP/Compustat change, so save the file and note the download date.
+Needs  : pip install pandas requests
+&quot;&quot;&quot;
+import io
+import zipfile
+
+import pandas as pd
+import requests
+
+BASE = &quot;https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/&quot;
+
+
+def read_french_zip(name):
+    &quot;&quot;&quot;Return the first table (the monthly or daily one) of a French CSV zip, indexed by date.&quot;&quot;&quot;
+    r = requests.get(BASE + name, timeout=60, headers={&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;})
+    r.raise_for_status()
+    with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+        text = z.read(z.namelist()[0]).decode(&quot;latin-1&quot;)
+    lines = text.splitlines()
+    # The header row is the first line that starts with a comma (&quot;,Mkt-RF,SMB,...&quot;).
+    start = next(i for i, l in enumerate(lines) if l.startswith(&quot;,&quot;))
+    rows = []
+    for l in lines[start + 1:]:
+        cell = l.split(&quot;,&quot;)[0].strip()
+        if not cell.isdigit():  # a blank line or the &quot;Annual Factors&quot; title ends the table
+            break
+        rows.append(l)
+    df = pd.read_csv(io.StringIO(&quot;\n&quot;.join([lines[start]] + rows)), index_col=0)
+    df.columns = [c.strip() for c in df.columns]
+    idx = df.index.astype(str).str.strip()
+    if idx.str.len().max() == 6:  # YYYYMM -&gt; month end
+        df.index = pd.to_datetime(idx, format=&quot;%Y%m&quot;) + pd.offsets.MonthEnd(0)
+    else:                         # YYYYMMDD
+        df.index = pd.to_datetime(idx, format=&quot;%Y%m%d&quot;)
+    df.index.name = &quot;date&quot;
+    return df.apply(pd.to_numeric, errors=&quot;coerce&quot;).where(lambda x: x &gt; -99.99)  # -99.99 = missing
+
+
+def load_ff5_mom(daily=False):
+    sfx = &quot;_daily_CSV.zip&quot; if daily else &quot;_CSV.zip&quot;
+    ff5 = read_french_zip(&quot;F-F_Research_Data_5_Factors_2x3&quot; + sfx)
+    mom = read_french_zip(&quot;F-F_Momentum_Factor&quot; + sfx)
+    mom.columns = [&quot;Mom&quot;]
+    return ff5.join(mom, how=&quot;left&quot;)  # Mkt-RF SMB HML RMW CMA RF Mom, in percent
+
+
+if __name__ == &quot;__main__&quot;:
+    df = load_ff5_mom()
+    print(df.tail())
+    print(df.index.min(), df.index.max(), df.shape)
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/french.R" download>Download .R</a></div><pre class="code" id="code-r"># Kenneth R. French Data Library: Fama-French 5 factors (2x3) + momentum, monthly.
+# Source : https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+# Units  : PERCENT per month (1.23 = 1.23%). Divide by 100 for decimal returns.
+# Keys   : date (month-end). No firm identifiers; merge on month.
+# Terms  : free; cite Fama &amp; French (1993, 2015) and Carhart (1997). History is revised as
+#          CRSP/Compustat change, so save the file and note the download date.
+# Needs  : base R only.
+
+read_french_zip &lt;- function(name) {
+  url &lt;- paste0(&quot;https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/&quot;, name)
+  tmp &lt;- tempfile(fileext = &quot;.zip&quot;)
+  download.file(url, tmp, mode = &quot;wb&quot;, quiet = TRUE)
+  csv &lt;- unzip(tmp, exdir = tempdir())[1]
+  lines &lt;- readLines(csv, warn = FALSE, encoding = &quot;latin1&quot;)
+  start &lt;- which(startsWith(trimws(lines), &quot;,&quot;))[1]          # header row &quot;,Mkt-RF,SMB,...&quot;
+  body &lt;- lines[(start + 1):length(lines)]
+  first &lt;- trimws(sub(&quot;,.*&quot;, &quot;&quot;, body))
+  end &lt;- which(!grepl(&quot;^[0-9]+$&quot;, first))[1]                 # blank line or &quot;Annual Factors&quot;
+  if (!is.na(end)) body &lt;- body[seq_len(end - 1)]
+  df &lt;- read.csv(text = c(lines[start], body), check.names = FALSE, strip.white = TRUE)
+  names(df) &lt;- trimws(names(df)); names(df)[1] &lt;- &quot;date&quot;
+  d &lt;- trimws(as.character(df$date))
+  df$date &lt;- if (nchar(d[1]) == 6) {
+    first_day &lt;- as.Date(paste0(d, &quot;01&quot;), &quot;%Y%m%d&quot;)           # month-end date
+    as.Date(format(first_day + 31, &quot;%Y-%m-01&quot;)) - 1
+  } else as.Date(d, &quot;%Y%m%d&quot;)
+  df[df == -99.99] &lt;- NA                                     # French&#x27;s missing-value code
+  df
+}
+
+load_ff5_mom &lt;- function(daily = FALSE) {
+  sfx &lt;- if (daily) &quot;_daily_CSV.zip&quot; else &quot;_CSV.zip&quot;
+  ff5 &lt;- read_french_zip(paste0(&quot;F-F_Research_Data_5_Factors_2x3&quot;, sfx))
+  mom &lt;- read_french_zip(paste0(&quot;F-F_Momentum_Factor&quot;, sfx))
+  names(mom)[2] &lt;- &quot;Mom&quot;
+  merge(ff5, mom, by = &quot;date&quot;, all.x = TRUE)                 # Mkt-RF SMB HML RMW CMA RF Mom (%)
+}
+
+ff &lt;- load_ff5_mom()
+tail(ff)
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：Kenneth R. French Data Library</h2>
 <p class="meta">Kenneth French (Dartmouth Tuck) · 因子与资产定价 · 美国、全球/多国、日本、欧元区、英国、加拿大、澳大利亚、香港 · 免费</p>
@@ -102,6 +199,7 @@ R: install.packages(&#x27;frenchdata&#x27;); frenchdata::download_french_data(&#
 <dl><dt>覆盖范围</dt><dd>美国 1926 年至今；国际 1990 年至今</dd><dt>频率</dt><dd>日/周/月/年</dd><dt>格式</dt><dd>CSV、TXT（zip 打包）</dd><dt>标识符与合并</dt><dd>组合/因子层面，无公司标识；按日期（YYYYMM 或 YYYYMMDD）与你的面板合并。</dd><dt>版本说明</dt><dd>每月更新且历史值会因 CRSP/Compustat 修订而变化，复制研究时请保存下载文件并记录日期。</dd><dt>引用方式</dt><dd>引用 Fama &amp; French 原文；数据由 CRSP/Compustat 构建，随时间会因数据修订小幅变化，建议注明下载日期。</dd></dl>
 <h3>常见陷阱</h3><ul><li><b>数据修订</b>: 发布方会修订历史数值（宏观修订、因子重新计算），不同下载日期结果不同；保存下载日期或用 vintage 数据。</li></ul>
 <h3>可替代的付费数据</h3><p>CRSP/Compustat 自建因子</p>
+<h3>下载与清洗代码</h3><p><a href="/code/python/french.py">Python 代码文件</a> · <a href="/code/r/french.R">R 代码文件</a>（代码见上方英文部分）。已从官方链接完整运行测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/globalq/">Global-q: q-factors and q5</a> <span class="m">· Kewei Hou, Chen Xue, Lu Zhang</span></li><li><a href="/d/jkp/">JKP Global Factor Data</a> <span class="m">· Theis Jensen, Bryan Kelly, Lasse Pedersen</span></li><li><a href="/d/stambaugh/">Robert Stambaugh data (liquidity, mispricing, China factors)</a> <span class="m">· Robert Stambaugh (Wharton)</span></li><li><a href="/d/aqr/">AQR Datasets</a> <span class="m">· AQR Capital Management</span></li><li><a href="/d/kentdaniel/">Kent Daniel data</a> <span class="m">· </span></li><li><a href="/d/dhs/">Daniel-Hirshleifer-Sun behavioral factors (FIN, PEAD)</a> <span class="m">· Kent Daniel, David Hirshleifer, Lin Sun</span></li></ul>
 </main>

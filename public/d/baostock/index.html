@@ -34,6 +34,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
 footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
 <script type="application/ld+json">
 {
@@ -89,6 +91,7 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <dl><dt>覆盖范围</dt><dd>1990 年代起（行情）</dd><dt>频率</dt><dd>日/分钟/季</dd><dt>格式</dt><dd>Python 接口返回 DataFrame</dd><dt>标识符与合并</dt><dd>股票代码（如 sh.600000）</dd><dt>版本说明</dt><dd>数据由平台维护，需自行核对</dd><dt>引用方式</dt><dd>免费；非官方来源，重要结果建议与交易所数据核对。</dd></dl>
 <h3>常见陷阱</h3><ul><li><b>数据修订</b>: 发布方会修订历史数值（宏观修订、因子重新计算），不同下载日期结果不同；保存下载日期或用 vintage 数据。</li></ul>
 <h3>可替代的付费数据</h3><p>Wind/CSMAR 行情与财务</p>
+
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/cninfo/">CNINFO (official A-share disclosure platform)</a> <span class="m">· 深圳证券信息有限公司</span></li><li><a href="/d/akshare/">AKShare open-source financial data API</a> <span class="m">· AKShare 开源社区</span></li><li><a href="/d/pboc/">PBoC and National Bureau of Statistics data</a> <span class="m">· 中国人民银行、国家统计局</span></li><li><a href="/d/chinabond/">ChinaBond yield curves</a> <span class="m">· 中央国债登记结算公司</span></li><li><a href="/d/atlchina/">Chang-Chen-Waggoner-Zha China macro data (Atlanta Fed)</a> <span class="m">· Federal Reserve Bank of Atlanta (CQER)</span></li><li><a href="/d/sse/">SSE and SZSE statistics</a> <span class="m">· 上海证券交易所、深圳证券交易所</span></li></ul>
 </main>

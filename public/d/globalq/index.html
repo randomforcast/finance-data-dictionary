@@ -34,6 +34,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
 footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
 <script type="application/ld+json">
 {
@@ -86,7 +88,72 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>Pitfalls</h3><ul><li><b>Revisions</b>: The provider revises history (macro revisions, factor recomputation); results depend on download date. Save the date or use vintages.</li></ul>
 <h3>Free alternative to</h3><p>self-built q-factors</p>
 <h3>Source papers</h3><p>Hou, Xue &amp; Zhang (2015 RFS)；Hou, Mo, Xue &amp; Zhang (2021 RoF)；Hou, Xue &amp; Zhang (2020 RFS, Replicating Anomalies)</p>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Tested 2026-12-11: ran end to end against the official link. The code downloads from the official source; this site stores no data. Follow the source's terms of use. </p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/globalq.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;Hou-Xue-Zhang q-factors and q5 (global-q.org), monthly.
 
+Source : https://global-q.org/factors.html
+File   : q5_factors_monthly_&lt;YEAR&gt;.csv. The year in the name changes with each annual
+         release, so the script reads the current link from factors.html.
+Units  : PERCENT per month. R_F = 1-month T-bill, R_MKT = market excess return,
+         R_ME size, R_IA investment, R_ROE profitability, R_EG expected growth.
+Keys   : date (month-end); merge on month.
+Terms  : free for research; cite Hou, Xue &amp; Zhang (2015 RFS) and Hou, Mo, Xue &amp; Zhang (2021 RF).
+Needs  : pip install pandas requests
+&quot;&quot;&quot;
+import io
+import re
+
+import pandas as pd
+import requests
+
+PAGE = &quot;https://global-q.org/factors.html&quot;
+UA = {&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;}
+
+
+def load_q5(freq=&quot;monthly&quot;):
+    html = requests.get(PAGE, timeout=60, headers=UA).text
+    m = re.search(r&#x27;href=&quot;([^&quot;]*q5_factors_%s_\d{4}\.csv)&quot;&#x27; % freq, html)
+    if not m:
+        raise RuntimeError(&quot;q5 %s link not found on %s; the page layout changed&quot; % (freq, PAGE))
+    url = requests.compat.urljoin(PAGE, m.group(1))
+    df = pd.read_csv(io.StringIO(requests.get(url, timeout=60, headers=UA).text))
+    df[&quot;date&quot;] = pd.to_datetime(dict(year=df.year, month=df.month, day=1)) + pd.offsets.MonthEnd(0)
+    return df.drop(columns=[&quot;year&quot;, &quot;month&quot;]).set_index(&quot;date&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    df = load_q5()
+    print(df.tail())
+    print(df.index.min(), df.index.max(), df.shape)
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/globalq.R" download>Download .R</a></div><pre class="code" id="code-r"># Hou-Xue-Zhang q-factors and q5 (global-q.org), monthly.
+# Source : https://global-q.org/factors.html
+# File   : q5_factors_monthly_&lt;YEAR&gt;.csv. The year in the name changes with each annual release,
+#          so the script reads the current link from factors.html.
+# Units  : PERCENT per month. R_F = 1-month T-bill, R_MKT market excess, R_ME size, R_IA investment,
+#          R_ROE profitability, R_EG expected growth.
+# Keys   : date (month-end); merge on month.
+# Terms  : free for research; cite Hou, Xue &amp; Zhang (2015 RFS) and Hou, Mo, Xue &amp; Zhang (2021 RF).
+# Needs  : base R only.
+
+load_q5 &lt;- function(freq = &quot;monthly&quot;) {
+  page &lt;- &quot;https://global-q.org/factors.html&quot;
+  tmp &lt;- tempfile(fileext = &quot;.html&quot;)
+  download.file(page, tmp, quiet = TRUE)
+  html &lt;- paste(readLines(tmp, warn = FALSE), collapse = &quot;\n&quot;)
+  m &lt;- regmatches(html, regexpr(sprintf(&#x27;href=&quot;[^&quot;]*q5_factors_%s_[0-9]{4}\\.csv&quot;&#x27;, freq), html))
+  if (length(m) == 0) stop(&quot;q5 link not found on factors.html; the page layout changed&quot;)
+  path &lt;- sub(&#x27;^href=&quot;&#x27;, &quot;&quot;, sub(&#x27;&quot;$&#x27;, &quot;&quot;, m))
+  url &lt;- if (grepl(&quot;^https?://&quot;, path)) path else paste0(&quot;https://global-q.org/&quot;, sub(&quot;^/&quot;, &quot;&quot;, path))
+  csv &lt;- tempfile(fileext = &quot;.csv&quot;)
+  download.file(url, csv, quiet = TRUE)
+  df &lt;- read.csv(csv)
+  first_day &lt;- as.Date(sprintf(&quot;%d-%02d-01&quot;, df$year, df$month))
+  df$date &lt;- as.Date(format(first_day + 31, &quot;%Y-%m-01&quot;)) - 1  # month end
+  df[, c(&quot;date&quot;, setdiff(names(df), c(&quot;date&quot;, &quot;year&quot;, &quot;month&quot;)))]
+}
+
+q5 &lt;- load_q5()
+tail(q5)
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：Global-q：q 因子与 q5 模型</h2>
 <p class="meta">Kewei Hou, Chen Xue, Lu Zhang · 因子与资产定价 · 美国 · 免费</p>
@@ -97,6 +164,7 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <dl><dt>覆盖范围</dt><dd>1967 年至今</dd><dt>频率</dt><dd>日/周/月/季/年</dd><dt>格式</dt><dd>CSV</dd><dt>标识符与合并</dt><dd>因子层面，按日期合并；异象组合按十分位编号。</dd><dt>版本说明</dt><dd>2026.7.30 更新至 2025 年 12 月，附技术文档</dd><dt>引用方式</dt><dd>引用对应论文；网站要求注明来源。</dd></dl>
 <h3>常见陷阱</h3><ul><li><b>数据修订</b>: 发布方会修订历史数值（宏观修订、因子重新计算），不同下载日期结果不同；保存下载日期或用 vintage 数据。</li></ul>
 <h3>可替代的付费数据</h3><p>自建 q 因子</p>
+<h3>下载与清洗代码</h3><p><a href="/code/python/globalq.py">Python 代码文件</a> · <a href="/code/r/globalq.R">R 代码文件</a>（代码见上方英文部分）。已从官方链接完整运行测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/french/">Kenneth R. French Data Library</a> <span class="m">· Kenneth French (Dartmouth Tuck)</span></li><li><a href="/d/jkp/">JKP Global Factor Data</a> <span class="m">· Theis Jensen, Bryan Kelly, Lasse Pedersen</span></li><li><a href="/d/stambaugh/">Robert Stambaugh data (liquidity, mispricing, China factors)</a> <span class="m">· Robert Stambaugh (Wharton)</span></li><li><a href="/d/aqr/">AQR Datasets</a> <span class="m">· AQR Capital Management</span></li><li><a href="/d/kentdaniel/">Kent Daniel data</a> <span class="m">· </span></li><li><a href="/d/dhs/">Daniel-Hirshleifer-Sun behavioral factors (FIN, PEAD)</a> <span class="m">· Kent Daniel, David Hirshleifer, Lin Sun</span></li></ul>
 </main>

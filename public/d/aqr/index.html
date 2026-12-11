@@ -34,6 +34,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
 footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
 <script type="application/ld+json">
 {
@@ -85,7 +87,81 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>Research uses</h3><ul><li>Control for low-risk or quality with BAB and QMJ</li><li>Benchmark CTA/managed futures with TSMOM</li><li>Run multi-asset, multi-country factor tests</li></ul>
 <dl><dt>Coverage</dt><dd>Mostly from the 1920s–1980s, ongoing</dd><dt>Frequency</dt><dd>Daily/monthly</dd><dt>Format</dt><dd>XLSX</dd><dt>Identifiers and merging</dt><dd>Factor level; merge on date and country.</dd><dt>Versions</dt><dd>Updated monthly; methods occasionally change, check version notes.</dd><dt>How to cite</dt><dd>Free registration needed; note the version date.</dd></dl>
 <h3>Source papers</h3><p>Frazzini &amp; Pedersen (2014 JFE)；Asness, Frazzini &amp; Pedersen (2019 RAS)；Asness &amp; Frazzini (2013 JPM)；Moskowitz, Ooi &amp; Pedersen (2012 JFE)；Asness, Moskowitz &amp; Pedersen (2013 JF)</p>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Tested 2026-12-11: ran end to end against the official link. The code downloads from the official source; this site stores no data. Follow the source's terms of use. </p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/aqr.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;AQR data sets: QMJ, BAB, HML Devil, UMD, market and RF by country, monthly.
 
+Source : https://www.aqr.com/Insights/Datasets
+File   : https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Quality-Minus-Junk-Factors-Monthly.xlsx
+         Other AQR files (Betting-Against-Beta-Equity-Factors-Monthly.xlsx,
+         The-Devil-in-HMLs-Details-Factors-Monthly.xlsx, ...) use the same layout, so the same
+         reader works: one sheet per factor (&quot;QMJ Factors&quot;, &quot;MKT&quot;, &quot;SMB&quot;, &quot;HML FF&quot;, &quot;HML Devil&quot;,
+         &quot;UMD&quot;, &quot;RF&quot;, ...), a block of notes on top, then a header row starting with &quot;DATE&quot;.
+Units  : DECIMAL monthly returns in USD (0.012 = 1.2%), long-short factors are excess returns.
+Keys   : date (month-end) x country column (AUS ... USA, plus Global, Global Ex USA, Europe,
+         North America, Pacific).
+Terms  : free for research; see the terms on the AQR page. Cite Asness, Frazzini &amp; Pedersen (2019 RAS)
+         for QMJ, Frazzini &amp; Pedersen (2014 JFE) for BAB, Asness &amp; Frazzini (2013 JPM) for HML Devil.
+         AQR revises history when underlying data change, so save the file.
+Needs  : pip install pandas requests openpyxl
+&quot;&quot;&quot;
+import io
+
+import pandas as pd
+import requests
+
+BASE = &quot;https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/&quot;
+
+
+def load_aqr(file=&quot;Quality-Minus-Junk-Factors-Monthly.xlsx&quot;, sheet=&quot;QMJ Factors&quot;):
+    r = requests.get(BASE + file, timeout=120, headers={&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;})
+    r.raise_for_status()
+    raw = pd.read_excel(io.BytesIO(r.content), sheet_name=sheet, header=None)
+    hdr = raw.index[raw.iloc[:, 0].astype(str).str.strip().str.upper() == &quot;DATE&quot;][0]
+    df = raw.iloc[hdr + 1:].copy()
+    df.columns = [str(c).strip() for c in raw.iloc[hdr]]
+    df = df.loc[:, [c for c in df.columns if c not in (&quot;nan&quot;, &quot;&quot;)]]
+    df[&quot;DATE&quot;] = pd.to_datetime(df[&quot;DATE&quot;], format=&quot;mixed&quot;, errors=&quot;coerce&quot;)  # strings like 07/31/1957 or Excel dates
+    df = df.dropna(subset=[&quot;DATE&quot;]).set_index(&quot;DATE&quot;).rename_axis(&quot;date&quot;)
+    df.index = df.index + pd.offsets.MonthEnd(0)
+    return df.apply(pd.to_numeric, errors=&quot;coerce&quot;).dropna(how=&quot;all&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    qmj = load_aqr()
+    print(qmj[[&quot;USA&quot;, &quot;Global&quot;]].dropna().tail())
+    print(qmj.shape)
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/aqr.R" download>Download .R</a></div><pre class="code" id="code-r"># AQR data sets: QMJ, BAB, HML Devil, UMD, market and RF by country, monthly.
+# Source : https://www.aqr.com/Insights/Datasets
+# File   : Quality-Minus-Junk-Factors-Monthly.xlsx. Other AQR files (Betting-Against-Beta-Equity-
+#          Factors-Monthly.xlsx, The-Devil-in-HMLs-Details-Factors-Monthly.xlsx, ...) share the layout:
+#          one sheet per factor, notes on top, then a header row starting with &quot;DATE&quot;.
+# Units  : DECIMAL monthly returns in USD.
+# Keys   : date (month-end) x country column (AUS ... USA, Global, Europe, North America, Pacific).
+# Terms  : free for research; see the AQR page. Cite Asness, Frazzini &amp; Pedersen (2019) for QMJ,
+#          Frazzini &amp; Pedersen (2014) for BAB. AQR revises history; save the file.
+# Needs  : install.packages(&quot;readxl&quot;)
+
+load_aqr &lt;- function(file = &quot;Quality-Minus-Junk-Factors-Monthly.xlsx&quot;, sheet = &quot;QMJ Factors&quot;) {
+  tmp &lt;- tempfile(fileext = &quot;.xlsx&quot;)
+  download.file(paste0(&quot;https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/&quot;, file),
+                tmp, mode = &quot;wb&quot;, quiet = TRUE)
+  raw &lt;- as.data.frame(suppressMessages(readxl::read_excel(tmp, sheet = sheet, col_names = FALSE, col_types = &quot;text&quot;)))
+  hdr &lt;- which(toupper(trimws(raw[[1]])) == &quot;DATE&quot;)[1]
+  df &lt;- raw[(hdr + 1):nrow(raw), ]
+  names(df) &lt;- trimws(as.character(raw[hdr, ]))
+  df &lt;- df[, !is.na(names(df)) &amp; names(df) != &quot;&quot;]
+  d &lt;- df$DATE
+  date &lt;- as.Date(d, &quot;%m/%d/%Y&quot;)                                   # text dates, e.g. 07/31/1957
+  xl &lt;- is.na(date) &amp; grepl(&quot;^[0-9]+(\\.0+)?$&quot;, d)                  # or Excel serial numbers
+  date[xl] &lt;- as.Date(as.numeric(d[xl]), origin = &quot;1899-12-30&quot;)
+  df$DATE &lt;- NULL
+  df[] &lt;- lapply(df, function(x) suppressWarnings(as.numeric(x)))
+  out &lt;- data.frame(date = date, df, check.names = FALSE)
+  out[!is.na(out$date) &amp; rowSums(!is.na(out[-1])) &gt; 0, ]
+}
+
+qmj &lt;- load_aqr()
+tail(qmj[, c(&quot;date&quot;, &quot;USA&quot;, &quot;Global&quot;)])
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：AQR Datasets</h2>
 <p class="meta">AQR Capital Management · 因子与资产定价 · 美国、全球/多国、日本、英国、欧元区 · 免费</p>
@@ -94,6 +170,7 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>主要变量</h3><p class="tags"><span>BAB 低贝塔</span><span>QMJ 质量</span><span>HML Devil</span><span>时序动量 TSMOM</span><span>价值</span><span>动量</span></p>
 <h3>研究用途</h3><ul><li>用 BAB、QMJ 作控制因子，看新因子是否只是低风险或质量</li><li>研究 CTA/管理期货时用 TSMOM 作基准</li><li>做跨资产、跨国家的因子检验</li></ul>
 <dl><dt>覆盖范围</dt><dd>多数始于 1920s–1980s，持续更新</dd><dt>频率</dt><dd>日/月</dd><dt>格式</dt><dd>XLSX</dd><dt>标识符与合并</dt><dd>因子层面，按日期与国家合并。</dd><dt>版本说明</dt><dd>每月更新；AQR 有时调整构建方法，注意版本说明。</dd><dt>引用方式</dt><dd>需免费注册邮箱；数据为业界构建，注明版本日期。</dd></dl>
+<h3>下载与清洗代码</h3><p><a href="/code/python/aqr.py">Python 代码文件</a> · <a href="/code/r/aqr.R">R 代码文件</a>（代码见上方英文部分）。已从官方链接完整运行测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/french/">Kenneth R. French Data Library</a> <span class="m">· Kenneth French (Dartmouth Tuck)</span></li><li><a href="/d/globalq/">Global-q: q-factors and q5</a> <span class="m">· Kewei Hou, Chen Xue, Lu Zhang</span></li><li><a href="/d/jkp/">JKP Global Factor Data</a> <span class="m">· Theis Jensen, Bryan Kelly, Lasse Pedersen</span></li><li><a href="/d/stambaugh/">Robert Stambaugh data (liquidity, mispricing, China factors)</a> <span class="m">· Robert Stambaugh (Wharton)</span></li><li><a href="/d/kentdaniel/">Kent Daniel data</a> <span class="m">· </span></li><li><a href="/d/dhs/">Daniel-Hirshleifer-Sun behavioral factors (FIN, PEAD)</a> <span class="m">· Kent Daniel, David Hirshleifer, Lin Sun</span></li></ul>
 </main>

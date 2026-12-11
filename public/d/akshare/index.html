@@ -34,6 +34,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
 footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
 <script type="application/ld+json">
 {
@@ -95,6 +97,7 @@ df = ak.stock_zh_a_hist(symbol=&#x27;600000&#x27;, period=&#x27;daily&#x27;, adj
 <h3>研究用途</h3><ul><li>A 股探索性研究和教学</li><li>快速获取宏观序列</li></ul>
 <dl><dt>覆盖范围</dt><dd>因接口而异</dd><dt>频率</dt><dd>日/分钟/季</dd><dt>格式</dt><dd>Python DataFrame</dd><dt>标识符与合并</dt><dd>以 6 位股票代码为键。</dd><dt>版本说明</dt><dd>接口随源网站变化，代码可能失效，务必存档数据。</dd><dt>引用方式</dt><dd>数据来自第三方网站，稳定性与准确性需自行验证（这一点比学术数据集弱）。</dd></dl>
 <h3>可替代的付费数据</h3><p>Wind/CSMAR 行情</p>
+
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/cninfo/">CNINFO (official A-share disclosure platform)</a> <span class="m">· 深圳证券信息有限公司</span></li><li><a href="/d/pboc/">PBoC and National Bureau of Statistics data</a> <span class="m">· 中国人民银行、国家统计局</span></li><li><a href="/d/chinabond/">ChinaBond yield curves</a> <span class="m">· 中央国债登记结算公司</span></li><li><a href="/d/atlchina/">Chang-Chen-Waggoner-Zha China macro data (Atlanta Fed)</a> <span class="m">· Federal Reserve Bank of Atlanta (CQER)</span></li><li><a href="/d/sse/">SSE and SZSE statistics</a> <span class="m">· 上海证券交易所、深圳证券交易所</span></li><li><a href="/d/cepu_hl/">Huang-Luk China Economic Policy Uncertainty</a> <span class="m">· </span></li></ul>
 </main>

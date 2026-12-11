@@ -34,6 +34,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
 footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
 <script type="application/ld+json">
 {
@@ -86,7 +88,62 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <dl><dt>Coverage</dt><dd>Jan 1976–Sep 2026</dd><dt>Frequency</dt><dd>Monthly</dd><dt>Format</dt><dd>XLSX (Google Sheets export)</dd><dt>Identifiers and merging</dt><dd>Monthly time series, merge on month-end date. Portfolios formed at month-end t on signals lagged one business day, held to month-end t+1.</dd><dt>Versions</dt><dd>Authors plan regular updates; record your download date.</dd><dt>How to cite</dt><dd>Free for academic use; cite Della Corte &amp; Riddiough (2026).</dd></dl>
 <h3>Pitfalls</h3><ul><li><b>Revisions</b>: The provider revises history (macro revisions, factor recomputation); results depend on download date. Save the date or use vintages.</li></ul>
 <h3>Source papers</h3><p>Della Corte &amp; Riddiough (2026 ARFE, “Currency Speculation”); Lustig, Roussanov &amp; Verdelhan (2011 RFS); Menkhoff, Sarno, Schmeling &amp; Schrimpf (2012 JF, 2017 RFS)</p>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Tested 2026-12-11: ran end to end against the official link. The code downloads from the official source; this site stores no data. Follow the source's terms of use. The files sit on Google Drive; if the authors replace them, copy the new ids from the Download links.</p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/currfactors.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;Della Corte-Riddiough currency factors (currencyfactors.com): dollar, carry, value, momentum ... monthly since 1976.
 
+Source : https://www.currencyfactors.com/currency-data
+Files  : &quot;Factors&quot; spreadsheets on Google Drive, before and after transaction costs (file ids below,
+         from the Download links on the page; copy the new ids if the authors replace the files).
+         Sheets = currency samples: All, Open, Floating, High, G20, G10.
+Columns: date (YYYYMMDD, month-end), DOL (dollar), CDOL (dollar carry), CAR (carry), VAL (value),
+         M1M, M3M, M6M, M1Y (momentum), VOL, SKEW, KURT. Long-short = top minus bottom quintile.
+Units  : DECIMAL monthly excess returns for a USD investor (0.01 = 1%). &quot;Net&quot; = after effective
+         bid-ask costs (25% of quoted spread).
+Keys   : date (month-end).
+Terms  : free for academic use; cite Della Corte &amp; Riddiough (2026, Annual Review of Financial Economics).
+Needs  : pip install pandas requests openpyxl
+&quot;&quot;&quot;
+import io
+
+import pandas as pd
+import requests
+
+FILES = {&quot;gross&quot;: &quot;1jYjBxKLlHSK6XHb44gTt0A-N9duZVHEb&quot;,   # Factors_Gross.xlsx
+         &quot;net&quot;: &quot;1bb90-kAe7BPTYovw-KoNJTgMu4FAPZ0_&quot;}     # Factors, after transaction costs
+
+
+def load_currency_factors(version=&quot;gross&quot;, sample=&quot;All&quot;):
+    url = &quot;https://docs.google.com/spreadsheets/d/%s/export?format=xlsx&quot; % FILES[version]
+    r = requests.get(url, timeout=120)
+    r.raise_for_status()
+    if not r.content.startswith(b&quot;PK&quot;):
+        raise RuntimeError(&quot;Google did not return the Excel file; check the file ids on currencyfactors.com.&quot;)
+    df = pd.read_excel(io.BytesIO(r.content), sheet_name=sample)
+    df[&quot;date&quot;] = pd.to_datetime(df[&quot;date&quot;].astype(&quot;Int64&quot;).astype(str), format=&quot;%Y%m%d&quot;)
+    return df.set_index(&quot;date&quot;).apply(pd.to_numeric, errors=&quot;coerce&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    fx = load_currency_factors()
+    print(fx.dropna().tail())
+    print((fx.mean() * 12).round(4))   # annualised mean excess returns
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/currfactors.R" download>Download .R</a></div><pre class="code" id="code-r"># Della Corte-Riddiough currency factors (currencyfactors.com): dollar, carry, value, momentum ... monthly since 1976.
+# Source : https://www.currencyfactors.com/currency-data
+# Files  : &quot;Factors&quot; spreadsheets on Google Drive, before (&quot;gross&quot;) and after (&quot;net&quot;) transaction costs.
+#          Sheets = samples: All, Open, Floating, High, G20, G10.
+# Columns: date (YYYYMMDD), DOL, CDOL, CAR, VAL, M1M, M3M, M6M, M1Y, VOL, SKEW, KURT
+# Units  : DECIMAL monthly excess returns for a USD investor.
+# Terms  : free for academic use; cite Della Corte &amp; Riddiough (2026, Annual Review of Financial Economics).
+# Needs  : install.packages(&quot;readxl&quot;)
+
+ids &lt;- c(gross = &quot;1jYjBxKLlHSK6XHb44gTt0A-N9duZVHEb&quot;, net = &quot;1bb90-kAe7BPTYovw-KoNJTgMu4FAPZ0_&quot;)
+xlsx &lt;- tempfile(fileext = &quot;.xlsx&quot;)
+download.file(sprintf(&quot;https://docs.google.com/spreadsheets/d/%s/export?format=xlsx&quot;, ids[[&quot;gross&quot;]]),
+              xlsx, mode = &quot;wb&quot;, quiet = TRUE)
+fx &lt;- as.data.frame(readxl::read_excel(xlsx, sheet = &quot;All&quot;))
+fx$date &lt;- as.Date(as.character(fx$date), &quot;%Y%m%d&quot;)
+tail(na.omit(fx))
+round(colMeans(fx[-1], na.rm = TRUE) * 12, 4)   # annualised mean excess returns
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：货币因子与货币组合（Della Corte-Riddiough）</h2>
 <p class="meta">Pasquale Della Corte &amp; Steven Riddiough · 因子与资产定价 · 全球/多国 · 免费</p>
@@ -96,6 +153,7 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>研究用途</h3><ul><li>检验套息、动量、价值等外汇异象及其风险解释</li><li>作为外汇定价因子解释国际资产收益</li><li>教学：复制 Lustig-Roussanov-Verdelhan 美元与套息因子</li></ul>
 <dl><dt>覆盖范围</dt><dd>1976.01–2026.09</dd><dt>频率</dt><dd>月</dd><dt>格式</dt><dd>XLSX（Google Sheets 导出）</dd><dt>标识符与合并</dt><dd>月度时间序列，按月末日期合并；组合在 t 月末用滞后一个交易日的信号构建，持有到 t+1 月末。</dd><dt>版本说明</dt><dd>作者计划定期更新；论文中注明下载日期。</dd><dt>引用方式</dt><dd>可免费用于学术研究，需引用 Della Corte &amp; Riddiough (2026)。</dd></dl>
 <h3>常见陷阱</h3><ul><li><b>数据修订</b>: 发布方会修订历史数值（宏观修订、因子重新计算），不同下载日期结果不同；保存下载日期或用 vintage 数据。</li></ul>
+<h3>下载与清洗代码</h3><p><a href="/code/python/currfactors.py">Python 代码文件</a> · <a href="/code/r/currfactors.R">R 代码文件</a>（代码见上方英文部分）。已从官方链接完整运行测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。文件存放在 Google Drive；作者替换文件后，请从页面的 Download 链接复制新的 id。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/french/">Kenneth R. French Data Library</a> <span class="m">· Kenneth French (Dartmouth Tuck)</span></li><li><a href="/d/globalq/">Global-q: q-factors and q5</a> <span class="m">· Kewei Hou, Chen Xue, Lu Zhang</span></li><li><a href="/d/jkp/">JKP Global Factor Data</a> <span class="m">· Theis Jensen, Bryan Kelly, Lasse Pedersen</span></li><li><a href="/d/stambaugh/">Robert Stambaugh data (liquidity, mispricing, China factors)</a> <span class="m">· Robert Stambaugh (Wharton)</span></li><li><a href="/d/aqr/">AQR Datasets</a> <span class="m">· AQR Capital Management</span></li><li><a href="/d/kentdaniel/">Kent Daniel data</a> <span class="m">· </span></li></ul>
 </main>

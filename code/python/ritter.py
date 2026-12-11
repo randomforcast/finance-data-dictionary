@@ -47,7 +47,8 @@ def load_ipo_monthly():
     yy = raw["yy"].astype(int)
     raw["year"] = yy.where(yy >= 60, yy + 100) + 1900          # 60..99 -> 1960s-1990s, 0..59 -> 2000s
     raw["date"] = pd.to_datetime(dict(year=raw.year, month=raw.month.astype(int), day=1)) + pd.offsets.MonthEnd(0)
-    return raw.set_index("date")[["first_day_ret", "n_gross", "n_net", "pct_above_mid"]].apply(pd.to_numeric, errors="coerce")
+    return raw.set_index("date")[["first_day_ret", "n_gross", "n_net", "pct_above_mid"]].apply(
+        pd.to_numeric, errors="coerce").dropna(how="all")         # drop months the file has not filled yet
 
 
 if __name__ == "__main__":

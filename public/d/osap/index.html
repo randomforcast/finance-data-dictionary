@@ -34,6 +34,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
 footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
 <script type="application/ld+json">
 {
@@ -87,10 +89,70 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>Pitfalls</h3><ul><li><b>Definition changes</b>: Variable definitions, samples or methods change at some point (e.g. HMDA fields in 2018, dictionary updates).</li></ul>
 <h3>Free alternative to</h3><p>CRSP/Compustat-built anomalies</p>
 <h3>Source papers</h3><p>Chen &amp; Zimmermann (2022 Critical Finance Review), Open Source Cross-Sectional Asset Pricing</p>
-<h3>Code to load it</h3><pre>Python: pip install openassetpricing
-from openassetpricing import OpenAP
-openap = OpenAP()
-df = openap.dl_port(&#x27;op&#x27;, &#x27;pandas&#x27;)  # 原论文组合收益</pre>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Tested 2026-12-11: ran end to end against the official link. The code downloads from the official source; this site stores no data. Follow the source's terms of use. For reproducible work, pin a release branch instead of main.</p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/osap.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;Open Source Asset Pricing (Chen &amp; Zimmermann): long-short returns of ~200 published predictors, monthly.
+
+Source : https://www.openassetpricing.com/data/  -&gt; data now on Hugging Face (parquet):
+         https://huggingface.co/datasets/OpenSourceAP/CrossSection
+File   : Portfolios/Full Sets OP/PredictorLSretWide.parquet  (~1.4 MB; one column per predictor,
+         long-short portfolio built as in the original paper). Pin a release branch such as
+         &quot;Data-Release-2026.10&quot; instead of &quot;main&quot; to make your results reproducible.
+         Firm-level signals (Firm Level Characteristics/Predictors.parquet, ~2 GB) are in the same repo;
+         the official helpers are `pip install openassetpricing` and the R package OpenSourceAP.DownloadR.
+Units  : PERCENT per month (1.0 = 1%).
+Keys   : date (month-end). Signal names follow SignalDoc.csv (Acronym column).
+Terms  : free for research; cite Chen &amp; Zimmermann (2022, Critical Finance Review).
+Needs  : pip install pandas requests pyarrow
+&quot;&quot;&quot;
+import io
+
+import pandas as pd
+import requests
+
+REV = &quot;main&quot;  # or a release branch, e.g. &quot;Data-Release-2026.10&quot;
+HF = &quot;https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/%s/&quot; % REV
+
+
+def load_osap_ls():
+    r = requests.get(HF + &quot;Portfolios/Full%20Sets%20OP/PredictorLSretWide.parquet&quot;, timeout=120)
+    r.raise_for_status()
+    df = pd.read_parquet(io.BytesIO(r.content))
+    df[&quot;date&quot;] = pd.to_datetime(df[&quot;date&quot;]) + pd.offsets.MonthEnd(0)
+    return df.set_index(&quot;date&quot;).sort_index()
+
+
+def load_signal_doc():
+    return pd.read_csv(io.StringIO(requests.get(HF + &quot;SignalDoc.csv&quot;, timeout=60).text))
+
+
+if __name__ == &quot;__main__&quot;:
+    ls = load_osap_ls()
+    print(ls.shape)
+    print(ls[[&quot;BM&quot;, &quot;Mom12m&quot;, &quot;AssetGrowth&quot;]].dropna().tail())
+    print(load_signal_doc()[[&quot;Acronym&quot;, &quot;LongDescription&quot;]].head())
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/osap.R" download>Download .R</a></div><pre class="code" id="code-r"># Open Source Asset Pricing (Chen &amp; Zimmermann): long-short returns of ~200 published predictors, monthly.
+# Source : https://www.openassetpricing.com/data/ -&gt; Hugging Face dataset OpenSourceAP/CrossSection
+# File   : Portfolios/Full Sets OP/PredictorLSretWide.parquet (~1.4 MB, one column per predictor).
+#          Pin a release branch (e.g. &quot;Data-Release-2026.10&quot;) instead of &quot;main&quot; for reproducibility.
+#          Official helper package: install.packages(&quot;OpenSourceAP.DownloadR&quot;).
+# Units  : PERCENT per month.
+# Keys   : date (month-end); signal names as in SignalDoc.csv (Acronym).
+# Terms  : free for research; cite Chen &amp; Zimmermann (2022, Critical Finance Review).
+# Needs  : install.packages(&quot;arrow&quot;)
+
+rev &lt;- &quot;main&quot;
+hf &lt;- sprintf(&quot;https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/%s/&quot;, rev)
+pq &lt;- tempfile(fileext = &quot;.parquet&quot;)
+download.file(paste0(hf, &quot;Portfolios/Full%20Sets%20OP/PredictorLSretWide.parquet&quot;), pq, mode = &quot;wb&quot;, quiet = TRUE)
+ls &lt;- as.data.frame(arrow::read_parquet(pq))
+d &lt;- as.Date(ls$date)                                   # file dates are the last trading day
+ls$date &lt;- as.Date(format(as.Date(format(d, &quot;%Y-%m-01&quot;)) + 32, &quot;%Y-%m-01&quot;)) - 1   # -&gt; calendar month-end
+dim(ls)
+tail(na.omit(ls[, c(&quot;date&quot;, &quot;BM&quot;, &quot;Mom12m&quot;, &quot;AssetGrowth&quot;)]))
+
+doc &lt;- tempfile(fileext = &quot;.csv&quot;)
+download.file(paste0(hf, &quot;SignalDoc.csv&quot;), doc, quiet = TRUE)
+head(read.csv(doc)[, c(&quot;Acronym&quot;, &quot;LongDescription&quot;)])
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：Open Source Asset Pricing</h2>
 <p class="meta">Andrew Chen, Tom Zimmermann · 异象、特征与收益预测 · 美国 · 免费</p>
@@ -101,6 +163,7 @@ df = openap.dl_port(&#x27;op&#x27;, &#x27;pandas&#x27;)  # 原论文组合收益
 <dl><dt>覆盖范围</dt><dd>1926 年至今（因信号而异）</dd><dt>频率</dt><dd>月</dd><dt>格式</dt><dd>CSV、Parquet；Python 包</dd><dt>标识符与合并</dt><dd>公司信号以 PERMNO + yyyymm 为键，与 CRSP 直接合并；与 Compustat 需经 CCM 链接表。</dd><dt>版本说明</dt><dd>按 release 版本发布（如 2024 版），请记录版本号。</dd><dt>引用方式</dt><dd>引用 Chen &amp; Zimmermann (2022)；需要 CRSP 的变量以代码形式提供，部分公司层面数据需 WRDS 账户。</dd></dl>
 <h3>常见陷阱</h3><ul><li><b>定义变化</b>: 变量定义、样本或方法在某个时点改变（如 HMDA 2018 年字段变化、词典更新）。</li></ul>
 <h3>可替代的付费数据</h3><p>CRSP/Compustat 自建异象</p>
+<h3>下载与清洗代码</h3><p><a href="/code/python/osap.py">Python 代码文件</a> · <a href="/code/r/osap.R">R 代码文件</a>（代码见上方英文部分）。已从官方链接完整运行测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。需要可复现时，请把 main 换成具体的发布分支。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/goyal/">Amit Goyal data (Welch-Goyal predictors)</a> <span class="m">· Amit Goyal (Lausanne)</span></li><li><a href="/d/xiu/">Dacheng Xiu data page (GKX characteristics, high-frequency factors, image data)</a> <span class="m">· Dacheng Xiu (Chicago Booth)</span></li></ul>
 </main>

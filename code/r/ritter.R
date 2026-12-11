@@ -28,5 +28,6 @@ names(m) <- c("month", "yy", "first_day_ret", "n_gross", "n_net", "pct_above_mid
 num <- function(x) suppressWarnings(as.numeric(x))
 m <- m[!is.na(num(m$month)) & num(m$month) %in% 1:12 & !is.na(num(m$yy)), ]
 m[] <- lapply(m, num)                                   # "na" -> NA
+m <- m[rowSums(!is.na(m[, c("first_day_ret", "n_gross", "n_net", "pct_above_mid")])) > 0, ]  # months not filled yet
 m$year <- ifelse(m$yy >= 60, 1900 + m$yy, 2000 + m$yy)
 tail(m[, c("year", "month", "first_day_ret", "n_gross", "n_net", "pct_above_mid")], 3)
