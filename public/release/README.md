@@ -17,7 +17,7 @@ The catalogue itself (structure, descriptions, summaries and notes written for t
 This release contains **no third-party data**. All datasets, reports and papers listed belong to their respective owners and remain under their own terms of use; the catalogue only links to and describes them. Check each provider's terms before using their data.
 
 ## How to cite
-AUTHOR (2026). *Finance Research Data Dictionary* (catalogue release). Zenodo. https://doi.org/ZENODO_DOI
+Sun, Yuanchi (2026). *Finance Research Data Dictionary* (catalogue release, v1.0). Zenodo. https://doi.org/10.5281/zenodo.25074701
 
 ## Updates
 The website is updated monthly. Later catalogue versions will be published as new versions of this Zenodo record.
