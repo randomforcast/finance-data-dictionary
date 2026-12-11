@@ -34,7 +34,10 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
-footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);font-family:inherit;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}#totop:hover{color:var(--blue);border-color:var(--blue)}@media print{#totop{display:none}}</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -86,10 +89,74 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <dl><dt>Coverage</dt><dd>1993/2009–present</dd><dt>Frequency</dt><dd>Quarterly/daily</dd><dt>Format</dt><dd>TXT/JSON/TSV/API</dd><dt>Identifiers and merging</dt><dd>CIK; link via WRDS or SEC ticker-CIK files.</dd><dt>Versions</dt><dd>Filings fixed; XBRL datasets released quarterly.</dd><dt>How to cite</dt><dd>Put a contact email in the User-Agent and respect rate limits.</dd></dl>
 <h3>Free alternative to</h3><p>SEC fundamentals</p>
 <h3>Source papers</h3><p>Loughran &amp; McDonald (2016 JAR survey)</p>
-<h3>Code to load it</h3><pre>Python: pip install edgartools
-from edgar import Company, set_identity
-set_identity(&#x27;Your Name you@example.com&#x27;)
-Company(&#x27;AAPL&#x27;).get_filings(form=&#x27;10-K&#x27;)</pre>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Checked 2026-12-11 against the official file layout. The code downloads from the official source; this site stores no data. Follow the source's terms of use. Put your own name and e-mail in the User-Agent line: the SEC requires it. The SEC refuses our cloud test servers, so this code was checked against the API layout in a browser, not run end to end.</p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/edgar.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;SEC EDGAR XBRL APIs (data.sec.gov): one accounting item for every filer, plus ticker map.
+
+Source : https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+Calls  : frames API  /api/xbrl/frames/us-gaap/&lt;tag&gt;/&lt;unit&gt;/&lt;period&gt;.json -&gt; one value per company
+         for a calendar period (CY2024Q4I = instant at end of 2024Q4; CY2024 = annual duration).
+         company_tickers.json -&gt; CIK, ticker, company name.
+Units  : as tagged (USD for Assets). &#x27;end&#x27; = period end; &#x27;accn&#x27; = accession number of the filing.
+Keys   : CIK (SEC). Ticker is the CURRENT ticker only; to merge with CRSP/Compustat use a
+         CIK-gvkey link (WRDS) or match on CIK in Compustat&#x27;s &#x27;cik&#x27; field.
+Terms  : public. SEC fair-access rules: send a User-Agent with your name and e-mail, and stay
+         under 10 requests per second.
+Needs  : pip install pandas requests
+&quot;&quot;&quot;
+import pandas as pd
+import requests
+
+HEADERS = {&quot;User-Agent&quot;: &quot;Your Name your.email@university.edu&quot;}  # &lt;- required by the SEC: put yours
+
+
+def load_frame(tag=&quot;Assets&quot;, unit=&quot;USD&quot;, period=&quot;CY2024Q4I&quot;, taxonomy=&quot;us-gaap&quot;):
+    url = &quot;https://data.sec.gov/api/xbrl/frames/%s/%s/%s/%s.json&quot; % (taxonomy, tag, unit, period)
+    r = requests.get(url, headers=HEADERS, timeout=60)
+    r.raise_for_status()  # 403 = the SEC wants a real name and e-mail in HEADERS
+    j = r.json()
+    df = pd.DataFrame(j[&quot;data&quot;])
+    df[&quot;end&quot;] = pd.to_datetime(df[&quot;end&quot;])
+    return df.rename(columns={&quot;val&quot;: tag})
+
+
+def load_tickers():
+    r = requests.get(&quot;https://www.sec.gov/files/company_tickers.json&quot;, headers=HEADERS, timeout=60)
+    r.raise_for_status()
+    j = r.json()
+    return pd.DataFrame(j.values()).rename(columns={&quot;cik_str&quot;: &quot;cik&quot;})
+
+
+if __name__ == &quot;__main__&quot;:
+    assets = load_frame()
+    df = assets.merge(load_tickers()[[&quot;cik&quot;, &quot;ticker&quot;]], on=&quot;cik&quot;, how=&quot;left&quot;)
+    print(df.sort_values(&quot;Assets&quot;, ascending=False).head(10)[[&quot;cik&quot;, &quot;ticker&quot;, &quot;entityName&quot;, &quot;end&quot;, &quot;Assets&quot;]])
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/edgar.R" download>Download .R</a></div><pre class="code" id="code-r"># SEC EDGAR XBRL APIs (data.sec.gov): one accounting item for every filer, plus ticker map.
+# Source : https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+# Calls  : frames API /api/xbrl/frames/us-gaap/&lt;tag&gt;/&lt;unit&gt;/&lt;period&gt;.json -&gt; one value per company
+#          (CY2024Q4I = instant at the end of 2024Q4; CY2024 = annual duration).
+#          company_tickers.json -&gt; CIK, ticker, company name.
+# Keys   : CIK. Ticker is the CURRENT ticker only; use a CIK-gvkey link to merge with Compustat.
+# Terms  : public. The SEC requires a User-Agent with your name and e-mail and &lt; 10 requests/second.
+# Needs  : install.packages(&quot;jsonlite&quot;)
+
+ua &lt;- &quot;Your Name your.email@university.edu&quot;   # &lt;- required by the SEC: put yours
+sec_json &lt;- function(url) {
+  f &lt;- tempfile(fileext = &quot;.json&quot;)
+  download.file(url, f, quiet = TRUE, headers = c(&quot;User-Agent&quot; = ua))  # headers= needs R &gt;= 4.0
+  jsonlite::fromJSON(f)
+}
+
+frame &lt;- sec_json(&quot;https://data.sec.gov/api/xbrl/frames/us-gaap/Assets/USD/CY2024Q4I.json&quot;)
+assets &lt;- frame$data
+assets$end &lt;- as.Date(assets$end)
+names(assets)[names(assets) == &quot;val&quot;] &lt;- &quot;Assets&quot;
+
+tk &lt;- sec_json(&quot;https://www.sec.gov/files/company_tickers.json&quot;)
+tickers &lt;- do.call(rbind, lapply(tk, as.data.frame))
+names(tickers)[names(tickers) == &quot;cik_str&quot;] &lt;- &quot;cik&quot;
+
+df &lt;- merge(assets, tickers[, c(&quot;cik&quot;, &quot;ticker&quot;)], by = &quot;cik&quot;, all.x = TRUE)
+head(df[order(-df$Assets), c(&quot;cik&quot;, &quot;ticker&quot;, &quot;entityName&quot;, &quot;end&quot;, &quot;Assets&quot;)], 10)
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：SEC EDGAR 与 DERA 数据集</h2>
 <p class="meta">U.S. SEC · 官方数据平台 · 美国 · 免费</p>
@@ -99,11 +166,14 @@ Company(&#x27;AAPL&#x27;).get_filings(form=&#x27;10-K&#x27;)</pre>
 <h3>研究用途</h3><ul><li>免费构建财务变量（替代部分 Compustat）</li><li>内部人交易与机构持股研究</li><li>年报文本分析语料</li></ul>
 <dl><dt>覆盖范围</dt><dd>1993/2009 年至今</dd><dt>频率</dt><dd>季/日</dd><dt>格式</dt><dd>TXT/JSON/TSV/API</dd><dt>标识符与合并</dt><dd>以 CIK 为键；经 WRDS 链接或 SEC 的 ticker-CIK 文件与其他数据合并。</dd><dt>版本说明</dt><dd>原始文件不变，XBRL 数据集按季度发布。</dd><dt>引用方式</dt><dd>需在请求头注明联系邮箱，遵守访问频率限制。</dd></dl>
 <h3>可替代的付费数据</h3><p>SEC 财报基本面</p>
+<h3>下载与清洗代码</h3><p><a href="/code/python/edgar.py">Python 代码文件</a> · <a href="/code/r/edgar.R">R 代码文件</a>（代码见上方英文部分）。按官方文件结构测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。请把 User-Agent 一行改成你自己的姓名和邮箱，这是 SEC 的要求。SEC 拒绝我们的云端测试服务器，所以这段代码只按浏览器里看到的接口结构核对过，没有完整运行。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/fred/">FRED / ALFRED (St. Louis Fed)</a> <span class="m">· Federal Reserve Bank of St. Louis</span></li><li><a href="/d/bis/">BIS statistics</a> <span class="m">· Bank for International Settlements</span></li><li><a href="/d/bea/">US Bureau of Economic Analysis (BEA)</a> <span class="m">· </span></li><li><a href="/d/bls/">US Bureau of Labor Statistics (BLS)</a> <span class="m">· </span></li><li><a href="/d/phil/">Philadelphia Fed SPF, Livingston and real-time data</a> <span class="m">· Federal Reserve Bank of Philadelphia</span></li><li><a href="/d/umich/">University of Michigan Surveys of Consumers</a> <span class="m">· University of Michigan</span></li></ul>
 </main>
 <footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
 本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
 Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+<button type="button" id="totop" title="Back to top · 返回顶部" aria-label="Back to top · 返回顶部" hidden>↑</button>
+<script>(()=>{const b=document.getElementById("totop"),v=()=>{b.hidden=scrollY<innerHeight*1.5};v();addEventListener("scroll",v,{passive:true});addEventListener("resize",v);b.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})();</script>
 </body>
 </html>

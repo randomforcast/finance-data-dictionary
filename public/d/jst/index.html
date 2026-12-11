@@ -34,7 +34,10 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
-footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);font-family:inherit;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}#totop:hover{color:var(--blue);border-color:var(--blue)}@media print{#totop{display:none}}</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -85,7 +88,67 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>Research uses</h3><ul><li>Do credit booms predict crises</li><li>Long-run returns on all asset classes (r vs g)</li></ul>
 <dl><dt>Coverage</dt><dd>1870–present</dd><dt>Frequency</dt><dd>Annual</dd><dt>Format</dt><dd>XLSX/DTA</dd><dt>Identifiers and merging</dt><dd>Country (ISO) x year.</dd><dt>Versions</dt><dd>Released by version (R6 etc.).</dd></dl>
 <h3>Source papers</h3><p>Jordà, Schularick &amp; Taylor (2017 NBER Macro Annual)；Jordà et al. (2019 QJE, Rate of Return on Everything)</p>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Tested 2026-12-11: ran end to end against the official link. The code downloads from the official source; this site stores no data. Follow the source's terms of use. Units differ by variable (returns in decimals, stir/ltrate in percent); read the documentation.</p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/jst.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;Jorda-Schularick-Taylor Macrohistory Database: 18 advanced economies, annual, 1870 onwards.
 
+Source : https://www.macrohistory.net/database/
+File   : JSTdatasetR&lt;release&gt;.xlsx (one sheet, country-year panel). The release number and the
+         download link change with each release, so the script reads the current link from the page.
+Units  : MIXED, read the documentation PDF before use. Rates of return (eq_tr, bond_tr, housing_tr,
+         safe_tr, risky_tr, capital_tr, bill_rate, bond_rate) are DECIMALS (0.05 = 5%);
+         stir and ltrate are in PERCENT; nominal levels (gdp, money, tloans ...) are in billions of
+         local currency; cpi is an index; crisisJST is a 0/1 banking-crisis dummy.
+Keys   : year x iso (ISO3 country code). Merge other country panels on iso and year.
+Terms  : CC BY-NC-SA 4.0 (non-commercial, share alike; commercial data vendors may not
+         redistribute). Cite Jorda, Schularick &amp; Taylor (2017 NBER Macro Annual) and, for returns,
+         Jorda, Knoll, Kuvshinov, Schularick &amp; Taylor (2019 QJE).
+Needs  : pip install pandas requests openpyxl
+&quot;&quot;&quot;
+import io
+import re
+
+import pandas as pd
+import requests
+
+PAGE = &quot;https://www.macrohistory.net/database/&quot;
+UA = {&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;}
+
+
+def load_jst():
+    html = requests.get(PAGE, timeout=60, headers=UA).text
+    m = re.search(r&#x27;(?:https://www\.macrohistory\.net)?(/app/download/\d+/JSTdatasetR\d+\.xlsx)&#x27;, html)
+    if not m:
+        raise RuntimeError(&quot;JST Excel link not found on %s; the page layout changed&quot; % PAGE)
+    r = requests.get(&quot;https://www.macrohistory.net&quot; + m.group(1), timeout=120, headers=UA)
+    r.raise_for_status()
+    df = pd.read_excel(io.BytesIO(r.content))
+    return df.set_index([&quot;iso&quot;, &quot;year&quot;]).sort_index()
+
+
+if __name__ == &quot;__main__&quot;:
+    jst = load_jst()
+    print(jst.loc[&quot;USA&quot;, [&quot;eq_tr&quot;, &quot;bond_tr&quot;, &quot;safe_tr&quot;, &quot;stir&quot;, &quot;crisisJST&quot;]].dropna().tail())
+    print(jst.shape, sorted(jst.index.get_level_values(0).unique()))
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/jst.R" download>Download .R</a></div><pre class="code" id="code-r"># Jorda-Schularick-Taylor Macrohistory Database: 18 advanced economies, annual, 1870 onwards.
+# Source : https://www.macrohistory.net/database/
+# File   : JSTdatasetR&lt;release&gt;.xlsx (one sheet, country-year panel); link read from the page.
+# Units  : MIXED. Returns (eq_tr, bond_tr, housing_tr, safe_tr, risky_tr, bill_rate, bond_rate) are
+#          DECIMALS; stir and ltrate are PERCENT; nominal levels in billions of local currency;
+#          cpi an index; crisisJST a 0/1 banking-crisis dummy. Read the documentation PDF.
+# Keys   : year x iso (ISO3).
+# Terms  : CC BY-NC-SA 4.0. Cite Jorda, Schularick &amp; Taylor (2017) and Jorda et al. (2019 QJE) for returns.
+# Needs  : install.packages(&quot;readxl&quot;)
+
+page &lt;- tempfile(fileext = &quot;.html&quot;)
+download.file(&quot;https://www.macrohistory.net/database/&quot;, page, quiet = TRUE)
+html &lt;- paste(readLines(page, warn = FALSE), collapse = &quot;\n&quot;)
+path &lt;- regmatches(html, regexpr(&quot;/app/download/[0-9]+/JSTdatasetR[0-9]+\\.xlsx&quot;, html))
+if (length(path) == 0) stop(&quot;JST Excel link not found; the page layout changed&quot;)
+xlsx &lt;- tempfile(fileext = &quot;.xlsx&quot;)
+download.file(paste0(&quot;https://www.macrohistory.net&quot;, path), xlsx, mode = &quot;wb&quot;, quiet = TRUE)
+jst &lt;- as.data.frame(readxl::read_excel(xlsx, guess_max = 5000))
+jst &lt;- jst[order(jst$iso, jst$year), ]
+tail(na.omit(jst[jst$iso == &quot;USA&quot;, c(&quot;year&quot;, &quot;eq_tr&quot;, &quot;bond_tr&quot;, &quot;safe_tr&quot;, &quot;stir&quot;, &quot;crisisJST&quot;)]))
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：Jordà-Schularick-Taylor 宏观历史数据库</h2>
 <p class="meta">Òscar Jordà, Moritz Schularick, Alan Taylor · 宏观金融与国际金融 · 美国、日本、英国、德国、法国、加拿大、澳大利亚、瑞士、全球/多国 · 免费</p>
@@ -94,11 +157,14 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>主要变量</h3><p class="tags"><span>信贷/GDP</span><span>房价</span><span>股票收益</span><span>债券收益</span><span>危机虚拟变量</span></p>
 <h3>研究用途</h3><ul><li>信贷繁荣能否预测金融危机</li><li>长期各类资产收益率比较（r 与 g）</li></ul>
 <dl><dt>覆盖范围</dt><dd>1870 年至今</dd><dt>频率</dt><dd>年</dd><dt>格式</dt><dd>XLSX/DTA</dd><dt>标识符与合并</dt><dd>国家（ISO）× 年。</dd><dt>版本说明</dt><dd>按版本（Release 6 等）发布。</dd></dl>
+<h3>下载与清洗代码</h3><p><a href="/code/python/jst.py">Python 代码文件</a> · <a href="/code/r/jst.R">R 代码文件</a>（代码见上方英文部分）。已从官方链接完整运行测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。各变量单位不同（收益率为小数，stir/ltrate 为百分比），请先读文档。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/shiller/">Robert Shiller online data</a> <span class="m">· Robert Shiller (Yale)</span></li><li><a href="/d/imf/">IMF data (IFS, BOP, DOTS, COFER)</a> <span class="m">· </span></li><li><a href="/d/wdi/">World Bank World Development Indicators (WDI)</a> <span class="m">· </span></li><li><a href="/d/wid/">World Inequality Database (WID)</a> <span class="m">· </span></li><li><a href="/d/maddison/">Maddison Historical Statistics</a> <span class="m">· </span></li><li><a href="/d/tic/">Treasury International Capital (TIC) System</a> <span class="m">· </span></li></ul>
 </main>
 <footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
 本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
 Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+<button type="button" id="totop" title="Back to top · 返回顶部" aria-label="Back to top · 返回顶部" hidden>↑</button>
+<script>(()=>{const b=document.getElementById("totop"),v=()=>{b.hidden=scrollY<innerHeight*1.5};v();addEventListener("scroll",v,{passive:true});addEventListener("resize",v);b.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})();</script>
 </body>
 </html>

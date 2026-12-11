@@ -34,7 +34,10 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
-footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);font-family:inherit;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}#totop:hover{color:var(--blue);border-color:var(--blue)}@media print{#totop{display:none}}</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -88,9 +91,123 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>Pitfalls</h3><ul><li><b>Definition changes</b>: Variable definitions, samples or methods change at some point (e.g. HMDA fields in 2018, dictionary updates).</li></ul>
 <h3>Free alternative to</h3><p>commercial text sentiment</p>
 <h3>Source papers</h3><p>Loughran &amp; McDonald (2011 JF), When Is a Liability Not a Liability?</p>
-<h3>Code to load it</h3><pre>Python: pip install pysentiment2
-import pysentiment2 as ps
-lm = ps.LM(); lm.get_score(lm.tokenize(text))</pre>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Tested 2026-12-11: ran end to end against the official link. The code downloads from the official source; this site stores no data. Follow the source's terms of use. The file sits on Google Drive; when SRAF posts a new version, copy the new file id from its page.</p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/lm.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;Loughran-McDonald Master Dictionary and sentiment word lists (Notre Dame SRAF).
+
+Source : https://sraf.nd.edu/loughranmcdonald-master-dictionary/
+File   : Loughran-McDonald_MasterDictionary_1993-2025.csv on Google Drive (file id below; it changes
+         when a new version is posted, so copy the new id from the &quot;CSV Format&quot; link if this fails).
+Columns: Word (upper case), Seq_num, Word Count, Word Proportion, Average Proportion, Std Dev,
+         Doc Count, Negative, Positive, Uncertainty, Litigious, Strong_Modal, Weak_Modal,
+         Constraining, Complexity, Syllables, Source
+Units  : sentiment columns hold the YEAR the word was added to that list (e.g. 2009); 0 = not in the
+         list; a NEGATIVE year = removed in that version. So &quot;in the list&quot; means value &gt; 0.
+Use    : tone = (positive - negative) / total words, with words upper-cased and matched exactly.
+Terms  : free for academic research; commercial use needs a licence. Cite Loughran &amp; McDonald (2011 JF).
+Needs  : pip install pandas requests openpyxl
+&quot;&quot;&quot;
+import io
+import re
+import sys
+
+import pandas as pd
+import requests
+
+FILE_ID = &quot;1iq2RUf8qGFEAk1g8wQntP3habOnR3fXF&quot;  # 1993-2025 CSV; update when SRAF posts a new version
+LISTS = [&quot;Negative&quot;, &quot;Positive&quot;, &quot;Uncertainty&quot;, &quot;Litigious&quot;, &quot;Strong_Modal&quot;, &quot;Weak_Modal&quot;, &quot;Constraining&quot;, &quot;Complexity&quot;]
+
+
+XLSX_ID = &quot;1P3KtWuDyQT2Eu_VwTU3D2sEeQxR9dWCS&quot;  # same dictionary as .xlsx; used if the CSV download is refused
+
+
+def _drive_csv():
+    url = &quot;https://drive.usercontent.google.com/download?id=%s&amp;export=download&amp;confirm=t&quot; % FILE_ID
+    r = requests.get(url, timeout=120)
+    m = re.search(rb&#x27;name=&quot;uuid&quot; value=&quot;([^&quot;]+)&quot;&#x27;, r.content)  # Drive&#x27;s &quot;can&#x27;t scan this file&quot; page
+    if m:
+        r = requests.get(url + &quot;&amp;uuid=&quot; + m.group(1).decode(), timeout=120)
+    body = r.content.lstrip(b&quot;\xef\xbb\xbf&quot;)  # the file starts with a byte-order mark
+    if r.ok and body[:4].lower() == b&quot;word&quot;:
+        return pd.read_csv(io.BytesIO(body), keep_default_na=False, na_values=[&quot;&quot;])
+    print(&quot;CSV download refused (HTTP %s, %r); trying the .xlsx copy&quot; % (r.status_code, body[:80]), file=sys.stderr)
+    return None
+
+
+def load_lm():
+    md = _drive_csv()
+    if md is None:  # fall back to the .xlsx copy
+        r = requests.get(&quot;https://docs.google.com/spreadsheets/d/%s/export?format=xlsx&quot; % XLSX_ID, timeout=120)
+        if r.content[:2] != b&quot;PK&quot;:
+            raise RuntimeError(&quot;Google Drive returned neither file; copy the new ids from the SRAF page. &quot;
+                               &quot;Got: %r&quot; % r.content[:200])
+        md = pd.read_excel(io.BytesIO(r.content), keep_default_na=False, na_values=[&quot;&quot;])
+    md[&quot;Word&quot;] = md[&quot;Word&quot;].astype(str)
+    return md
+
+
+def word_lists(md):
+    return {c: set(md.loc[pd.to_numeric(md[c], errors=&quot;coerce&quot;) &gt; 0, &quot;Word&quot;].str.upper()) for c in LISTS if c in md}
+
+
+def tone(text, lists):
+    words = re.findall(r&quot;[A-Z]+(?:&#x27;[A-Z]+)?&quot;, text.upper())
+    pos = sum(w in lists[&quot;Positive&quot;] for w in words)
+    neg = sum(w in lists[&quot;Negative&quot;] for w in words)
+    return {&quot;words&quot;: len(words), &quot;positive&quot;: pos, &quot;negative&quot;: neg,
+            &quot;tone&quot;: (pos - neg) / len(words) if words else float(&quot;nan&quot;)}
+
+
+if __name__ == &quot;__main__&quot;:
+    md = load_lm()
+    L = word_lists(md)
+    print({k: len(v) for k, v in L.items()})
+    print(tone(&quot;The company reported a loss and faces litigation, but sales growth was strong.&quot;, L))
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/lm.R" download>Download .R</a></div><pre class="code" id="code-r"># Loughran-McDonald Master Dictionary and sentiment word lists (Notre Dame SRAF).
+# Source : https://sraf.nd.edu/loughranmcdonald-master-dictionary/
+# File   : Loughran-McDonald_MasterDictionary_1993-2025.csv on Google Drive (id below; copy the new id
+#          from the &quot;CSV Format&quot; link when SRAF posts a new version). The .xlsx copy is the fallback.
+# Units  : sentiment columns hold the YEAR a word joined the list; 0 = not in it; negative = removed.
+# Use    : tone = (positive - negative) / total words, words upper-cased.
+# Terms  : free for academic research; commercial use needs a licence. Cite Loughran &amp; McDonald (2011 JF).
+# Needs  : install.packages(&quot;readxl&quot;)  (only for the .xlsx fallback)
+
+csv_id  &lt;- &quot;1iq2RUf8qGFEAk1g8wQntP3habOnR3fXF&quot;
+xlsx_id &lt;- &quot;1P3KtWuDyQT2Eu_VwTU3D2sEeQxR9dWCS&quot;
+
+load_lm &lt;- function() {
+  url &lt;- sprintf(&quot;https://drive.usercontent.google.com/download?id=%s&amp;export=download&amp;confirm=t&quot;, csv_id)
+  f &lt;- tempfile(fileext = &quot;.csv&quot;)
+  download.file(url, f, mode = &quot;wb&quot;, quiet = TRUE)
+  peek &lt;- function(f) { b &lt;- readBin(f, &quot;raw&quot;, 300); rawToChar(b[b != as.raw(0)]) }
+  txt &lt;- peek(f)
+  uuid &lt;- regmatches(txt, regexpr(&#x27;name=&quot;uuid&quot; value=&quot;[^&quot;]+&quot;&#x27;, txt))
+  if (length(uuid)) {  # Drive&#x27;s &quot;can&#x27;t scan this file&quot; page: confirm and retry
+    download.file(paste0(url, &quot;&amp;uuid=&quot;, sub(&#x27;.*value=&quot;([^&quot;]+)&quot;&#x27;, &quot;\\1&quot;, uuid)), f, mode = &quot;wb&quot;, quiet = TRUE)
+    txt &lt;- peek(f)
+  }
+  if (grepl(&quot;^(\\xef\\xbb\\xbf)?Word,&quot;, txt, useBytes = TRUE)) {  # may start with a byte-order mark
+    return(read.csv(f, check.names = FALSE, na.strings = &quot;&quot;, fileEncoding = &quot;UTF-8-BOM&quot;))
+  }
+  message(&quot;CSV download refused; trying the .xlsx copy&quot;)
+  x &lt;- tempfile(fileext = &quot;.xlsx&quot;)
+  download.file(sprintf(&quot;https://docs.google.com/spreadsheets/d/%s/export?format=xlsx&quot;, xlsx_id), x, mode = &quot;wb&quot;, quiet = TRUE)
+  if (!identical(readBin(x, &quot;raw&quot;, 2), charToRaw(&quot;PK&quot;))) stop(&quot;Google Drive returned neither file; copy the new ids from the SRAF page.&quot;)
+  as.data.frame(readxl::read_excel(x))
+}
+
+md &lt;- load_lm()
+lists &lt;- c(&quot;Negative&quot;, &quot;Positive&quot;, &quot;Uncertainty&quot;, &quot;Litigious&quot;, &quot;Strong_Modal&quot;, &quot;Weak_Modal&quot;, &quot;Constraining&quot;, &quot;Complexity&quot;)
+lists &lt;- intersect(lists, names(md))
+if (length(lists) &lt; 2) stop(&quot;The dictionary has no sentiment columns; the file format has changed.&quot;)
+words &lt;- lapply(setNames(lists, lists), function(c) toupper(md$Word[!is.na(md[[c]]) &amp; md[[c]] &gt; 0]))
+print(sapply(words, length))
+
+tone &lt;- function(text) {
+  w &lt;- regmatches(toupper(text), gregexpr(&quot;[A-Z]+(&#x27;[A-Z]+)?&quot;, toupper(text)))[[1]]
+  pos &lt;- sum(w %in% words$Positive); neg &lt;- sum(w %in% words$Negative)
+  c(words = length(w), positive = pos, negative = neg, tone = (pos - neg) / length(w))
+}
+print(tone(&quot;The company reported a loss and faces litigation, but sales growth was strong.&quot;))
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：Loughran-McDonald 金融词典与 EDGAR 文本数据（SRAF）</h2>
 <p class="meta">Tim Loughran, Bill McDonald (Notre Dame) · 文本、情绪与新闻 · 美国 · 免费</p>
@@ -101,11 +218,14 @@ lm = ps.LM(); lm.get_score(lm.tokenize(text))</pre>
 <dl><dt>覆盖范围</dt><dd>1993 年至今</dd><dt>频率</dt><dd>年/文件级</dd><dt>格式</dt><dd>CSV、TXT</dd><dt>标识符与合并</dt><dd>10-K 摘要文件以 CIK + 申报日 为键，经 WRDS 或 SEC 的 CIK→GVKEY/PERMNO 链接合并。</dd><dt>版本说明</dt><dd>词典按年份发布新版本（如 2023 版），请注明版本。</dd><dt>引用方式</dt><dd>学术免费，商业需授权。</dd></dl>
 <h3>常见陷阱</h3><ul><li><b>定义变化</b>: 变量定义、样本或方法在某个时点改变（如 HMDA 2018 年字段变化、词典更新）。</li></ul>
 <h3>可替代的付费数据</h3><p>商业文本情感数据</p>
+<h3>下载与清洗代码</h3><p><a href="/code/python/lm.py">Python 代码文件</a> · <a href="/code/r/lm.R">R 代码文件</a>（代码见上方英文部分）。已从官方链接完整运行测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。文件存放在 Google Drive；SRAF 发布新版后，请从其页面复制新的文件 id。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/bw/">Baker-Wurgler investor sentiment index</a> <span class="m">· Jeffrey Wurgler (NYU Stern)</span></li><li><a href="/d/congresstext/">Congressional Record, 43rd–114th Congresses</a> <span class="m">· </span></li><li><a href="/d/finbert/">FinBERT sentiment models (open source)</a> <span class="m">· </span></li><li><a href="/d/cookson/">Tony Cookson social media investor data</a> <span class="m">· J. Anthony Cookson (Colorado)</span></li><li><a href="/d/frl/">Firm-level Risk (Hassan-Hollander-van Lent-Tahoun)</a> <span class="m">· Tarek Hassan, Stephan Hollander, Laurence van Lent, Ahmed Tahoun 等</span></li><li><a href="/d/gtrends/">Google Trends</a> <span class="m">· Google</span></li></ul>
 </main>
 <footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
 本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
 Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+<button type="button" id="totop" title="Back to top · 返回顶部" aria-label="Back to top · 返回顶部" hidden>↑</button>
+<script>(()=>{const b=document.getElementById("totop"),v=()=>{b.hidden=scrollY<innerHeight*1.5};v();addEventListener("scroll",v,{passive:true});addEventListener("resize",v);b.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})();</script>
 </body>
 </html>

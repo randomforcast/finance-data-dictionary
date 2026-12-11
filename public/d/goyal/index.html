@@ -34,7 +34,10 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
-footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);font-family:inherit;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}#totop:hover{color:var(--blue);border-color:var(--blue)}@media print{#totop{display:none}}</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -88,7 +91,80 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <dl><dt>Coverage</dt><dd>1871–2025</dd><dt>Frequency</dt><dd>Monthly/quarterly/annual</dd><dt>Format</dt><dd>XLSX</dd><dt>Identifiers and merging</dt><dd>Time series; merge on year-month.</dd><dt>Versions</dt><dd>Updated yearly; definitions occasionally change, save versions.</dd><dt>How to cite</dt><dd>Cite Welch &amp; Goyal (2008) and Goyal, Welch &amp; Zafirov (2024).</dd></dl>
 <h3>Pitfalls</h3><ul><li><b>Look-ahead bias</b>: The measure uses information not available at the time (full-sample estimation, reporting lags, models pre-trained on later text).</li><li><b>Revisions</b>: The provider revises history (macro revisions, factor recomputation); results depend on download date. Save the date or use vintages.</li></ul>
 <h3>Source papers</h3><p>Welch &amp; Goyal (2008 RFS)；Goyal, Welch &amp; Zafirov (2024 RFS)</p>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Tested 2026-12-11: ran end to end against the official link. The code downloads from the official source; this site stores no data. Follow the source's terms of use. The file sits on Google Drive; when a new year is posted, copy the new file id from Goyal&#x27;s page.</p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/goyal.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;Welch-Goyal equity-premium predictors (Goyal, Welch &amp; Zafirov 2024 update), monthly/quarterly/annual.
 
+Source : https://sites.google.com/view/agoyal145  (&quot;All data up to 2025 ... in excel format&quot;)
+File   : Data2025.xlsx on Google Drive (file id below). Sheets: ReadMe (variable list with sample
+         periods), Monthly (yyyymm), Quarterly, Annual. When Amit Goyal posts a new year the Drive
+         file id changes: copy the new id from the &quot;excel format&quot; link on his page.
+Columns: price, d12, e12, ret, retx (S&amp;P 500 total and ex-dividend return), AAA, BAA, lty, ltr,
+         corpr, tbl, Rfree, d/p, d/y, e/p, d/e, b/m, tms, dfy, dfr, infl, eqis, ntis, svar, cay, i/k,
+         csp, ... plus the 2024 additions (vrp, skew, sntm, tail, ...). See the ReadMe sheet.
+Units  : rates and returns are DECIMALS (0.05 = 5%). For the ratio variables (d/p, e/p, b/m ...)
+         and each variable&#x27;s sample period, see the ReadMe sheet.
+Keys   : date (month-end). Merge on month.
+Terms  : free for research; cite Welch &amp; Goyal (2008 RFS) and Goyal, Welch &amp; Zafirov (2024 RFS).
+Needs  : pip install pandas requests openpyxl
+&quot;&quot;&quot;
+import io
+
+import pandas as pd
+import requests
+
+FILE_ID = &quot;17mw_IpaiLFDrGnrPRQ2o1ugV5nJsZuD1&quot;  # Data2025.xlsx; update when a new year is posted
+
+
+def _drive(file_id):
+    url = &quot;https://drive.usercontent.google.com/download?id=%s&amp;export=download&amp;confirm=t&quot; % file_id
+    r = requests.get(url, timeout=120)
+    r.raise_for_status()
+    if not r.content.startswith(b&quot;PK&quot;):
+        raise RuntimeError(&quot;Google Drive did not return the Excel file; open the link on Goyal&#x27;s page &quot;
+                           &quot;in a browser, or check that FILE_ID is current.&quot;)
+    return io.BytesIO(r.content)
+
+
+def load_goyal(sheet=&quot;Monthly&quot;):
+    df = pd.read_excel(_drive(FILE_ID), sheet_name=sheet)
+    key = df.columns[0]                                       # yyyymm / yyyyq / yyyy
+    df = df[pd.to_numeric(df[key], errors=&quot;coerce&quot;).notna()].copy()
+    k = df[key].astype(int).astype(str)
+    if sheet == &quot;Monthly&quot;:
+        df[&quot;date&quot;] = pd.to_datetime(k, format=&quot;%Y%m&quot;) + pd.offsets.MonthEnd(0)
+    elif sheet == &quot;Quarterly&quot;:
+        df[&quot;date&quot;] = pd.to_datetime(dict(year=k.str[:4].astype(int), month=3 * k.str[4:].astype(int), day=1)) + pd.offsets.MonthEnd(0)
+    else:
+        df[&quot;date&quot;] = pd.to_datetime(k + &quot;-12-31&quot;)
+    df = df.drop(columns=key).set_index(&quot;date&quot;).apply(pd.to_numeric, errors=&quot;coerce&quot;)
+    df[&quot;eqprem&quot;] = df[&quot;ret&quot;] - df[&quot;Rfree&quot;]                    # simple excess return of the S&amp;P 500
+    return df
+
+
+if __name__ == &quot;__main__&quot;:
+    gw = load_goyal()
+    print(gw[[&quot;ret&quot;, &quot;Rfree&quot;, &quot;eqprem&quot;, &quot;d/p&quot;, &quot;tbl&quot;, &quot;infl&quot;]].dropna().tail())
+    print(gw.shape)
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/goyal.R" download>Download .R</a></div><pre class="code" id="code-r"># Welch-Goyal equity-premium predictors (Goyal, Welch &amp; Zafirov 2024 update), monthly.
+# Source : https://sites.google.com/view/agoyal145 (&quot;All data up to 2025 ... in excel format&quot;)
+# File   : Data2025.xlsx on Google Drive (id below; it changes when a new year is posted, so copy the
+#          new id from the &quot;excel format&quot; link). Sheets: ReadMe, Monthly (yyyymm), Quarterly, Annual.
+# Units  : rates and returns are DECIMALS; see the ReadMe sheet for ratio definitions and samples.
+# Keys   : date (month-end).
+# Terms  : free for research; cite Welch &amp; Goyal (2008 RFS) and Goyal, Welch &amp; Zafirov (2024 RFS).
+# Needs  : install.packages(&quot;readxl&quot;)
+
+file_id &lt;- &quot;17mw_IpaiLFDrGnrPRQ2o1ugV5nJsZuD1&quot;
+xlsx &lt;- tempfile(fileext = &quot;.xlsx&quot;)
+download.file(sprintf(&quot;https://drive.usercontent.google.com/download?id=%s&amp;export=download&amp;confirm=t&quot;, file_id),
+              xlsx, mode = &quot;wb&quot;, quiet = TRUE)
+if (!identical(readBin(xlsx, &quot;raw&quot;, 2), charToRaw(&quot;PK&quot;))) stop(&quot;Google Drive did not return the Excel file; check file_id&quot;)
+gw &lt;- as.data.frame(readxl::read_excel(xlsx, sheet = &quot;Monthly&quot;, na = c(&quot;&quot;, &quot;NaN&quot;, &quot;NA&quot;)))
+gw &lt;- gw[!is.na(gw$yyyymm), ]
+d1 &lt;- as.Date(paste0(gw$yyyymm, &quot;01&quot;), &quot;%Y%m%d&quot;)
+gw$date &lt;- as.Date(format(d1 + 31, &quot;%Y-%m-01&quot;)) - 1
+gw$eqprem &lt;- gw$ret - gw$Rfree
+tail(na.omit(gw[, c(&quot;date&quot;, &quot;ret&quot;, &quot;Rfree&quot;, &quot;eqprem&quot;, &quot;d/p&quot;, &quot;tbl&quot;, &quot;infl&quot;)]))
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：Amit Goyal 数据页（Welch-Goyal 预测变量）</h2>
 <p class="meta">Amit Goyal (Lausanne) · 异象、特征与收益预测 · 美国 · 免费</p>
@@ -98,11 +174,14 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>研究用途</h3><ul><li>检验某个变量能否在样本外预测股权溢价（Campbell-Thompson R²）</li><li>构造宏观控制变量：违约利差 BAA−AAA、期限利差 lty−tbl</li><li>做预测组合或机器学习方法的基准</li></ul>
 <dl><dt>覆盖范围</dt><dd>1871–2025</dd><dt>频率</dt><dd>月/季/年</dd><dt>格式</dt><dd>XLSX</dd><dt>标识符与合并</dt><dd>时间序列，按年月合并。</dd><dt>版本说明</dt><dd>每年更新，变量定义偶有调整，请保存版本。</dd><dt>引用方式</dt><dd>引用 Welch &amp; Goyal (2008)、Goyal, Welch &amp; Zafirov (2024)。</dd></dl>
 <h3>常见陷阱</h3><ul><li><b>前视偏差</b>: 指标用到了当时还不可得的信息（全样本估计、财报披露时滞、用后期文本预训练的模型）。</li><li><b>数据修订</b>: 发布方会修订历史数值（宏观修订、因子重新计算），不同下载日期结果不同；保存下载日期或用 vintage 数据。</li></ul>
+<h3>下载与清洗代码</h3><p><a href="/code/python/goyal.py">Python 代码文件</a> · <a href="/code/r/goyal.R">R 代码文件</a>（代码见上方英文部分）。已从官方链接完整运行测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。文件存放在 Google Drive；每年更新后文件 id 会变，请从 Goyal 主页复制新的 id。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/osap/">Open Source Asset Pricing</a> <span class="m">· Andrew Chen, Tom Zimmermann</span></li><li><a href="/d/xiu/">Dacheng Xiu data page (GKX characteristics, high-frequency factors, image data)</a> <span class="m">· Dacheng Xiu (Chicago Booth)</span></li></ul>
 </main>
 <footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
 本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
 Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+<button type="button" id="totop" title="Back to top · 返回顶部" aria-label="Back to top · 返回顶部" hidden>↑</button>
+<script>(()=>{const b=document.getElementById("totop"),v=()=>{b.hidden=scrollY<innerHeight*1.5};v();addEventListener("scroll",v,{passive:true});addEventListener("resize",v);b.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})();</script>
 </body>
 </html>

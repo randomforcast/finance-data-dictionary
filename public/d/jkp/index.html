@@ -34,7 +34,10 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
-footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);font-family:inherit;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}#totop:hover{color:var(--blue);border-color:var(--blue)}@media print{#totop{display:none}}</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -83,7 +86,69 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>Pitfalls</h3><ul><li><b>Revisions</b>: The provider revises history (macro revisions, factor recomputation); results depend on download date. Save the date or use vintages.</li></ul>
 <h3>Free alternative to</h3><p>Datastream/Compustat Global factors</p>
 <h3>Source papers</h3><p>Jensen, Kelly &amp; Pedersen (2023 JF), Is There a Replication Crisis in Finance?</p>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Tested 2026-12-11: ran end to end against the official link. The code downloads from the official source; this site stores no data. Follow the source's terms of use. Licence CC BY-NC 4.0: non-commercial use only.</p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/jkp.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;Jensen-Kelly-Pedersen (2023 JF) Global Factor Data: 153 factors, 13 themes, 93 countries.
 
+Source : https://jkpfactors.com/data  (files served from https://data.jkpfactors.com/public/)
+File   : [&lt;region&gt;]_[&lt;theme&gt;]_[&lt;freq&gt;]_[&lt;weight&gt;].zip, one CSV inside, long format:
+         location, name, freq, weighting, n_factors (theme files) or direction (factor files),
+         date, ret
+         region : usa, jpn, gbr, chn, ... (ISO3, lower case) or world, developed, emerging ...
+         theme  : all_factors (153 factors) or all_themes (13 theme averages)
+         freq   : monthly or daily;  weight: vw_cap (capped value weight), vw, ew
+Units  : DECIMAL excess returns in USD (0.0193 = 1.93% per month). Factors are signed so that
+         the long side is the side the original paper predicts to earn more.
+Keys   : date (month-end) x name. Pivot to wide with .pivot(index=&quot;date&quot;, columns=&quot;name&quot;).
+Terms  : data licensed CC BY-NC 4.0 (non-commercial, attribute). Cite Jensen, Kelly &amp; Pedersen (2023).
+Needs  : pip install pandas requests
+&quot;&quot;&quot;
+import io
+import zipfile
+
+import pandas as pd
+import requests
+
+
+def load_jkp(region=&quot;usa&quot;, theme=&quot;all_factors&quot;, freq=&quot;monthly&quot;, weight=&quot;vw_cap&quot;, wide=True):
+    name = &quot;%5B{}%5D_%5B{}%5D_%5B{}%5D_%5B{}%5D.zip&quot;.format(region, theme, freq, weight)
+    r = requests.get(&quot;https://data.jkpfactors.com/public/&quot; + name, timeout=300)
+    r.raise_for_status()
+    with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+        with z.open(z.namelist()[0]) as f:
+            df = pd.read_csv(f, parse_dates=[&quot;date&quot;])
+    if wide:
+        df = df.pivot_table(index=&quot;date&quot;, columns=&quot;name&quot;, values=&quot;ret&quot;)
+    return df
+
+
+if __name__ == &quot;__main__&quot;:
+    df = load_jkp(theme=&quot;all_themes&quot;)
+    print(df.tail())
+    print(df.shape)
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/jkp.R" download>Download .R</a></div><pre class="code" id="code-r"># Jensen-Kelly-Pedersen (2023 JF) Global Factor Data: 153 factors, 13 themes, 93 countries.
+# Source : https://jkpfactors.com/data  (files at https://data.jkpfactors.com/public/)
+# File   : [&lt;region&gt;]_[&lt;theme&gt;]_[&lt;freq&gt;]_[&lt;weight&gt;].zip, one long-format CSV inside:
+#          location, name, freq, weighting, direction/n_factors, ..., date, ret
+#          region usa, jpn, gbr, chn, ... or world, developed, emerging; theme all_factors or
+#          all_themes; freq monthly or daily; weight vw_cap, vw or ew.
+# Units  : DECIMAL excess returns in USD (0.0193 = 1.93% per month).
+# Keys   : date (month-end) x name.
+# Terms  : CC BY-NC 4.0 (non-commercial, attribute). Cite Jensen, Kelly &amp; Pedersen (2023).
+# Needs  : base R only.
+
+load_jkp &lt;- function(region = &quot;usa&quot;, theme = &quot;all_factors&quot;, freq = &quot;monthly&quot;, weight = &quot;vw_cap&quot;) {
+  name &lt;- sprintf(&quot;%%5B%s%%5D_%%5B%s%%5D_%%5B%s%%5D_%%5B%s%%5D.zip&quot;, region, theme, freq, weight)
+  tmp &lt;- tempfile(fileext = &quot;.zip&quot;)
+  download.file(paste0(&quot;https://data.jkpfactors.com/public/&quot;, name), tmp, mode = &quot;wb&quot;, quiet = TRUE)
+  df &lt;- read.csv(unzip(tmp, exdir = tempdir())[1])
+  df$date &lt;- as.Date(df$date)
+  df
+}
+
+jkp &lt;- load_jkp(theme = &quot;all_themes&quot;)
+wide &lt;- reshape(jkp[, c(&quot;date&quot;, &quot;name&quot;, &quot;ret&quot;)], idvar = &quot;date&quot;, timevar = &quot;name&quot;, direction = &quot;wide&quot;)
+wide &lt;- wide[order(wide$date), ]          # one column per factor: ret.&lt;name&gt;
+tail(wide[, 1:5])
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：JKP Global Factor Data</h2>
 <p class="meta">Theis Jensen, Bryan Kelly, Lasse Pedersen · 因子与资产定价 · 全球/多国、美国、中国、日本、英国、欧元区、德国、法国、印度、加拿大、香港、韩国、澳大利亚、瑞士、巴西 · 免费</p>
@@ -94,11 +159,14 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <dl><dt>覆盖范围</dt><dd>美国 1926 年起，国际 1986 年前后起</dd><dt>频率</dt><dd>日/月</dd><dt>格式</dt><dd>CSV</dd><dt>标识符与合并</dt><dd>因子层面（国家×因子×日期）；特征层面需 WRDS 的 PERMNO/GVKEY。</dd><dt>版本说明</dt><dd>按版本发布（有版本号），引用时注明版本。</dd><dt>引用方式</dt><dd>数据采用 CC BY-NC 4.0 许可，分析代码 MIT 许可。</dd></dl>
 <h3>常见陷阱</h3><ul><li><b>数据修订</b>: 发布方会修订历史数值（宏观修订、因子重新计算），不同下载日期结果不同；保存下载日期或用 vintage 数据。</li></ul>
 <h3>可替代的付费数据</h3><p>Datastream/Compustat Global 因子</p>
+<h3>下载与清洗代码</h3><p><a href="/code/python/jkp.py">Python 代码文件</a> · <a href="/code/r/jkp.R">R 代码文件</a>（代码见上方英文部分）。已从官方链接完整运行测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。许可为 CC BY-NC 4.0，仅限非商业用途。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/french/">Kenneth R. French Data Library</a> <span class="m">· Kenneth French (Dartmouth Tuck)</span></li><li><a href="/d/globalq/">Global-q: q-factors and q5</a> <span class="m">· Kewei Hou, Chen Xue, Lu Zhang</span></li><li><a href="/d/stambaugh/">Robert Stambaugh data (liquidity, mispricing, China factors)</a> <span class="m">· Robert Stambaugh (Wharton)</span></li><li><a href="/d/aqr/">AQR Datasets</a> <span class="m">· AQR Capital Management</span></li><li><a href="/d/kentdaniel/">Kent Daniel data</a> <span class="m">· </span></li><li><a href="/d/dhs/">Daniel-Hirshleifer-Sun behavioral factors (FIN, PEAD)</a> <span class="m">· Kent Daniel, David Hirshleifer, Lin Sun</span></li></ul>
 </main>
 <footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
 本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
 Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+<button type="button" id="totop" title="Back to top · 返回顶部" aria-label="Back to top · 返回顶部" hidden>↑</button>
+<script>(()=>{const b=document.getElementById("totop"),v=()=>{b.hidden=scrollY<innerHeight*1.5};v();addEventListener("scroll",v,{passive:true});addEventListener("resize",v);b.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})();</script>
 </body>
 </html>

@@ -34,7 +34,10 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
-footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);font-family:inherit;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}#totop:hover{color:var(--blue);border-color:var(--blue)}@media print{#totop{display:none}}</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -85,11 +88,14 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>主要变量</h3><p class="tags"><span>碳定价政策</span></p>
 <h3>研究用途</h3><ul><li>碳定价政策与跨国企业行为</li><li>政策冲击事件研究</li></ul>
 <dl><dt>覆盖范围</dt><dd>1990 年起</dd><dt>频率</dt><dd>年</dd><dt>格式</dt><dd>Excel</dd><dt>标识符与合并</dt><dd>工具/国家</dd><dt>版本说明</dt><dd>每年更新</dd><dt>引用方式</dt><dd>CC BY 4.0。</dd></dl>
+
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/ccexpo/">Firm-level Climate Change Exposure (OSF fd6jq)</a> <span class="m">· Zacharias Sautner, Laurence van Lent, Grigory Vilkov, Ruishen Zhang</span></li><li><a href="/d/ghgrp/">EPA GHGRP and Toxics Release Inventory (TRI)</a> <span class="m">· </span></li><li><a href="/d/noaa/">NOAA Storm Events Database</a> <span class="m">· </span></li><li><a href="/d/emdat/">EM-DAT international disaster database</a> <span class="m">· </span></li><li><a href="/d/ndgain/">ND-GAIN Country Index</a> <span class="m">· </span></li><li><a href="/d/gcp/">Global Carbon Budget (Global Carbon Project)</a> <span class="m">· </span></li></ul>
 </main>
 <footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
 本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
 Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+<button type="button" id="totop" title="Back to top · 返回顶部" aria-label="Back to top · 返回顶部" hidden>↑</button>
+<script>(()=>{const b=document.getElementById("totop"),v=()=>{b.hidden=scrollY<innerHeight*1.5};v();addEventListener("scroll",v,{passive:true});addEventListener("resize",v);b.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})();</script>
 </body>
 </html>

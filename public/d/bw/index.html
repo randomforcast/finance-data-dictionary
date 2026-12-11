@@ -34,7 +34,10 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
-footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);font-family:inherit;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}#totop:hover{color:var(--blue);border-color:var(--blue)}@media print{#totop{display:none}}</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -84,7 +87,59 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <dl><dt>Coverage</dt><dd>Jul 1965–Dec 2025</dd><dt>Frequency</dt><dd>Monthly/annual</dd><dt>Format</dt><dd>XLSX</dd><dt>Identifiers and merging</dt><dd>Time series.</dd><dt>Versions</dt><dd>Updated from time to time on the author&#x27;s page; record your download date, as values can be revised.</dd><dt>How to cite</dt><dd>Cite Baker &amp; Wurgler (2006 JF; 2007 JEP).</dd></dl>
 <h3>Pitfalls</h3><ul><li><b>Look-ahead bias</b>: The measure uses information not available at the time (full-sample estimation, reporting lags, models pre-trained on later text).</li><li><b>Revisions</b>: The provider revises history (macro revisions, factor recomputation); results depend on download date. Save the date or use vintages.</li></ul>
 <h3>Source papers</h3><p>Baker &amp; Wurgler (2006 JF; 2007 JEP); Huang, Jiang, Tu &amp; Zhou (2015 RFS)</p>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Tested 2026-12-11: ran end to end against the official link. The code downloads from the official source; this site stores no data. Follow the source's terms of use. </p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/bw.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;Baker-Wurgler investor sentiment index (Jeffrey Wurgler&#x27;s data page), monthly.
 
+Source : https://pages.stern.nyu.edu/~jwurgler/main.htm
+File   : https://pages.stern.nyu.edu/~jwurgler/data/SENTIMENT.xlsx  (sheet &quot;DATA&quot;; notes in &quot;README&quot;)
+Columns: yearmo (YYYYMM), SENT (sentiment index), SENT_ORTH (orthogonalised to macro variables),
+         components pdnd (dividend premium), ripo (first-day IPO return, %), nipo (number of IPOs),
+         cefd (closed-end fund discount, %), s (equity share in new issues), plus macro series.
+Units  : SENT and SENT_ORTH are standardised indexes (mean 0, sd 1 over the construction sample).
+Keys   : date (month-end). Merge on month.
+Terms  : free for research; cite Baker &amp; Wurgler (2006 JF; 2007 JEP). Updated about once a year,
+         and the whole history can change at each update (index re-estimated). Save the file.
+Needs  : pip install pandas requests openpyxl
+&quot;&quot;&quot;
+import io
+
+import pandas as pd
+import requests
+
+URL = &quot;https://pages.stern.nyu.edu/~jwurgler/data/SENTIMENT.xlsx&quot;
+
+
+def load_bw():
+    r = requests.get(URL, timeout=60, headers={&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;})
+    r.raise_for_status()
+    df = pd.read_excel(io.BytesIO(r.content), sheet_name=&quot;DATA&quot;)
+    df = df[pd.to_numeric(df[&quot;yearmo&quot;], errors=&quot;coerce&quot;).notna()]
+    df[&quot;date&quot;] = pd.to_datetime(df[&quot;yearmo&quot;].astype(int).astype(str), format=&quot;%Y%m&quot;) + pd.offsets.MonthEnd(0)
+    return df.drop(columns=&quot;yearmo&quot;).set_index(&quot;date&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    bw = load_bw()
+    print(bw[[&quot;SENT&quot;, &quot;SENT_ORTH&quot;]].dropna().tail())
+    print(bw[[&quot;SENT&quot;]].dropna().index.min(), bw.index.max())
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/bw.R" download>Download .R</a></div><pre class="code" id="code-r"># Baker-Wurgler investor sentiment index (Jeffrey Wurgler&#x27;s data page), monthly.
+# Source : https://pages.stern.nyu.edu/~jwurgler/main.htm
+# File   : data/SENTIMENT.xlsx (sheet &quot;DATA&quot;; notes in &quot;README&quot;)
+# Columns: yearmo (YYYYMM), SENT, SENT_ORTH (orthogonalised to macro variables), components pdnd,
+#          ripo (%), nipo, cefd (%), s, plus macro series.
+# Units  : SENT and SENT_ORTH are standardised indexes (mean 0, sd 1 over the construction sample).
+# Keys   : date (month-end).
+# Terms  : free for research; cite Baker &amp; Wurgler (2006 JF; 2007 JEP). The history is re-estimated at
+#          each yearly update, so save the file.
+# Needs  : install.packages(&quot;readxl&quot;)
+
+tmp &lt;- tempfile(fileext = &quot;.xlsx&quot;)
+download.file(&quot;https://pages.stern.nyu.edu/~jwurgler/data/SENTIMENT.xlsx&quot;, tmp, mode = &quot;wb&quot;, quiet = TRUE)
+bw &lt;- as.data.frame(readxl::read_excel(tmp, sheet = &quot;DATA&quot;))
+bw &lt;- bw[!is.na(suppressWarnings(as.numeric(bw$yearmo))), ]
+first_day &lt;- as.Date(paste0(bw$yearmo, &quot;01&quot;), &quot;%Y%m%d&quot;)
+bw$date &lt;- as.Date(format(first_day + 31, &quot;%Y-%m-01&quot;)) - 1   # month end
+tail(bw[!is.na(bw$SENT), c(&quot;date&quot;, &quot;SENT&quot;, &quot;SENT_ORTH&quot;)])
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：Baker-Wurgler 投资者情绪指数</h2>
 <p class="meta">Jeffrey Wurgler (NYU Stern) · 文本、情绪与新闻 · 美国 · 免费</p>
@@ -94,11 +149,14 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>研究用途</h3><ul><li>研究高情绪期异象收益是否更强（Stambaugh-Yu-Yuan 2012 思路）</li><li>情绪与公司融资择时</li></ul>
 <dl><dt>覆盖范围</dt><dd>1965.07–2025.12</dd><dt>频率</dt><dd>月/年</dd><dt>格式</dt><dd>XLSX</dd><dt>标识符与合并</dt><dd>时间序列，按月/年合并。</dd><dt>版本说明</dt><dd>作者主页不定期更新；论文中注明下载日期，旧版本数值可能因修订不同。</dd><dt>引用方式</dt><dd>引用 Baker &amp; Wurgler (2006 JF; 2007 JEP)。</dd></dl>
 <h3>常见陷阱</h3><ul><li><b>前视偏差</b>: 指标用到了当时还不可得的信息（全样本估计、财报披露时滞、用后期文本预训练的模型）。</li><li><b>数据修订</b>: 发布方会修订历史数值（宏观修订、因子重新计算），不同下载日期结果不同；保存下载日期或用 vintage 数据。</li></ul>
+<h3>下载与清洗代码</h3><p><a href="/code/python/bw.py">Python 代码文件</a> · <a href="/code/r/bw.R">R 代码文件</a>（代码见上方英文部分）。已从官方链接完整运行测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/lm/">Loughran-McDonald dictionary and EDGAR text data (SRAF)</a> <span class="m">· Tim Loughran, Bill McDonald (Notre Dame)</span></li><li><a href="/d/congresstext/">Congressional Record, 43rd–114th Congresses</a> <span class="m">· </span></li><li><a href="/d/finbert/">FinBERT sentiment models (open source)</a> <span class="m">· </span></li><li><a href="/d/cookson/">Tony Cookson social media investor data</a> <span class="m">· J. Anthony Cookson (Colorado)</span></li><li><a href="/d/frl/">Firm-level Risk (Hassan-Hollander-van Lent-Tahoun)</a> <span class="m">· Tarek Hassan, Stephan Hollander, Laurence van Lent, Ahmed Tahoun 等</span></li><li><a href="/d/gtrends/">Google Trends</a> <span class="m">· Google</span></li></ul>
 </main>
 <footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
 本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
 Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+<button type="button" id="totop" title="Back to top · 返回顶部" aria-label="Back to top · 返回顶部" hidden>↑</button>
+<script>(()=>{const b=document.getElementById("totop"),v=()=>{b.hidden=scrollY<innerHeight*1.5};v();addEventListener("scroll",v,{passive:true});addEventListener("resize",v);b.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})();</script>
 </body>
 </html>

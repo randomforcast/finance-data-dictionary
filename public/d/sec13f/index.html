@@ -34,7 +34,10 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
-footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);font-family:inherit;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}#totop:hover{color:var(--blue);border-color:var(--blue)}@media print{#totop{display:none}}</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -87,11 +90,14 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>研究用途</h3><ul><li>机构持股与股票收益、流动性</li><li>免费替代 Thomson 13F（近年部分）</li></ul>
 <dl><dt>覆盖范围</dt><dd>2013 年第二季度起（结构化）</dd><dt>频率</dt><dd>季</dd><dt>格式</dt><dd>TSV（zip）</dd><dt>标识符与合并</dt><dd>CIK、CUSIP</dd><dt>版本说明</dt><dd>早期年份需自行解析 EDGAR 原文</dd><dt>引用方式</dt><dd>—</dd></dl>
 <h3>可替代的付费数据</h3><p>Thomson 13F</p>
+
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/koijenyogo/">Koijen-Yogo demand system code and data</a> <span class="m">· Ralph Koijen (Chicago Booth) &amp; Motohiro Yogo (Princeton)</span></li><li><a href="/d/bushee/">Bushee institutional investor classification</a> <span class="m">· Brian Bushee (Wharton)</span></li><li><a href="/d/ringgenberg/">Matthew Ringgenberg data (short interest index etc.)</a> <span class="m">· Matthew Ringgenberg (Utah)</span></li><li><a href="/d/cot/">CFTC Commitments of Traders (COT)</a> <span class="m">· </span></li><li><a href="/d/formadv/">SEC Form ADV investment adviser data</a> <span class="m">· U.S. SEC</span></li><li><a href="/d/finra/">FINRA data (short sales, ATS/OTC transparency)</a> <span class="m">· </span></li></ul>
 </main>
 <footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
 本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
 Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+<button type="button" id="totop" title="Back to top · 返回顶部" aria-label="Back to top · 返回顶部" hidden>↑</button>
+<script>(()=>{const b=document.getElementById("totop"),v=()=>{b.hidden=scrollY<innerHeight*1.5};v();addEventListener("scroll",v,{passive:true});addEventListener("resize",v);b.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})();</script>
 </body>
 </html>

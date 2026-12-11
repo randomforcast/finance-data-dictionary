@@ -34,7 +34,10 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
-footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);font-family:inherit;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}#totop:hover{color:var(--blue);border-color:var(--blue)}@media print{#totop{display:none}}</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -84,7 +87,70 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <dl><dt>Coverage</dt><dd>Implied ERP from 1960; industry data yearly</dd><dt>Frequency</dt><dd>Annual</dd><dt>Format</dt><dd>XLS</dd><dt>Identifiers and merging</dt><dd>Industry level; build your own map to SIC/GICS.</dd><dt>Versions</dt><dd>Updated each January; old versions in archives.</dd><dt>How to cite</dt><dd>Industry aggregates, not firm-level.</dd></dl>
 <h3>Pitfalls</h3><ul><li><b>Survivorship bias</b>: Only surviving firms or assets are kept (e.g. live companies only, surviving coins); naive backtests overstate returns.</li></ul>
 <h3>Source papers</h3><p>Damodaran 各年度数据说明</p>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Tested 2026-12-11: ran end to end against the official link. The code downloads from the official source; this site stores no data. Follow the source's terms of use. </p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/damodaran.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;Aswath Damodaran&#x27;s industry data (NYU Stern): betas, cost of capital, margins ... by industry, US.
 
+Source : https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html
+File   : https://pages.stern.nyu.edu/~adamodar/pc/datasets/betas.xls  (sheet &quot;Industry Averages&quot;).
+         Other US industry files in the same folder (wacc.xls, margin.xls, pbvdata.xls, ...) share
+         the layout: notes on top, a header row starting with &quot;Industry Name&quot;, ~95 industries,
+         then &quot;Total Market&quot; rows. Global/regional versions add a suffix (betaGlobal.xls, betaEurope.xls ...).
+Units  : ratios as DECIMALS (D/E 0.35, tax rate 0.12, std dev 0.40). Updated every January;
+         older years are kept in the archive on the same site.
+Keys   : Damodaran&#x27;s own industry names (not SIC/NAICS/GICS); the page &quot;Industry classification&quot;
+         file maps company to industry.
+Terms  : free; cite Damodaran Online and the data year.
+Needs  : pip install pandas requests xlrd
+&quot;&quot;&quot;
+import io
+
+import pandas as pd
+import requests
+
+BASE = &quot;https://pages.stern.nyu.edu/~adamodar/pc/datasets/&quot;
+
+
+def load_damodaran(file=&quot;betas.xls&quot;, sheet=&quot;Industry Averages&quot;):
+    r = requests.get(BASE + file, timeout=60, headers={&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;})
+    r.raise_for_status()
+    raw = pd.read_excel(io.BytesIO(r.content), sheet_name=sheet, header=None)
+    hdr = raw.index[raw.iloc[:, 0].astype(str).str.strip() == &quot;Industry Name&quot;][0]
+    df = raw.iloc[hdr + 1:].copy()
+    df.columns = [str(c).strip() for c in raw.iloc[hdr]]
+    df = df.dropna(subset=[&quot;Industry Name&quot;])
+    df = df.loc[:, [c for c in df.columns if c != &quot;nan&quot;]].set_index(&quot;Industry Name&quot;)
+    return df.apply(pd.to_numeric, errors=&quot;coerce&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    b = load_damodaran()
+    print(b.columns.tolist())
+    print(b.head())
+    print(b.loc[[i for i in b.index if str(i).startswith(&quot;Total Market&quot;)]])
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/damodaran.R" download>Download .R</a></div><pre class="code" id="code-r"># Aswath Damodaran&#x27;s industry data (NYU Stern): betas, cost of capital, margins ... by industry, US.
+# Source : https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html
+# File   : pc/datasets/betas.xls (sheet &quot;Industry Averages&quot;). wacc.xls, margin.xls, pbvdata.xls ... share
+#          the layout (notes on top, header row &quot;Industry Name&quot;, then ~95 industries and &quot;Total Market&quot;).
+# Units  : ratios as DECIMALS. Updated every January; past years in the site&#x27;s archive.
+# Keys   : Damodaran&#x27;s own industry names (not SIC/NAICS/GICS).
+# Terms  : free; cite Damodaran Online and the data year.
+# Needs  : install.packages(&quot;readxl&quot;)
+
+load_damodaran &lt;- function(file = &quot;betas.xls&quot;, sheet = &quot;Industry Averages&quot;) {
+  tmp &lt;- tempfile(fileext = sub(&quot;.*(\\.xlsx?)$&quot;, &quot;\\1&quot;, file))
+  download.file(paste0(&quot;https://pages.stern.nyu.edu/~adamodar/pc/datasets/&quot;, file), tmp, mode = &quot;wb&quot;, quiet = TRUE)
+  raw &lt;- as.data.frame(suppressMessages(readxl::read_excel(tmp, sheet = sheet, col_names = FALSE, col_types = &quot;text&quot;)))
+  hdr &lt;- which(trimws(raw[[1]]) == &quot;Industry Name&quot;)[1]
+  df &lt;- raw[(hdr + 1):nrow(raw), ]
+  names(df) &lt;- trimws(as.character(raw[hdr, ]))
+  df &lt;- df[!is.na(df$`Industry Name`), !is.na(names(df))]
+  df[-1] &lt;- lapply(df[-1], function(v) suppressWarnings(as.numeric(v)))
+  df
+}
+
+betas &lt;- load_damodaran()
+head(betas)
+betas[grepl(&quot;^Total Market&quot;, betas$`Industry Name`), ]
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：Damodaran Online</h2>
 <p class="meta">Aswath Damodaran (NYU Stern) · 公司金融、治理与创新 · 美国、全球/多国、日本、欧元区、印度、中国 · 免费</p>
@@ -94,11 +160,14 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>研究用途</h3><ul><li>估值与资本成本校准</li><li>跨国公司金融中的国家风险调整</li></ul>
 <dl><dt>覆盖范围</dt><dd>隐含 ERP 1960 年起；行业数据年度更新</dd><dt>频率</dt><dd>年</dd><dt>格式</dt><dd>XLS</dd><dt>标识符与合并</dt><dd>行业层面，按行业名合并，需自建与 SIC/GICS 的映射。</dd><dt>版本说明</dt><dd>每年 1 月更新，旧版本在 archives 页。</dd><dt>引用方式</dt><dd>数据为行业汇总，非公司级。</dd></dl>
 <h3>常见陷阱</h3><ul><li><b>幸存者偏差</b>: 数据只包含仍然存在的公司/资产（例如只含在册公司、只含存活币种），直接回测会高估收益。</li></ul>
+<h3>下载与清洗代码</h3><p><a href="/code/python/damodaran.py">Python 代码文件</a> · <a href="/code/r/damodaran.R">R 代码文件</a>（代码见上方英文部分）。已从官方链接完整运行测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/kpss/">Kogan-Papanikolaou-Seru-Stoffman patent values</a> <span class="m">· Noah Stoffman 等</span></li><li><a href="/d/hp/">Hoberg-Phillips Data Library (TNIC etc.)</a> <span class="m">· Gerard Hoberg, Gordon Phillips</span></li><li><a href="/d/ritter/">Jay Ritter IPO data</a> <span class="m">· Jay Ritter (Florida)</span></li><li><a href="/d/edinet/">EDINET (Japan FSA electronic disclosure)</a> <span class="m">· </span></li><li><a href="/d/dime/">DIME: Database on Ideology, Money in Politics, and Elections (Bonica)</a> <span class="m">· Adam Bonica (Stanford)</span></li><li><a href="/d/cfo/">Duke/Richmond Fed CFO Survey</a> <span class="m">· Duke Fuqua, Richmond Fed, Atlanta Fed</span></li></ul>
 </main>
 <footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
 本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
 Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+<button type="button" id="totop" title="Back to top · 返回顶部" aria-label="Back to top · 返回顶部" hidden>↑</button>
+<script>(()=>{const b=document.getElementById("totop"),v=()=>{b.hidden=scrollY<innerHeight*1.5};v();addEventListener("scroll",v,{passive:true});addEventListener("resize",v);b.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})();</script>
 </body>
 </html>

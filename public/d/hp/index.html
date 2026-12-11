@@ -34,7 +34,10 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
-footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);font-family:inherit;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}#totop:hover{color:var(--blue);border-color:var(--blue)}@media print{#totop{display:none}}</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -85,7 +88,92 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <dl><dt>Coverage</dt><dd>1988/1996–present</dd><dt>Frequency</dt><dd>Annual</dd><dt>Format</dt><dd>TXT/CSV (with gvkey)</dd><dt>Identifiers and merging</dt><dd>gvkey pairs + year; merges directly with Compustat.</dd><dt>Versions</dt><dd>Updated yearly; similarity thresholds differ by version.</dd><dt>How to cite</dt><dd>Free for academic use; cite the papers.</dd></dl>
 <h3>Pitfalls</h3><ul><li><b>Look-ahead bias</b>: The measure uses information not available at the time (full-sample estimation, reporting lags, models pre-trained on later text).</li></ul>
 <h3>Source papers</h3><p>Hoberg &amp; Phillips (2010 RFS; 2016 JPE)；Hoberg, Phillips &amp; Prabhala (2014 JF)</p>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Tested 2026-12-11: ran end to end against the official link. The code downloads from the official source; this site stores no data. Follow the source's terms of use. The TNIC-3 file is about 150 MB (680 MB unzipped); filter by year to save memory.</p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/hp.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;Hoberg-Phillips Data Library: TNIC-3 text-based industry peers (and FIC industries).
 
+Source : https://hobergphillips.tuck.dartmouth.edu/industryclass.htm
+Files  : idata/tnic3_data.zip (~150 MB zip, ~680 MB text: year, gvkey1, gvkey2, score)
+         idata/FIC_Data.zip   (~0.9 MB: gvkey, year, icode25 ... icode500)
+Units  : score = cosine similarity of 10-K product descriptions (0-1); pairs listed only when
+         above the TNIC-3 threshold, so a missing pair means &quot;not a peer&quot;.
+Keys   : gvkey (Compustat) and fiscal year -&gt; merge with Compustat/CCM. Pairs appear in both
+         directions (gvkey1-&gt;gvkey2 and gvkey2-&gt;gvkey1).
+Terms  : free for academic research; cite Hoberg &amp; Phillips (2010 RFS; 2016 JPE). Read the
+         readme inside each zip before use (the authors recommend TNIC over FIC).
+Needs  : pip install pandas requests
+&quot;&quot;&quot;
+import io
+import os
+import tempfile
+import zipfile
+
+import pandas as pd
+import requests
+
+BASE = &quot;https://hobergphillips.tuck.dartmouth.edu/idata/&quot;
+
+
+def _download(name):
+    path = os.path.join(tempfile.gettempdir(), name)
+    if not os.path.exists(path):  # cache: the TNIC zip is large
+        with requests.get(BASE + name, stream=True, timeout=600) as r:
+            r.raise_for_status()
+            with open(path + &quot;.part&quot;, &quot;wb&quot;) as f:
+                for chunk in r.iter_content(1 &lt;&lt; 20):
+                    f.write(chunk)
+        os.replace(path + &quot;.part&quot;, path)
+    return path
+
+
+def load_tnic3(years=None):
+    &quot;&quot;&quot;Return TNIC-3 pairs; pass years=range(2010, 2021) to keep memory low.&quot;&quot;&quot;
+    z = zipfile.ZipFile(_download(&quot;tnic3_data.zip&quot;))
+    name = next(n for n in z.namelist() if n.endswith(&quot;_data.txt&quot;))
+    dtypes = {&quot;year&quot;: &quot;int16&quot;, &quot;gvkey1&quot;: &quot;int32&quot;, &quot;gvkey2&quot;: &quot;int32&quot;, &quot;score&quot;: &quot;float32&quot;}
+    parts = []
+    with z.open(name) as f:
+        for chunk in pd.read_csv(f, sep=&quot;\t&quot;, dtype=dtypes, chunksize=2_000_000):
+            parts.append(chunk if years is None else chunk[chunk.year.isin(list(years))])
+    return pd.concat(parts, ignore_index=True)
+
+
+def load_fic():
+    z = zipfile.ZipFile(_download(&quot;FIC_Data.zip&quot;))
+    name = next(n for n in z.namelist() if n.lower().endswith(&quot;_data.txt&quot;))
+    with z.open(name) as f:
+        return pd.read_csv(f, sep=&quot;\t&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    tnic = load_tnic3(years=[2020])
+    print(tnic.head())
+    print(&quot;peers per firm:&quot;, tnic.groupby(&quot;gvkey1&quot;).size().median())
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/hp.R" download>Download .R</a></div><pre class="code" id="code-r"># Hoberg-Phillips Data Library: TNIC-3 text-based industry peers (and FIC industries).
+# Source : https://hobergphillips.tuck.dartmouth.edu/industryclass.htm
+# Files  : idata/tnic3_data.zip (~150 MB zip, ~680 MB text: year, gvkey1, gvkey2, score)
+#          idata/FIC_Data.zip   (~0.9 MB: gvkey, year, icode25 ... icode500)
+# Units  : score = cosine similarity of 10-K product descriptions (0-1); only pairs above the
+#          TNIC-3 threshold are listed, so a missing pair means &quot;not a peer&quot;.
+# Keys   : gvkey (Compustat) + fiscal year. Pairs appear in both directions.
+# Terms  : free for academic research; cite Hoberg &amp; Phillips (2010 RFS; 2016 JPE).
+# Needs  : install.packages(&quot;data.table&quot;)  (fread reads the 680 MB file quickly)
+
+suppressPackageStartupMessages(library(data.table))
+options(timeout = 1800)
+hp_get &lt;- function(name) {
+  zip &lt;- file.path(tempdir(), name)
+  if (!file.exists(zip))
+    download.file(paste0(&quot;https://hobergphillips.tuck.dartmouth.edu/idata/&quot;, name), zip, mode = &quot;wb&quot;, quiet = TRUE)
+  files &lt;- unzip(zip, exdir = tempdir())
+  files[grepl(&quot;_data\\.txt$&quot;, files, ignore.case = TRUE)][1]
+}
+
+tnic &lt;- fread(hp_get(&quot;tnic3_data.zip&quot;), sep = &quot;\t&quot;)          # year gvkey1 gvkey2 score
+tnic2020 &lt;- tnic[year == 2020]
+tnic2020[, .N, by = gvkey1][, median(N)]                       # median number of peers
+
+fic &lt;- fread(hp_get(&quot;FIC_Data.zip&quot;), sep = &quot;\t&quot;)              # gvkey year icode25 ... icode500
+head(fic)
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：Hoberg-Phillips 数据库（TNIC 等）</h2>
 <p class="meta">Gerard Hoberg, Gordon Phillips · 公司金融、治理与创新 · 美国 · 免费</p>
@@ -95,11 +183,14 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>研究用途</h3><ul><li>用 TNIC 替代 SIC 定义同行，研究同行效应</li><li>用 Fluidity 度量产品市场竞争威胁</li><li>并购协同：收购方与目标的产品相似度</li></ul>
 <dl><dt>覆盖范围</dt><dd>1988/1996 年至今</dd><dt>频率</dt><dd>年</dd><dt>格式</dt><dd>TXT/CSV（含 gvkey）</dd><dt>标识符与合并</dt><dd>以 gvkey 对（gvkey1, gvkey2）+ 年为键，直接与 Compustat 合并。</dd><dt>版本说明</dt><dd>每年更新，相似度阈值版本不同，请记录。</dd><dt>引用方式</dt><dd>学术免费，引用对应论文。</dd></dl>
 <h3>常见陷阱</h3><ul><li><b>前视偏差</b>: 指标用到了当时还不可得的信息（全样本估计、财报披露时滞、用后期文本预训练的模型）。</li></ul>
+<h3>下载与清洗代码</h3><p><a href="/code/python/hp.py">Python 代码文件</a> · <a href="/code/r/hp.R">R 代码文件</a>（代码见上方英文部分）。已从官方链接完整运行测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。TNIC-3 文件约 150MB（解压后 680MB），可按年份筛选以节省内存。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/kpss/">Kogan-Papanikolaou-Seru-Stoffman patent values</a> <span class="m">· Noah Stoffman 等</span></li><li><a href="/d/ritter/">Jay Ritter IPO data</a> <span class="m">· Jay Ritter (Florida)</span></li><li><a href="/d/damodaran/">Damodaran Online</a> <span class="m">· Aswath Damodaran (NYU Stern)</span></li><li><a href="/d/edinet/">EDINET (Japan FSA electronic disclosure)</a> <span class="m">· </span></li><li><a href="/d/dime/">DIME: Database on Ideology, Money in Politics, and Elections (Bonica)</a> <span class="m">· Adam Bonica (Stanford)</span></li><li><a href="/d/cfo/">Duke/Richmond Fed CFO Survey</a> <span class="m">· Duke Fuqua, Richmond Fed, Atlanta Fed</span></li></ul>
 </main>
 <footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
 本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
 Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+<button type="button" id="totop" title="Back to top · 返回顶部" aria-label="Back to top · 返回顶部" hidden>↑</button>
+<script>(()=>{const b=document.getElementById("totop"),v=()=>{b.hidden=scrollY<innerHeight*1.5};v();addEventListener("scroll",v,{passive:true});addEventListener("resize",v);b.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})();</script>
 </body>
 </html>

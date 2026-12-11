@@ -1,0 +1,35 @@
+# Runs every download-and-clean snippet in code/ against the live data sources.
+# Monthly (1st of the month) and whenever code/ changes. The job stays green even when a snippet
+# breaks (so GitHub sends no failure e-mail); broken snippets are listed in the run summary and in
+# the code-check-report artifact, which the monthly maintenance run reads. Nothing is published here.
+name: code-check
+on:
+  schedule:
+    - cron: "17 5 1 * *"
+  workflow_dispatch:
+  push:
+    paths: ["code/**", "scripts/check_code.py", ".github/workflows/code-check.yml"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests openpyxl xlrd pyarrow
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - run: Rscript -e 'install.packages(c("readxl", "jsonlite", "data.table", "arrow"))'
+      - name: Run snippets
+        id: run
+        run: python3 scripts/check_code.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: code-check-report
+          path: code/check_report.*
