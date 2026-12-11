@@ -68,6 +68,7 @@ h4{font-size:15px;margin:18px 0 6px}
 .card dd{margin:0}.card ul{margin:0;padding-left:18px}
 pre{background:var(--soft);padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;margin:0;white-space:pre}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.code .tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px}.code .tabs .btn{min-height:30px;padding:3px 10px}.code pre{max-height:26em;overflow:auto}.code small{display:block;margin-top:4px;color:var(--mute)}
 .btn{font:inherit;font-size:13px;padding:6px 12px;min-height:36px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
 .btn:hover{border-color:var(--blue)}.btn.on{border-color:var(--blue);color:var(--blue)}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:var(--bg)}
@@ -108,7 +109,7 @@ footer{max-width:1260px;margin:0 auto;padding:16px max(4vw,16px) 40px;color:var(
 <footer id="foot"></footer>
 <script>
 {
-let D=null,R=null,RT=[],openR=null,db=null,isOwner=false,reports=[],recentCm=[],adminTok=localStorage.getItem("sfdh-admin")||"",prefs={watch:[],seen:""},openId=null,comments={},cmUnsub=null,approved=[],queue=[],decisions={},mySubs=[];
+let D=null,CODE={},codeLang=localStorage.getItem("sfdh-codelang")||"py",R=null,RT=[],openR=null,db=null,isOwner=false,reports=[],recentCm=[],adminTok=localStorage.getItem("sfdh-admin")||"",prefs={watch:[],seen:""},openId=null,comments={},cmUnsub=null,approved=[],queue=[],decisions={},mySubs=[];
 let L=localStorage.getItem("sfdh-lang")||"en";
 const F={cat:"",country:"",tag:"",sort:"score",rt:"",yr:"",ry:""};
 const YB=[["a",0,1900,"1900 年及以前","1900 or earlier"],["b",1901,1949,"1901–1949","1901–1949"],["c",1950,1979,"1950–1979","1950–1979"],["d",1980,1999,"1980–1999","1980–1999"],["e",2000,2009,"2000–2009","2000–2009"],["f",2010,2100,"2010 年及以后","2010 or later"],["x",-1,-1,"不定/截面","Varies / cross-section"]];
@@ -140,7 +141,7 @@ const pitName=id=>{const p=D.pits.find(p=>p[0]===id);return p?(zh()?p[1]:p[2]):i
 const byId=id=>D.entries.find(e=>e.id===id);
 const nm=e=>e.community?e.name:(zh()?e.zh.name:e.en.name);
 
-Promise.all([fetch("data.json").then(r=>r.json()),fetch("reports.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,r])=>{D=j;deepOpen();if(r&&r.entries){R=r.entries;RT=r.topics||[];(r.countries||[]).forEach(c=>{if(!D.countries.some(x=>x[0]===c[0]))D.countries.push(c)})}applyLang();deepScroll();initDb()}).catch(()=>{$("#main").innerHTML='<p class="empty">Failed to load the catalogue. Please reload.</p>'});
+Promise.all([fetch("data.json").then(r=>r.json()),fetch("reports.json").then(r=>r.ok?r.json():null).catch(()=>null),fetch("code.json").then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,r,c])=>{D=j;CODE=c||{};deepOpen();if(r&&r.entries){R=r.entries;RT=r.topics||[];(r.countries||[]).forEach(c=>{if(!D.countries.some(x=>x[0]===c[0]))D.countries.push(c)})}applyLang();deepScroll();initDb()}).catch(()=>{$("#main").innerHTML='<p class="empty">Failed to load the catalogue. Please reload.</p>'});
 
 function applyLang(){
  document.documentElement.lang=zh()?"zh-CN":"en";$("#h1").textContent=T("金融研究数据索引","Finance Research Data Dictionary");document.title=T("金融研究数据索引","Finance Research Data Dictionary");$("#lang").textContent=zh()?"English":"中文";
@@ -236,10 +237,15 @@ function card(e){
  ${e.freealt?Fd(T("可替代","Free alternative to"),esc(P(e.freealt))):""}
  ${Fd(T("相关变量","Related variables"),e.vars.map(v=>`<button class="chip" data-var="${esc(P(v))}">${esc(P(v))}</button>`).join(""))}
  ${rel.length?Fd(T("使用该数据的报告","Reports using it"),rel.map(r=>`<a href="#reports" data-rgoto="${esc(r.id)}">${esc(zh()?r.zh.name:r.en.name)}</a> <small>· ${esc(r.prov)} ${esc(r.date)}</small>`).join("<br>")):""}
- ${e.snip?Fd(T("读取代码","Loading code"),`<pre>${esc(e.snip)}</pre>`):""}
+ ${CODE[e.id]?Fd(T("下载与清洗代码","Download and clean code"),codeHtml(e.id)):e.snip?Fd(T("读取代码","Loading code"),`<pre>${esc(e.snip)}</pre>`):""}
  </dl>
  <div class="acts"><button class="btn" data-copy="${e.id}">${esc(T("复制条目信息","Copy entry"))}</button><button class="btn ${w?"on":""}" data-watch="${e.id}">${esc(w?T("已关注","Watching"):T("关注更新","Watch"))}</button><button class="btn" data-broken="${e.id}">${esc(T("报告链接失效/问题","Report broken link or problem"))}</button> <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#d/${esc(e.id)}">${esc(T("本条链接","Link to this entry"))}</a></div>
  <div class="cm" id="cm-${e.id}">${cmHtml(e.id)}</div></div>`;
+}
+function codeHtml(id){
+ const c=CODE[id],L=c[codeLang]?codeLang:(c.py?"py":"r"),src=c[L]||"",f=c[L+"_file"]||"";
+ const st=c.status==="live"?T(`已从官方链接完整运行测试（${c.tested}）`,`Tested ${c.tested}: ran end to end against the official link`):c.status==="file"?T(`已用官方链接当天下载的真实文件运行测试（${c.tested}）`,`Tested ${c.tested} on the real file from the official link`):T(`按官方文件结构测试（${c.tested}），尚未用完整文件运行`,`Checked ${c.tested} against the official file layout, not yet run on the full file`);
+ return `<div class="code"><div class="tabs">${c.py?`<button class="btn ${L==="py"?"on":""}" data-codetab="py" data-cid="${esc(id)}">Python</button>`:""}${c.r?`<button class="btn ${L==="r"?"on":""}" data-codetab="r" data-cid="${esc(id)}">R</button>`:""}<button class="btn" data-copycode="${esc(id)}">${esc(T("复制代码","Copy code"))}</button>${f?`<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(f)}" download>${esc(T("下载文件","Download file"))}</a>`:""}</div><pre>${esc(src)}</pre><small>${esc(st)}. ${esc(T("代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。","The code downloads from the official source; this site stores no data. Follow the source's terms of use."))}${c[zh()?"note_zh":"note_en"]?" "+esc(c[zh()?"note_zh":"note_en"]):""}</small></div>`;
 }
 function ccard(e){
  const Fd=(k,v)=>v?`<dt>${esc(k)}</dt><dd>${v}</dd>`:"";
@@ -456,6 +462,8 @@ document.addEventListener("click",ev=>{
  if(t.dataset.var){$("#q").value=t.dataset.var;location.hash="vars";route();return}
  if(t.dataset.goto){ev.preventDefault();$("#q").value="";F.cat=F.country=F.tag="";openId=t.dataset.goto;if(location.hash!=="#data")history.pushState(null,"","#data");route();subComments(openId);const r=document.getElementById("r-"+openId);r&&r.scrollIntoView({block:"start"});return}
  if(t.dataset.copy){const e=byId(t.dataset.copy),x=zh()?e.zh:e.en;navigator.clipboard?.writeText([x.name,e.url,x.what,(x.files||[]).join("; "),e.papers].join("\n")).then(()=>{t.textContent=T("已复制","Copied")},()=>{t.textContent=T("复制失败","Copy failed")});return}
+ if(t.dataset.codetab){codeLang=t.dataset.codetab;localStorage.setItem("sfdh-codelang",codeLang);route();return}
+ if(t.dataset.copycode){const c=CODE[t.dataset.copycode],L=c[codeLang]?codeLang:(c.py?"py":"r");navigator.clipboard?.writeText(c[L]).then(()=>{t.textContent=T("已复制","Copied")},()=>{t.textContent=T("复制失败","Copy failed")});return}
  if(t.dataset.watch){toggleWatch(t.dataset.watch,t);return}
  if(t.dataset.broken){if(!db){t.textContent=T("暂时无法报告","Reporting unavailable");return}postComment(t.dataset.broken,T("该链接可能已失效、内容已变动或有问题。","This link may be broken, changed or problematic."),"broken").then(()=>t.textContent=T("已报告，谢谢","Reported, thanks"));return}
  if(t.dataset.post){const ta=$("#ta-"+t.dataset.post),v=ta.value.trim();if(v)postComment(t.dataset.post,v,"comment");return}

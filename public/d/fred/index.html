@@ -34,6 +34,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
 footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}
 #totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);font-family:inherit;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}#totop:hover{color:var(--blue);border-color:var(--blue)}@media print{#totop{display:none}}</style>
 <script type="application/ld+json">
@@ -87,11 +89,62 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>Pitfalls</h3><ul><li><b>Revisions</b>: The provider revises history (macro revisions, factor recomputation); results depend on download date. Save the date or use vintages.</li></ul>
 <h3>Free alternative to</h3><p>Bloomberg/Datastream macro series</p>
 <h3>Source papers</h3><p>—</p>
-<h3>Code to load it</h3><pre>Python: from fredapi import Fred
-fred = Fred(api_key=&#x27;你的key&#x27;)
-s = fred.get_series(&#x27;BAA10Y&#x27;)
-Stata: import fred BAA10Y, clear
-R: quantmod::getSymbols(&#x27;BAA10Y&#x27;, src=&#x27;FRED&#x27;)</pre>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Checked 2026-12-11 against the official file layout. The code downloads from the official source; this site stores no data. Follow the source's terms of use. FRED refuses requests from our cloud test servers, so this code was checked against the file layout seen in a browser, not run end to end.</p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/fred.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;FRED (St. Louis Fed): download any set of series as one tidy table, no API key.
+
+Source : https://fred.stlouisfed.org/  (CSV endpoint behind each graph&#x27;s &quot;Download&quot; button)
+Units  : as published for each series (e.g. DGS10, BAA10Y in percent; UNRATE in percent;
+         CPIAUCSL an index). Check the series page for units and seasonal adjustment.
+Keys   : date. Mixed frequencies are aligned on the observation date; monthly series fall on
+         the 1st of the month. Missing values come back as NaN.
+Vintage: FRED shows the latest revised values. For real-time (as-first-published) data use ALFRED.
+Terms  : public-domain series are free; some series carry third-party copyright (noted on the
+         series page). Cite FRED and the original source.
+Needs  : pip install pandas requests
+&quot;&quot;&quot;
+import io
+
+import pandas as pd
+import requests
+
+
+def load_fred(series, start=None):
+    url = &quot;https://fred.stlouisfed.org/graph/fredgraph.csv?id=&quot; + &quot;,&quot;.join(series)
+    r = requests.get(url, timeout=60, headers={&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;})
+    r.raise_for_status()
+    df = pd.read_csv(io.StringIO(r.text), na_values=[&quot;.&quot;])
+    df = df.rename(columns={df.columns[0]: &quot;date&quot;})  # &quot;observation_date&quot; (older files: &quot;DATE&quot;)
+    df[&quot;date&quot;] = pd.to_datetime(df[&quot;date&quot;])
+    df = df.set_index(&quot;date&quot;).apply(pd.to_numeric, errors=&quot;coerce&quot;)
+    return df.loc[start:] if start else df
+
+
+if __name__ == &quot;__main__&quot;:
+    df = load_fred([&quot;BAA10Y&quot;, &quot;DGS10&quot;, &quot;UNRATE&quot;, &quot;CPIAUCSL&quot;], start=&quot;2000-01-01&quot;)
+    print(df.dropna(how=&quot;all&quot;).tail())
+    # Monthly average of the daily series:
+    print(df[[&quot;BAA10Y&quot;, &quot;DGS10&quot;]].resample(&quot;ME&quot;).mean().tail(3))
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/fred.R" download>Download .R</a></div><pre class="code" id="code-r"># FRED (St. Louis Fed): download any set of series as one table, no API key.
+# Source : https://fred.stlouisfed.org/  (CSV endpoint behind each graph&#x27;s &quot;Download&quot; button)
+# Units  : as published for each series (DGS10, BAA10Y, UNRATE in percent; CPIAUCSL an index).
+# Keys   : date. Monthly series fall on the 1st of the month; missing values become NA.
+# Vintage: latest revised values. For as-first-published data use ALFRED.
+# Terms  : most series are public domain; some carry third-party copyright (see the series page).
+# Needs  : base R only.
+
+load_fred &lt;- function(series, start = NULL) {
+  url &lt;- paste0(&quot;https://fred.stlouisfed.org/graph/fredgraph.csv?id=&quot;, paste(series, collapse = &quot;,&quot;))
+  tmp &lt;- tempfile(fileext = &quot;.csv&quot;)
+  download.file(url, tmp, quiet = TRUE)
+  df &lt;- read.csv(tmp, na.strings = c(&quot;.&quot;, &quot;&quot;))
+  names(df)[1] &lt;- &quot;date&quot;                       # &quot;observation_date&quot; (older files: &quot;DATE&quot;)
+  df$date &lt;- as.Date(df$date)
+  if (!is.null(start)) df &lt;- df[df$date &gt;= as.Date(start), ]
+  df
+}
+
+fred &lt;- load_fred(c(&quot;BAA10Y&quot;, &quot;DGS10&quot;, &quot;UNRATE&quot;, &quot;CPIAUCSL&quot;), start = &quot;2000-01-01&quot;)
+tail(fred[rowSums(!is.na(fred[-1])) &gt; 0, ])
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：FRED / ALFRED（圣路易斯联储）</h2>
 <p class="meta">Federal Reserve Bank of St. Louis · 官方数据平台 · 美国、全球/多国 · 免费</p>
@@ -102,6 +155,7 @@ R: quantmod::getSymbols(&#x27;BAA10Y&#x27;, src=&#x27;FRED&#x27;)</pre>
 <dl><dt>覆盖范围</dt><dd>因序列而异</dd><dt>频率</dt><dd>日至年</dd><dt>格式</dt><dd>CSV/XLSX/API</dd><dt>标识符与合并</dt><dd>序列 ID × 日期。</dd><dt>版本说明</dt><dd>实时修订，使用 ALFRED 取得当时可得的版本。</dd><dt>引用方式</dt><dd>免费 API key。</dd></dl>
 <h3>常见陷阱</h3><ul><li><b>数据修订</b>: 发布方会修订历史数值（宏观修订、因子重新计算），不同下载日期结果不同；保存下载日期或用 vintage 数据。</li></ul>
 <h3>可替代的付费数据</h3><p>Bloomberg/Datastream 宏观序列</p>
+<h3>下载与清洗代码</h3><p><a href="/code/python/fred.py">Python 代码文件</a> · <a href="/code/r/fred.R">R 代码文件</a>（代码见上方英文部分）。按官方文件结构测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。FRED 拒绝来自我们云端测试服务器的请求，所以这段代码只按浏览器里看到的文件结构核对过，没有完整运行。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/edgar/">SEC EDGAR and DERA datasets</a> <span class="m">· U.S. SEC</span></li><li><a href="/d/bis/">BIS statistics</a> <span class="m">· Bank for International Settlements</span></li><li><a href="/d/bea/">US Bureau of Economic Analysis (BEA)</a> <span class="m">· </span></li><li><a href="/d/bls/">US Bureau of Labor Statistics (BLS)</a> <span class="m">· </span></li><li><a href="/d/phil/">Philadelphia Fed SPF, Livingston and real-time data</a> <span class="m">· Federal Reserve Bank of Philadelphia</span></li><li><a href="/d/umich/">University of Michigan Surveys of Consumers</a> <span class="m">· University of Michigan</span></li></ul>
 </main>

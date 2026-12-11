@@ -34,6 +34,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
 footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}
 #totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);font-family:inherit;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}#totop:hover{color:var(--blue);border-color:var(--blue)}@media print{#totop{display:none}}</style>
 <script type="application/ld+json">
@@ -85,7 +87,86 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <dl><dt>Coverage</dt><dd>Liquidity 1962–2025; China from 2000</dd><dt>Frequency</dt><dd>Monthly</dd><dt>Format</dt><dd>XLS/TXT</dd><dt>Identifiers and merging</dt><dd>Factor level; merge on month.</dd><dt>Versions</dt><dd>The liquidity factor is re-estimated as the sample grows; old values change.</dd><dt>How to cite</dt><dd>Files are under the Data tab of the profile page.</dd></dl>
 <h3>Pitfalls</h3><ul><li><b>Revisions</b>: The provider revises history (macro revisions, factor recomputation); results depend on download date. Save the date or use vintages.</li></ul>
 <h3>Source papers</h3><p>Pástor &amp; Stambaugh (2003 JPE)；Stambaugh &amp; Yuan (2017 RFS)；Liu, Stambaugh &amp; Yuan (2019 JFE)</p>
+<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">Tested 2026-12-11: ran end to end against the official link. The code downloads from the official source; this site stores no data. Follow the source's terms of use. </p><div class="cbar"><b>Python</b><button class="btn" data-copy="code-py" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/python/stambaugh.py" download>Download .py</a></div><pre class="code" id="code-py">&quot;&quot;&quot;Robert Stambaugh&#x27;s data: Pastor-Stambaugh liquidity factor and Stambaugh-Yuan mispricing factors.
 
+Source : https://fnce.wharton.upenn.edu/profile/stambaug/  (Data tab)
+Files  : liq_data_&lt;start&gt;_&lt;end&gt;.txt  (Pastor &amp; Stambaugh 2003; the end year in the file name changes
+           each year, so the script reads the current link from the profile page)
+         M4.csv  (Stambaugh &amp; Yuan 2017 mispricing factors MKTRF, SMB, MGMT, PERF, RF; ends 2016-12)
+Units  : DECIMAL monthly. Liquidity file columns: aggregate liquidity level, innovations, and the
+         traded liquidity factor (value-weighted long-short return); -99 marks missing values.
+Keys   : date (month-end). Merge on month.
+Terms  : free for research; cite Pastor &amp; Stambaugh (2003 JPE) and Stambaugh &amp; Yuan (2017 RFS).
+Needs  : pip install pandas requests
+&quot;&quot;&quot;
+import io
+import re
+
+import pandas as pd
+import requests
+
+PAGE = &quot;https://fnce.wharton.upenn.edu/profile/stambaug/&quot;
+FILES = &quot;https://faculty.wharton.upenn.edu/wp-content/uploads/2016/11/&quot;
+UA = {&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;}
+
+
+def _yyyymm(s):
+    return pd.to_datetime(s.astype(int).astype(str), format=&quot;%Y%m&quot;) + pd.offsets.MonthEnd(0)
+
+
+def load_ps_liquidity():
+    html = requests.get(PAGE, timeout=60, headers=UA).text
+    m = re.search(r&#x27;https?://[^&quot;\&#x27;]+/liq_data_\d{4}_\d{4}\.txt&#x27;, html)
+    url = m.group(0) if m else FILES + &quot;liq_data_1962_2025.txt&quot;
+    text = requests.get(url, timeout=60, headers=UA).text
+    rows = [l.split() for l in text.splitlines() if re.match(r&quot;^\s*\d{6}\s&quot;, l)]  # skip the % comment lines
+    df = pd.DataFrame(rows, columns=[&quot;yyyymm&quot;, &quot;agg_liq&quot;, &quot;innov_liq&quot;, &quot;traded_liq&quot;][:len(rows[0])])
+    df = df.apply(pd.to_numeric).replace(-99, float(&quot;nan&quot;))
+    df[&quot;date&quot;] = _yyyymm(df.pop(&quot;yyyymm&quot;))
+    return df.set_index(&quot;date&quot;)
+
+
+def load_mispricing():
+    df = pd.read_csv(io.StringIO(requests.get(FILES + &quot;M4.csv&quot;, timeout=60, headers=UA).text))
+    df[&quot;date&quot;] = _yyyymm(df.pop(&quot;YYYYMM&quot;))
+    return df.set_index(&quot;date&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    print(load_ps_liquidity().tail())
+    print(load_mispricing().tail(3))
+</pre><div class="cbar"><b>R</b><button class="btn" data-copy="code-r" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="/code/r/stambaugh.R" download>Download .R</a></div><pre class="code" id="code-r"># Robert Stambaugh&#x27;s data: Pastor-Stambaugh liquidity factor and Stambaugh-Yuan mispricing factors.
+# Source : https://fnce.wharton.upenn.edu/profile/stambaug/  (Data tab)
+# Files  : liq_data_&lt;start&gt;_&lt;end&gt;.txt (Pastor &amp; Stambaugh 2003; name changes yearly, read from the page)
+#          M4.csv (Stambaugh &amp; Yuan 2017: MKTRF, SMB, MGMT, PERF, RF; ends 2016-12)
+# Units  : DECIMAL monthly. Liquidity file: aggregate liquidity level, innovations, traded factor; -99 = missing.
+# Keys   : date (month-end).
+# Terms  : free for research; cite Pastor &amp; Stambaugh (2003 JPE) and Stambaugh &amp; Yuan (2017 RFS).
+# Needs  : base R only.
+
+files &lt;- &quot;https://faculty.wharton.upenn.edu/wp-content/uploads/2016/11/&quot;
+month_end &lt;- function(yyyymm) { d &lt;- as.Date(paste0(yyyymm, &quot;01&quot;), &quot;%Y%m%d&quot;); as.Date(format(d + 31, &quot;%Y-%m-01&quot;)) - 1 }
+
+page &lt;- tempfile(fileext = &quot;.html&quot;)
+download.file(&quot;https://fnce.wharton.upenn.edu/profile/stambaug/&quot;, page, quiet = TRUE)
+html &lt;- paste(readLines(page, warn = FALSE), collapse = &quot;\n&quot;)
+url &lt;- regmatches(html, regexpr(&quot;https?://[^\&quot;&#x27;]+/liq_data_[0-9]{4}_[0-9]{4}\\.txt&quot;, html))
+if (length(url) == 0) url &lt;- paste0(files, &quot;liq_data_1962_2025.txt&quot;)
+txt &lt;- tempfile(fileext = &quot;.txt&quot;)
+download.file(url, txt, quiet = TRUE)
+lines &lt;- grep(&quot;^\\s*[0-9]{6}\\s&quot;, readLines(txt, warn = FALSE), value = TRUE)   # skip % comment lines
+liq &lt;- read.table(text = lines)
+names(liq) &lt;- c(&quot;yyyymm&quot;, &quot;agg_liq&quot;, &quot;innov_liq&quot;, &quot;traded_liq&quot;)[seq_len(ncol(liq))]
+liq[liq == -99] &lt;- NA
+liq$date &lt;- month_end(liq$yyyymm)
+tail(liq)
+
+csv &lt;- tempfile(fileext = &quot;.csv&quot;)
+download.file(paste0(files, &quot;M4.csv&quot;), csv, quiet = TRUE)
+m4 &lt;- read.csv(csv)
+m4$date &lt;- month_end(m4$YYYYMM)
+tail(m4, 3)
+</pre><script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>
 <section id="zh" lang="zh-CN">
 <h2>中文说明：Robert Stambaugh 数据页（流动性、错误定价、中国因子）</h2>
 <p class="meta">Robert Stambaugh (Wharton) · 因子与资产定价 · 美国、中国 · 免费</p>
@@ -95,6 +176,7 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>研究用途</h3><ul><li>检验对冲基金、共同基金收益中的流动性风险暴露</li><li>用 M-4 替代 FF5 作基准，检验新异象是否只是错误定价</li><li>研究 A 股时用 CH-3 计算 alpha，避开壳价值污染的小盘股</li></ul>
 <dl><dt>覆盖范围</dt><dd>流动性 1962–2025；中国因子 2000 年起</dd><dt>频率</dt><dd>月</dd><dt>格式</dt><dd>XLS/TXT</dd><dt>标识符与合并</dt><dd>因子层面，按月合并；CH-3 用于 A 股组合。</dd><dt>版本说明</dt><dd>流动性因子会随样本期延长重新估计，旧版本数值会变。</dd><dt>引用方式</dt><dd>数据在个人主页的 Data 标签下。</dd></dl>
 <h3>常见陷阱</h3><ul><li><b>数据修订</b>: 发布方会修订历史数值（宏观修订、因子重新计算），不同下载日期结果不同；保存下载日期或用 vintage 数据。</li></ul>
+<h3>下载与清洗代码</h3><p><a href="/code/python/stambaugh.py">Python 代码文件</a> · <a href="/code/r/stambaugh.R">R 代码文件</a>（代码见上方英文部分）。已从官方链接完整运行测试（2026-12-11）。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。</p>
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/french/">Kenneth R. French Data Library</a> <span class="m">· Kenneth French (Dartmouth Tuck)</span></li><li><a href="/d/globalq/">Global-q: q-factors and q5</a> <span class="m">· Kewei Hou, Chen Xue, Lu Zhang</span></li><li><a href="/d/jkp/">JKP Global Factor Data</a> <span class="m">· Theis Jensen, Bryan Kelly, Lasse Pedersen</span></li><li><a href="/d/aqr/">AQR Datasets</a> <span class="m">· AQR Capital Management</span></li><li><a href="/d/kentdaniel/">Kent Daniel data</a> <span class="m">· </span></li><li><a href="/d/dhs/">Daniel-Hirshleifer-Sun behavioral factors (FIN, PEAD)</a> <span class="m">· Kent Daniel, David Hirshleifer, Lin Sun</span></li></ul>
 </main>

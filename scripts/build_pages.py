@@ -35,6 +35,9 @@ for c in R["countries"]:
 PIT = {p[0]: p[1:] for p in D["pits"]}  # id -> (zh name, en name, zh text, en text)
 TOPIC = {t[0]: (t[1], t[2]) for t in R["topics"]}
 DATA_IDS = {e["id"]: e for e in D["entries"]}
+# Download-and-clean code (built from code/ by scripts/build_code.py; run that first)
+CODE = json.loads((PUB / "code.json").read_text(encoding="utf-8")) if (PUB / "code.json").exists() else {}
+COPY_JS = """<script>document.addEventListener("click",function(e){var b=e.target.closest("button[data-copy]");if(!b)return;var p=document.getElementById(b.dataset.copy);navigator.clipboard&&navigator.clipboard.writeText(p.textContent).then(function(){b.textContent=b.dataset.done})})</script>"""
 
 def esc(s):
     return html.escape(str(s or ""), quote=True)
@@ -73,6 +76,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
 footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}
 #totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);font-family:inherit;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}#totop:hover{color:var(--blue);border-color:var(--blue)}@media print{#totop{display:none}}"""
 
@@ -144,6 +149,22 @@ def dataset_block(e, L):
         out.append(f"<h3>{lab('Free alternative to', '可替代的付费数据')}</h3><p>{esc(e['freealt'][k])}</p>")
     return "\n".join(out)
 
+def code_block(did, lang):
+    """Python and R download-and-clean code for one dataset (full code in English part, links in Chinese part)."""
+    c = CODE[did]
+    t = c.get("tested") or ""
+    if lang == "zh":
+        st = {"live": f"已从官方链接完整运行测试（{t}）", "file": f"已用官方链接当天下载的真实文件运行测试（{t}）"}.get(c.get("status"), f"按官方文件结构测试（{t}）")
+        links = " · ".join(f'<a href="{esc(c[k + "_file"])}">{n} 代码文件</a>' for k, n in (("py", "Python"), ("r", "R")) if c.get(k))
+        return f'<h3>下载与清洗代码</h3><p>{links}（代码见上方英文部分）。{esc(st)}。代码直接从官方来源下载数据，本站不存储数据；请遵守来源的使用条款。{esc(c.get("note_zh") or "")}</p>'
+    st = {"live": f"Tested {t}: ran end to end against the official link", "file": f"Tested {t} on the real file from the official link"}.get(c.get("status"), f"Checked {t} against the official file layout")
+    parts = [f'<h2 id="code">Download and clean the data (Python and R)</h2><p class="meta">{esc(st)}. The code downloads from the official source; this site stores no data. Follow the source\'s terms of use. {esc(c.get("note_en") or "")}</p>']
+    for k, n in (("py", "Python"), ("r", "R")):
+        if c.get(k):
+            pid = f"code-{k}"
+            parts.append(f'<div class="cbar"><b>{n}</b><button class="btn" data-copy="{pid}" data-done="Copied · 已复制">Copy · 复制</button><a class="btn" href="{esc(c[k + "_file"])}" download>Download .{"py" if k == "py" else "R"}</a></div><pre class="code" id="{pid}">{esc(c[k])}</pre>')
+    return "".join(parts) + COPY_JS
+
 def build_dataset(e, related):
     en, zh = e["en"], e["zh"]
     cat = CAT.get(e["cat"], (e["cat"], e["cat"]))
@@ -165,11 +186,12 @@ def build_dataset(e, related):
 <div class="acts"><a class="btn p" href="{esc(e['url'])}" rel="noopener">Open the source ↗</a><a class="btn" href="/#d/{esc(e['id'])}">Open in the dictionary (comments, watch)</a><a class="btn" href="#zh" lang="zh-CN">中文说明</a></div>
 {dataset_block(e, "en")}
 {f'<h3>Source papers</h3><p>{esc(e["papers"])}</p>' if e.get("papers") else ""}
-{f'<h3>Code to load it</h3><pre>{esc(e["snip"])}</pre>' if e.get("snip") else ""}
+{code_block(e["id"], "en") if e["id"] in CODE else (f'<h3>Code to load it</h3><pre>{esc(e["snip"])}</pre>' if e.get("snip") else "")}
 <section id="zh" lang="zh-CN">
 <h2>中文说明：{esc(zh['name'])}</h2>
 <p class="meta">{esc(e.get("prov"))} · {esc(cat[0])} · {esc("、".join(countries(e.get("countries"), 0)))} · 免费</p>
 {dataset_block(e, "zh")}
+{code_block(e["id"], "zh") if e["id"] in CODE else ""}
 </section>
 {f'<h2>Related datasets · 相关数据</h2><ul class="list">{rel}</ul>' if rel else ""}"""
     desc = clip(f"{en['name']}: {en['what']}")

@@ -34,6 +34,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
 footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}
 #totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);font-family:inherit;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}#totop:hover{color:var(--blue);border-color:var(--blue)}@media print{#totop{display:none}}</style>
 <script type="application/ld+json">
@@ -95,6 +97,7 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>主要变量</h3><p class="tags"><span>投资者分歧</span><span>注意力</span><span>社交媒体情绪</span><span>回声室</span><span>文本创新</span></p>
 <h3>研究用途</h3><ul><li>分歧与交易量、收益的关系</li><li>社交媒体关注度能否预测盈余公告反应</li><li>用文本创新指标替代专利度量创新</li></ul>
 <dl><dt>覆盖范围</dt><dd>2010–2021 为主</dd><dt>频率</dt><dd>日/年</dd><dt>格式</dt><dd>CSV</dd><dt>标识符与合并</dt><dd>公司-日度数据以 ticker/PERMNO 为键（以文件说明为准）。</dd><dt>版本说明</dt><dd>固定样本。</dd><dt>引用方式</dt><dd>作者提示：创新词表用于原样本外语料前需先验证。</dd></dl>
+
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/lm/">Loughran-McDonald dictionary and EDGAR text data (SRAF)</a> <span class="m">· Tim Loughran, Bill McDonald (Notre Dame)</span></li><li><a href="/d/bw/">Baker-Wurgler investor sentiment index</a> <span class="m">· Jeffrey Wurgler (NYU Stern)</span></li><li><a href="/d/congresstext/">Congressional Record, 43rd–114th Congresses</a> <span class="m">· </span></li><li><a href="/d/finbert/">FinBERT sentiment models (open source)</a> <span class="m">· </span></li><li><a href="/d/frl/">Firm-level Risk (Hassan-Hollander-van Lent-Tahoun)</a> <span class="m">· Tarek Hassan, Stephan Hollander, Laurence van Lent, Ahmed Tahoun 等</span></li><li><a href="/d/gtrends/">Google Trends</a> <span class="m">· Google</span></li></ul>
 </main>

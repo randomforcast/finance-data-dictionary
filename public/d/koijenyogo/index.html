@@ -34,6 +34,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
 footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}
 #totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);font-family:inherit;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}#totop:hover{color:var(--blue);border-color:var(--blue)}@media print{#totop{display:none}}</style>
 <script type="application/ld+json">
@@ -96,6 +98,7 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>研究用途</h3><ul><li>估计机构需求弹性与价格冲击（需求驱动的资产定价）</li><li>识别哪些投资者对估值和预期收益最重要</li><li>用修正机构类型替代 Thomson 1998 年后不可靠的类型代码</li></ul>
 <dl><dt>覆盖范围</dt><dd>美国机构持仓，约 1980 年起（以复制包为准）</dd><dt>频率</dt><dd>季</dd><dt>格式</dt><dd>代码 + Excel/数据文件</dd><dt>标识符与合并</dt><dd>机构以 13F mgrno 识别，股票以 CRSP PERMNO 识别；季度。</dd><dt>版本说明</dt><dd>随论文复制包固定；后续论文各有独立复制包。</dd><dt>引用方式</dt><dd>引用 Koijen &amp; Yogo (2019) 及所用后续论文。</dd></dl>
 <h3>常见陷阱</h3><ul><li><b>定义变化</b>: 变量定义、样本或方法在某个时点改变（如 HMDA 2018 年字段变化、词典更新）。</li></ul>
+
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/sec13f/">SEC Form 13F data sets</a> <span class="m">· </span></li><li><a href="/d/bushee/">Bushee institutional investor classification</a> <span class="m">· Brian Bushee (Wharton)</span></li><li><a href="/d/ringgenberg/">Matthew Ringgenberg data (short interest index etc.)</a> <span class="m">· Matthew Ringgenberg (Utah)</span></li><li><a href="/d/cot/">CFTC Commitments of Traders (COT)</a> <span class="m">· </span></li><li><a href="/d/formadv/">SEC Form ADV investment adviser data</a> <span class="m">· U.S. SEC</span></li><li><a href="/d/finra/">FINRA data (short sales, ATS/OTC transparency)</a> <span class="m">· </span></li></ul>
 </main>

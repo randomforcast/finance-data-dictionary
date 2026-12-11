@@ -34,6 +34,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
 .list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+pre.code{white-space:pre;overflow-wrap:normal;max-height:32em;overflow:auto}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.cbar b{font-size:14px}.cbar .btn{padding:3px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
 footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}
 #totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);font-family:inherit;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}#totop:hover{color:var(--blue);border-color:var(--blue)}@media print{#totop{display:none}}</style>
 <script type="application/ld+json">
@@ -95,6 +97,7 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 <h3>研究用途</h3><ul><li>中文年报 MD&amp;A 语调、可读性、风险披露</li><li>以公告时间做事件研究</li></ul>
 <dl><dt>覆盖范围</dt><dd>2000 年前后至今</dd><dt>频率</dt><dd>文件级</dd><dt>格式</dt><dd>PDF/HTML</dd><dt>标识符与合并</dt><dd>以 6 位股票代码 + 公告日期 为键。</dd><dt>版本说明</dt><dd>原文不变。</dd><dt>引用方式</dt><dd>大规模抓取需遵守网站条款与频率限制。</dd></dl>
 <h3>可替代的付费数据</h3><p>CSMAR/Wind 公告与财报</p>
+
 </section>
 <h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/akshare/">AKShare open-source financial data API</a> <span class="m">· AKShare 开源社区</span></li><li><a href="/d/pboc/">PBoC and National Bureau of Statistics data</a> <span class="m">· 中国人民银行、国家统计局</span></li><li><a href="/d/chinabond/">ChinaBond yield curves</a> <span class="m">· 中央国债登记结算公司</span></li><li><a href="/d/atlchina/">Chang-Chen-Waggoner-Zha China macro data (Atlanta Fed)</a> <span class="m">· Federal Reserve Bank of Atlanta (CQER)</span></li><li><a href="/d/sse/">SSE and SZSE statistics</a> <span class="m">· 上海证券交易所、深圳证券交易所</span></li><li><a href="/d/cepu_hl/">Huang-Luk China Economic Policy Uncertainty</a> <span class="m">· </span></li></ul>
 </main>
