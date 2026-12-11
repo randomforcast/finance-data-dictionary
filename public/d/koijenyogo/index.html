@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koijen-Yogo demand system code and data · free data guide | Finance Research Data Dictionary</title>
+<meta name="description" content="Koijen-Yogo demand system code and data: Authors&#x27; code and derived data for demand system asset pricing: estimate institutions&#x27; demand for stock…">
+<link rel="canonical" href="https://finance-data-dictionary.pages.dev/d/koijenyogo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Research Data Dictionary">
+<meta property="og:title" content="Koijen-Yogo demand system code and data · free data guide | Finance Research Data Dictionary">
+<meta property="og:description" content="Koijen-Yogo demand system code and data: Authors&#x27; code and derived data for demand system asset pricing: estimate institutions&#x27; demand for stock…">
+<meta property="og:url" content="https://finance-data-dictionary.pages.dev/d/koijenyogo/">
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#e7e9ee);--mute:light-dark(#5b6170,#a0a6b4);--line:light-dark(#e3e5ea,#2a2e36);--soft:light-dark(#f5f6f8,#1a1d22);--blue:light-dark(#1f56c4,#7aa7ff);--ok:light-dark(#1d7a3a,#6fcf8f)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}
+header,main,footer{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+header .site{font-weight:600;font-size:17px;color:var(--ink)}header .sp{flex:1}header a.o{font-size:13.5px}
+main{padding-top:14px;padding-bottom:40px}
+.crumb{font-size:13px;color:var(--mute);margin:0 0 6px}
+h1{font-size:23px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:17px;margin:26px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:14px;margin:16px 0 4px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.meta{color:var(--mute);font-size:13.5px;margin:0 0 10px}
+.ok{color:var(--ok)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:14px;background:var(--bg)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c0e12)}
+dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;margin:8px 0}dt{color:var(--mute);font-size:14px}dd{margin:0}
+@media (max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:6px}}
+ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
+.list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "@id": "https://finance-data-dictionary.pages.dev/d/koijenyogo/",
+ "name": "Koijen-Yogo demand system code and data",
+ "alternateName": "Koijen-Yogo 需求系统资产定价代码与数据",
+ "description": "Authors' code and derived data for demand system asset pricing: estimate institutions' demand for stock characteristics from 13F holdings and run counterfactuals. Raw holdings and price data (Thomson 13F, CRSP, Compustat) must come from WRDS. Files: Koijen's page: JPE 2019 code (estimation, data construction, counterfactuals) and derived data: liquidity measures, instrument for market equity, corrected manager codes and types, long-horizon expected returns (Dropbox folder); Yogo's page: Excel with corrected institution types, the instrument, liquidity and long-run expected returns; JPE supplementary replication files; Related packages: Koijen-Richmond-Yogo (2024 REStud) Zenodo 10.5281/zenodo.8192998; Koijen-Yogo global demand system (2026 JPE) Harvard Dataverse 10.7910/DVN/9KNRFO. Uses: Estimate institutional demand elasticities and price impact (demand-based asset pricing); Identify which investors matter for valuations and expected returns; Replace Thomson type codes, unreliable after 1998, with corrected institution types",
+ "url": "https://finance-data-dictionary.pages.dev/d/koijenyogo/",
+ "sameAs": "https://koijen.net/code-and-data.html",
+ "isAccessibleForFree": true,
+ "keywords": [
+  "Institutional demand elasticity",
+  "Corrected institution type",
+  "Instrument for market equity",
+  "Long-run expected returns",
+  "Institutions and market structure",
+  "finance research data"
+ ],
+ "creator": {
+  "@type": "Organization",
+  "name": "Ralph Koijen (Chicago Booth) & Motohiro Yogo (Princeton)"
+ },
+ "spatialCoverage": "United States, Global / multi-country",
+ "temporalCoverage": "1980/..",
+ "citation": "Koijen & Yogo (2019 JPE, “A Demand System Approach to Asset Pricing”); Koijen, Richmond & Yogo (2024 REStud); Koijen & Yogo (2026 JPE, global demand system)",
+ "includedInDataCatalog": {
+  "@type": "DataCatalog",
+  "name": "Finance Research Data Dictionary",
+  "url": "https://finance-data-dictionary.pages.dev/"
+ },
+ "dateModified": "2026-12-11"
+}
+</script>
+</head>
+<body>
+<header><a class="site" href="/">Finance Research Data Dictionary · 金融研究数据索引</a><span class="sp"></span><a class="o" href="/d/">All datasets</a><a class="o" href="/r/">All reports</a><a class="o" href="/#about">About</a></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/d/">Datasets</a> › <a href="/d/#inst">Institutions and market structure</a></p>
+<h1>Koijen-Yogo demand system code and data</h1>
+<p class="meta">Ralph Koijen (Chicago Booth) &amp; Motohiro Yogo (Princeton) · Institutions and market structure · United States, Global / multi-country · Quarterly · Free</p>
+<p class="meta">Link checked 2026-12-11 · <span class="ok">Hand-checked against source 2026-12-11</span></p>
+<div class="acts"><a class="btn p" href="https://koijen.net/code-and-data.html" rel="noopener">Open the source ↗</a><a class="btn" href="/#d/koijenyogo">Open in the dictionary (comments, watch)</a><a class="btn" href="#zh" lang="zh-CN">中文说明</a></div>
+<p>Authors&#x27; code and derived data for demand system asset pricing: estimate institutions&#x27; demand for stock characteristics from 13F holdings and run counterfactuals. Raw holdings and price data (Thomson 13F, CRSP, Compustat) must come from WRDS.</p>
+<h3>Files and series</h3><ul><li>Koijen&#x27;s page: JPE 2019 code (estimation, data construction, counterfactuals) and derived data: liquidity measures, instrument for market equity, corrected manager codes and types, long-horizon expected returns (Dropbox folder)</li><li>Yogo&#x27;s page: Excel with corrected institution types, the instrument, liquidity and long-run expected returns; JPE supplementary replication files</li><li>Related packages: Koijen-Richmond-Yogo (2024 REStud) Zenodo 10.5281/zenodo.8192998; Koijen-Yogo global demand system (2026 JPE) Harvard Dataverse 10.7910/DVN/9KNRFO</li></ul>
+<h3>Key variables</h3><p class="tags"><span>Institutional demand elasticity</span><span>Corrected institution type</span><span>Instrument for market equity</span><span>Long-run expected returns</span></p>
+<h3>Research uses</h3><ul><li>Estimate institutional demand elasticities and price impact (demand-based asset pricing)</li><li>Identify which investors matter for valuations and expected returns</li><li>Replace Thomson type codes, unreliable after 1998, with corrected institution types</li></ul>
+<dl><dt>Coverage</dt><dd>US institutional holdings, from about 1980 (see package)</dd><dt>Frequency</dt><dd>Quarterly</dd><dt>Format</dt><dd>Code + Excel/data files</dd><dt>Identifiers and merging</dt><dd>Institutions by 13F mgrno, stocks by CRSP PERMNO; quarterly.</dd><dt>Versions</dt><dd>Fixed with each paper&#x27;s replication package.</dd><dt>How to cite</dt><dd>Cite Koijen &amp; Yogo (2019) and any follow-up paper you use.</dd></dl>
+<h3>Pitfalls</h3><ul><li><b>Definition changes</b>: Variable definitions, samples or methods change at some point (e.g. HMDA fields in 2018, dictionary updates).</li></ul>
+<h3>Source papers</h3><p>Koijen &amp; Yogo (2019 JPE, “A Demand System Approach to Asset Pricing”); Koijen, Richmond &amp; Yogo (2024 REStud); Koijen &amp; Yogo (2026 JPE, global demand system)</p>
+
+<section id="zh" lang="zh-CN">
+<h2>中文说明：Koijen-Yogo 需求系统资产定价代码与数据</h2>
+<p class="meta">Ralph Koijen (Chicago Booth) &amp; Motohiro Yogo (Princeton) · 机构投资者与市场结构 · 美国、全球/多国 · 免费</p>
+<p>需求系统资产定价（demand system asset pricing）的作者代码与衍生数据：用 13F 持仓估计机构对股票特征的需求函数，并做反事实分析。持仓和价格原始数据（Thomson 13F、CRSP、Compustat）需自己从 WRDS 获取。</p>
+<h3>文件与序列</h3><ul><li>Koijen 主页：JPE 2019 代码（估计、数据构建、反事实）及衍生数据：流动性指标、市值工具变量、修正后的机构管理人代码与类型、长期预期收益（Dropbox 文件夹）</li><li>Yogo 主页：同样的修正机构类型、工具变量、流动性、长期预期收益 Excel；JPE 期刊补充材料中的复制文件</li><li>相关复制包：Koijen-Richmond-Yogo (2024 REStud) Zenodo 10.5281/zenodo.8192998；Koijen-Yogo 全球需求系统 (2026 JPE) Harvard Dataverse 10.7910/DVN/9KNRFO</li></ul>
+<h3>主要变量</h3><p class="tags"><span>机构需求弹性</span><span>修正机构类型</span><span>市值工具变量</span><span>长期预期收益</span></p>
+<h3>研究用途</h3><ul><li>估计机构需求弹性与价格冲击（需求驱动的资产定价）</li><li>识别哪些投资者对估值和预期收益最重要</li><li>用修正机构类型替代 Thomson 1998 年后不可靠的类型代码</li></ul>
+<dl><dt>覆盖范围</dt><dd>美国机构持仓，约 1980 年起（以复制包为准）</dd><dt>频率</dt><dd>季</dd><dt>格式</dt><dd>代码 + Excel/数据文件</dd><dt>标识符与合并</dt><dd>机构以 13F mgrno 识别，股票以 CRSP PERMNO 识别；季度。</dd><dt>版本说明</dt><dd>随论文复制包固定；后续论文各有独立复制包。</dd><dt>引用方式</dt><dd>引用 Koijen &amp; Yogo (2019) 及所用后续论文。</dd></dl>
+<h3>常见陷阱</h3><ul><li><b>定义变化</b>: 变量定义、样本或方法在某个时点改变（如 HMDA 2018 年字段变化、词典更新）。</li></ul>
+</section>
+<h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/sec13f/">SEC Form 13F data sets</a> <span class="m">· </span></li><li><a href="/d/bushee/">Bushee institutional investor classification</a> <span class="m">· Brian Bushee (Wharton)</span></li><li><a href="/d/ringgenberg/">Matthew Ringgenberg data (short interest index etc.)</a> <span class="m">· Matthew Ringgenberg (Utah)</span></li><li><a href="/d/cot/">CFTC Commitments of Traders (COT)</a> <span class="m">· </span></li><li><a href="/d/formadv/">SEC Form ADV investment adviser data</a> <span class="m">· U.S. SEC</span></li><li><a href="/d/finra/">FINRA data (short sales, ATS/OTC transparency)</a> <span class="m">· </span></li></ul>
+</main>
+<footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
+本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
+Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+</body>
+</html>

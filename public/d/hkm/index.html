@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asaf Manela data (intermediary factor, NVIX, Chrono language models) · free data guide | Finance Research Data Dictionary</title>
+<meta name="description" content="Asaf Manela data (intermediary factor, NVIX, Chrono language models): Primary dealer capital ratio and intermediary risk factor, and NVIX, a news-implied…">
+<link rel="canonical" href="https://finance-data-dictionary.pages.dev/d/hkm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Research Data Dictionary">
+<meta property="og:title" content="Asaf Manela data (intermediary factor, NVIX, Chrono language models) · free data guide | Finance Research Data Dictionary">
+<meta property="og:description" content="Asaf Manela data (intermediary factor, NVIX, Chrono language models): Primary dealer capital ratio and intermediary risk factor, and NVIX, a news-implied…">
+<meta property="og:url" content="https://finance-data-dictionary.pages.dev/d/hkm/">
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#e7e9ee);--mute:light-dark(#5b6170,#a0a6b4);--line:light-dark(#e3e5ea,#2a2e36);--soft:light-dark(#f5f6f8,#1a1d22);--blue:light-dark(#1f56c4,#7aa7ff);--ok:light-dark(#1d7a3a,#6fcf8f)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}
+header,main,footer{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+header .site{font-weight:600;font-size:17px;color:var(--ink)}header .sp{flex:1}header a.o{font-size:13.5px}
+main{padding-top:14px;padding-bottom:40px}
+.crumb{font-size:13px;color:var(--mute);margin:0 0 6px}
+h1{font-size:23px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:17px;margin:26px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:14px;margin:16px 0 4px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.meta{color:var(--mute);font-size:13.5px;margin:0 0 10px}
+.ok{color:var(--ok)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:14px;background:var(--bg)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c0e12)}
+dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;margin:8px 0}dt{color:var(--mute);font-size:14px}dd{margin:0}
+@media (max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:6px}}
+ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
+.list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "@id": "https://finance-data-dictionary.pages.dev/d/hkm/",
+ "name": "Asaf Manela data (intermediary factor, NVIX, Chrono language models)",
+ "alternateName": "Asaf Manela 数据页（中介资本因子、NVIX、Chrono 语言模型）",
+ "description": "Primary dealer capital ratio and intermediary risk factor, and NVIX, a news-implied volatility index built from WSJ front pages. Files: He-Kelly-Manela intermediary capital risk factor 1970Q1–2018Q3 (quarterly, monthly, daily from 2000) with test portfolio returns, readme and code; NVIX Jul 1889–Mar 2016 with category decomposition; WSJ front-page n-gram counts; Finance sentiment: annual panel for 8 countries 1870–2009 from Google Books Ngram (RFS 2026); Information values: Sep 2003–Dec 2020, day x permno panel; ChronoBERT / ChronoGPT: chronologically consistent (no look-ahead) language models on Hugging Face. Uses: Test intermediary pricing across stocks, bonds, options, CDS, commodities and FX; Study disaster risk and wars with NVIX",
+ "url": "https://finance-data-dictionary.pages.dev/d/hkm/",
+ "sameAs": "http://asaf.manela.org/data/",
+ "isAccessibleForFree": true,
+ "keywords": [
+  "Intermediary capital ratio",
+  "Intermediary capital risk factor",
+  "NVIX news-implied volatility",
+  "Factors and asset pricing",
+  "finance research data"
+ ],
+ "creator": {
+  "@type": "Organization",
+  "name": "Asaf Manela"
+ },
+ "spatialCoverage": "United States",
+ "temporalCoverage": "1889/..",
+ "citation": "He, Kelly & Manela (2017 JFE)；Manela & Moreira (2017 JFE)",
+ "includedInDataCatalog": {
+  "@type": "DataCatalog",
+  "name": "Finance Research Data Dictionary",
+  "url": "https://finance-data-dictionary.pages.dev/"
+ },
+ "dateModified": "2026-12-10"
+}
+</script>
+</head>
+<body>
+<header><a class="site" href="/">Finance Research Data Dictionary · 金融研究数据索引</a><span class="sp"></span><a class="o" href="/d/">All datasets</a><a class="o" href="/r/">All reports</a><a class="o" href="/#about">About</a></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/d/">Datasets</a> › <a href="/d/#factor">Factors and asset pricing</a></p>
+<h1>Asaf Manela data (intermediary factor, NVIX, Chrono language models)</h1>
+<p class="meta">Asaf Manela · Factors and asset pricing · United States · Monthly/quarterly · Free</p>
+<p class="meta">Link checked 2026-12-10</p>
+<div class="acts"><a class="btn p" href="http://asaf.manela.org/data/" rel="noopener">Open the source ↗</a><a class="btn" href="/#d/hkm">Open in the dictionary (comments, watch)</a><a class="btn" href="#zh" lang="zh-CN">中文说明</a></div>
+<p>Primary dealer capital ratio and intermediary risk factor, and NVIX, a news-implied volatility index built from WSJ front pages.</p>
+<h3>Files and series</h3><ul><li>He-Kelly-Manela intermediary capital risk factor 1970Q1–2018Q3 (quarterly, monthly, daily from 2000) with test portfolio returns, readme and code</li><li>NVIX Jul 1889–Mar 2016 with category decomposition; WSJ front-page n-gram counts</li><li>Finance sentiment: annual panel for 8 countries 1870–2009 from Google Books Ngram (RFS 2026)</li><li>Information values: Sep 2003–Dec 2020, day x permno panel</li><li>ChronoBERT / ChronoGPT: chronologically consistent (no look-ahead) language models on Hugging Face</li></ul>
+<h3>Key variables</h3><p class="tags"><span>Intermediary capital ratio</span><span>Intermediary capital risk factor</span><span>NVIX news-implied volatility</span></p>
+<h3>Research uses</h3><ul><li>Test intermediary pricing across stocks, bonds, options, CDS, commodities and FX</li><li>Study disaster risk and wars with NVIX</li></ul>
+<dl><dt>Coverage</dt><dd>1889–2020</dd><dt>Frequency</dt><dd>Monthly/quarterly</dd><dt>Format</dt><dd>CSV</dd><dt>Identifiers and merging</dt><dd>Time series; merge on month/quarter.</dd><dt>Versions</dt><dd>Ongoing updates.</dd><dt>How to cite</dt><dd>Non-commercial use.</dd></dl>
+<h3>Source papers</h3><p>He, Kelly &amp; Manela (2017 JFE)；Manela &amp; Moreira (2017 JFE)</p>
+
+<section id="zh" lang="zh-CN">
+<h2>中文说明：Asaf Manela 数据页（中介资本因子、NVIX、Chrono 语言模型）</h2>
+<p class="meta">Asaf Manela · 因子与资产定价 · 美国 · 免费</p>
+<p>一级交易商（primary dealer）资本比率与中介资本风险因子；NVIX 新闻隐含波动率指数（基于 WSJ 头版文本）；其他文本数据。</p>
+<h3>文件与序列</h3><ul><li>He-Kelly-Manela 中介资本风险因子 1970Q1–2018Q3（季/月，2000 年起日度），含横截面检验组合收益与 readme、代码</li><li>NVIX 1889.7–2016.3 及分类分解；WSJ 头版标题与摘要的 n-gram 频数</li><li>Finance sentiment：基于 Google Books Ngram 的 8 国年度金融情绪 1870–2009（RFS 2026）</li><li>Information values：2003.9–2020.12 日 × permno 面板</li><li>ChronoBERT / ChronoGPT：时间一致（无前视）的语言模型（Hugging Face）</li></ul>
+<h3>主要变量</h3><p class="tags"><span>中介资本比率</span><span>中介资本风险因子</span><span>NVIX 新闻隐含波动率</span></p>
+<h3>研究用途</h3><ul><li>检验中介资本风险能否解释股票、债券、期权、CDS、商品、外汇收益</li><li>用 NVIX 研究灾难风险和战争对收益的影响</li></ul>
+<dl><dt>覆盖范围</dt><dd>1889–2020</dd><dt>频率</dt><dd>月/季</dd><dt>格式</dt><dd>CSV</dd><dt>标识符与合并</dt><dd>时间序列，按月/季合并。</dd><dt>版本说明</dt><dd>持续更新。</dd><dt>引用方式</dt><dd>仅限非商业用途。</dd></dl>
+</section>
+<h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/french/">Kenneth R. French Data Library</a> <span class="m">· Kenneth French (Dartmouth Tuck)</span></li><li><a href="/d/globalq/">Global-q: q-factors and q5</a> <span class="m">· Kewei Hou, Chen Xue, Lu Zhang</span></li><li><a href="/d/jkp/">JKP Global Factor Data</a> <span class="m">· Theis Jensen, Bryan Kelly, Lasse Pedersen</span></li><li><a href="/d/stambaugh/">Robert Stambaugh data (liquidity, mispricing, China factors)</a> <span class="m">· Robert Stambaugh (Wharton)</span></li><li><a href="/d/aqr/">AQR Datasets</a> <span class="m">· AQR Capital Management</span></li><li><a href="/d/kentdaniel/">Kent Daniel data</a> <span class="m">· </span></li></ul>
+</main>
+<footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
+本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
+Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+</body>
+</html>

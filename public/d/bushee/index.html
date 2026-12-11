@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bushee institutional investor classification · free data guide | Finance Research Data Dictionary</title>
+<meta name="description" content="Bushee institutional investor classification: Classifies 13F institutions by trading behaviour (transient, quasi-indexer, dedicated; also investment style…">
+<link rel="canonical" href="https://finance-data-dictionary.pages.dev/d/bushee/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Research Data Dictionary">
+<meta property="og:title" content="Bushee institutional investor classification · free data guide | Finance Research Data Dictionary">
+<meta property="og:description" content="Bushee institutional investor classification: Classifies 13F institutions by trading behaviour (transient, quasi-indexer, dedicated; also investment style…">
+<meta property="og:url" content="https://finance-data-dictionary.pages.dev/d/bushee/">
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#e7e9ee);--mute:light-dark(#5b6170,#a0a6b4);--line:light-dark(#e3e5ea,#2a2e36);--soft:light-dark(#f5f6f8,#1a1d22);--blue:light-dark(#1f56c4,#7aa7ff);--ok:light-dark(#1d7a3a,#6fcf8f)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}
+header,main,footer{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+header .site{font-weight:600;font-size:17px;color:var(--ink)}header .sp{flex:1}header a.o{font-size:13.5px}
+main{padding-top:14px;padding-bottom:40px}
+.crumb{font-size:13px;color:var(--mute);margin:0 0 6px}
+h1{font-size:23px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:17px;margin:26px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:14px;margin:16px 0 4px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.meta{color:var(--mute);font-size:13.5px;margin:0 0 10px}
+.ok{color:var(--ok)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:14px;background:var(--bg)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c0e12)}
+dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;margin:8px 0}dt{color:var(--mute);font-size:14px}dd{margin:0}
+@media (max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:6px}}
+ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
+.list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "@id": "https://finance-data-dictionary.pages.dev/d/bushee/",
+ "name": "Bushee institutional investor classification",
+ "alternateName": "Bushee 机构投资者分类",
+ "description": "Classifies 13F institutions by trading behaviour (transient, quasi-indexer, dedicated; also investment style and tax sensitivity) and adds a corrected legal-type code. It complements, not replaces, the Thomson 13F type code: Thomson classifies by legal type (banks, insurers, investment companies and so on), Bushee by trading behaviour. You still need 13F holdings to use it. Files: iiclass.txt (institution-year): mgrno (Spectrum manager number), manager number version, permanent key, year; type: corrected legal type (BNK bank trust, INS insurer, INV investment company, IIA independent adviser, CPS corporate pension, PPS public pension, UFE university/foundation endowment, MSC other). Thomson type codes are unreliable after 1998; this field corrects them; TRA / QIX / DED behavioural classification and a 'permanent' (modal) version; Investment style (LVA/LGR/SVA/SGR), growth style (GRO/VAL/G&I), tax sensitivity (TSI/TII, from 1991). Uses: Transient ownership and R&D or earnings management (Bushee 1998); Quasi-indexers and governance; Use with Thomson legal types: compare institutions with different trading behaviour within the same legal type",
+ "url": "https://finance-data-dictionary.pages.dev/d/bushee/",
+ "sameAs": "https://accounting-faculty.wharton.upenn.edu/bushee/",
+ "isAccessibleForFree": true,
+ "keywords": [
+  "Institution type (legal type)",
+  "Transient ownership",
+  "Quasi-indexer ownership",
+  "Dedicated ownership",
+  "Tax-sensitive institutions",
+  "Institutions and market structure",
+  "finance research data"
+ ],
+ "creator": {
+  "@type": "Organization",
+  "name": "Brian Bushee (Wharton)"
+ },
+ "spatialCoverage": "United States",
+ "temporalCoverage": "1981/..",
+ "citation": "Bushee (1998 TAR; 2001 CAR); Abarbanell, Bushee & Raedy (2003 JB); Bushee & Goodman (2007 JAR); Blouin, Bushee & Sikes (2017 TAR)",
+ "includedInDataCatalog": {
+  "@type": "DataCatalog",
+  "name": "Finance Research Data Dictionary",
+  "url": "https://finance-data-dictionary.pages.dev/"
+ },
+ "dateModified": "2026-12-11"
+}
+</script>
+</head>
+<body>
+<header><a class="site" href="/">Finance Research Data Dictionary · 金融研究数据索引</a><span class="sp"></span><a class="o" href="/d/">All datasets</a><a class="o" href="/r/">All reports</a><a class="o" href="/#about">About</a></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/d/">Datasets</a> › <a href="/d/#inst">Institutions and market structure</a></p>
+<h1>Bushee institutional investor classification</h1>
+<p class="meta">Brian Bushee (Wharton) · Institutions and market structure · United States · Annual · Free</p>
+<p class="meta">Link checked 2026-12-11 · <span class="ok">Hand-checked against source 2026-12-11</span></p>
+<div class="acts"><a class="btn p" href="https://accounting-faculty.wharton.upenn.edu/bushee/" rel="noopener">Open the source ↗</a><a class="btn" href="/#d/bushee">Open in the dictionary (comments, watch)</a><a class="btn" href="#zh" lang="zh-CN">中文说明</a></div>
+<p>Classifies 13F institutions by trading behaviour (transient, quasi-indexer, dedicated; also investment style and tax sensitivity) and adds a corrected legal-type code. It complements, not replaces, the Thomson 13F type code: Thomson classifies by legal type (banks, insurers, investment companies and so on), Bushee by trading behaviour. You still need 13F holdings to use it.</p>
+<h3>Files and series</h3><ul><li>iiclass.txt (institution-year): mgrno (Spectrum manager number), manager number version, permanent key, year</li><li>type: corrected legal type (BNK bank trust, INS insurer, INV investment company, IIA independent adviser, CPS corporate pension, PPS public pension, UFE university/foundation endowment, MSC other). Thomson type codes are unreliable after 1998; this field corrects them</li><li>TRA / QIX / DED behavioural classification and a &#x27;permanent&#x27; (modal) version</li><li>Investment style (LVA/LGR/SVA/SGR), growth style (GRO/VAL/G&amp;I), tax sensitivity (TSI/TII, from 1991)</li></ul>
+<h3>Key variables</h3><p class="tags"><span>Institution type (legal type)</span><span>Transient ownership</span><span>Quasi-indexer ownership</span><span>Dedicated ownership</span><span>Tax-sensitive institutions</span></p>
+<h3>Research uses</h3><ul><li>Transient ownership and R&amp;D or earnings management (Bushee 1998)</li><li>Quasi-indexers and governance</li><li>Use with Thomson legal types: compare institutions with different trading behaviour within the same legal type</li></ul>
+<dl><dt>Coverage</dt><dd>1981–2025</dd><dt>Frequency</dt><dd>Annual</dd><dt>Format</dt><dd>TXT</dd><dt>Identifiers and merging</dt><dd>Key on mgrno + manager number version + year and merge into Thomson/WRDS 13F holdings to compute ownership by group. The author warns against using mgrno alone (numbers are recycled).</dd><dt>Versions</dt><dd>Updated yearly (July 2026 update runs to 2025).</dd><dt>How to cite</dt><dd>Cite Bushee (1998, 2001) and the paper behind each classification.</dd></dl>
+<h3>Source papers</h3><p>Bushee (1998 TAR; 2001 CAR); Abarbanell, Bushee &amp; Raedy (2003 JB); Bushee &amp; Goodman (2007 JAR); Blouin, Bushee &amp; Sikes (2017 TAR)</p>
+
+<section id="zh" lang="zh-CN">
+<h2>中文说明：Bushee 机构投资者分类</h2>
+<p class="meta">Brian Bushee (Wharton) · 机构投资者与市场结构 · 美国 · 免费</p>
+<p>按交易行为给 13F 机构分类（短期型 / 准指数型 / 专注型，另有投资风格和税收敏感性），并附一份修正过的法律类型代码。它与 Thomson 13F 的类型代码是互补关系，不是替代：Thomson 按法律类型分（银行、保险、投资公司等），Bushee 按交易行为分。使用时仍需 13F 持仓数据。</p>
+<h3>文件与序列</h3><ul><li>iiclass.txt（机构-年）：mgrno（Spectrum 机构编号）、管理人编号版本、permanent key、year</li><li>type：修正后的法律类型（BNK 银行信托、INS 保险、INV 投资公司、IIA 独立投顾、CPS 企业养老金、PPS 公共养老金、UFE 大学与基金会、MSC 其他）。Thomson 的类型代码 1998 年后不可靠，此字段对此做了修正</li><li>TRA / QIX / DED 交易行为分类及其“永久”版本（取各年众数）</li><li>投资风格（LVA/LGR/SVA/SGR）、成长风格（GRO/VAL/G&amp;I）、税收敏感性（TSI/TII，1991 年起）</li></ul>
+<h3>主要变量</h3><p class="tags"><span>机构投资者类型（法律类型）</span><span>短期机构持股</span><span>准指数型持股</span><span>专注型持股</span><span>税收敏感机构</span></p>
+<h3>研究用途</h3><ul><li>短期型机构持股与研发投入、盈余管理（Bushee 1998）</li><li>准指数型机构与公司治理</li><li>与 Thomson 法律类型同时使用：同一法律类型内比较不同交易行为的机构</li></ul>
+<dl><dt>覆盖范围</dt><dd>1981–2025</dd><dt>频率</dt><dd>年（机构-年）</dd><dt>格式</dt><dd>TXT</dd><dt>标识符与合并</dt><dd>以 mgrno + 管理人编号版本 + year 为键，并入 Thomson/WRDS 13F 持仓计算各类机构持股比例。作者提醒不要只用 mgrno（编号会被重复使用）。</dd><dt>版本说明</dt><dd>每年更新（2026 年 7 月更新至 2025 年）。</dd><dt>引用方式</dt><dd>引用 Bushee (1998, 2001) 及对应分类的原始论文。</dd></dl>
+</section>
+<h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/sec13f/">SEC Form 13F data sets</a> <span class="m">· </span></li><li><a href="/d/koijenyogo/">Koijen-Yogo demand system code and data</a> <span class="m">· Ralph Koijen (Chicago Booth) &amp; Motohiro Yogo (Princeton)</span></li><li><a href="/d/ringgenberg/">Matthew Ringgenberg data (short interest index etc.)</a> <span class="m">· Matthew Ringgenberg (Utah)</span></li><li><a href="/d/cot/">CFTC Commitments of Traders (COT)</a> <span class="m">· </span></li><li><a href="/d/formadv/">SEC Form ADV investment adviser data</a> <span class="m">· U.S. SEC</span></li><li><a href="/d/finra/">FINRA data (short sales, ATS/OTC transparency)</a> <span class="m">· </span></li></ul>
+</main>
+<footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
+本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
+Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+</body>
+</html>
