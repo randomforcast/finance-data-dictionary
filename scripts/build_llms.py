@@ -1,6 +1,6 @@
 """Build public/llms.txt and public/llms-full.txt from public/data.json and public/reports.json.
 
-Run from the repo root after data.json or reports.json changes:
+Run from the repo root after data.json or reports.json changes (it also rebuilds public/app/ via build_app_data.py):
     python3 scripts/build_llms.py
 """
 import json, os
@@ -133,3 +133,7 @@ def llms_full():
 open(os.path.join(PUB, "llms.txt"), "w", encoding="utf-8").write(llms_txt())
 open(os.path.join(PUB, "llms-full.txt"), "w", encoding="utf-8").write(llms_full())
 print("ok", len(ents), len(reps))
+
+# The main page loads a faster split copy of data.json (public/app/); keep it in step.
+import runpy
+runpy.run_path(os.path.join(ROOT, "scripts", "build_app_data.py"), run_name="__main__")
