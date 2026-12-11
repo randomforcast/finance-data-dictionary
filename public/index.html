@@ -90,6 +90,14 @@ mark{background:light-dark(#fff1a8,#5a4b00);color:inherit}
 footer{max-width:1260px;margin:0 auto;padding:16px max(4vw,16px) 40px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line)}
 @media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:12px}nav{display:none}.flt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.flt label{display:grid;gap:2px}.flt select{width:100%}h1{font-size:19px}.sub{font-size:12px;width:100%}.tick{padding:0 12px}.box ol{padding-left:18px}.card dl{grid-template-columns:minmax(0,1fr)}.card dt{padding-top:6px}.tg{text-align:left;grid-column:1/-1}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}}
+.lnk{all:unset;color:var(--blue);cursor:pointer;font-size:inherit}.lnk:hover{text-decoration:underline}.lnk:focus-visible{outline:2px solid var(--blue)}
+.exp{white-space:nowrap}
+.fbox>summary{display:none}
+.tmore{display:none}
+table.cmp thead th:first-child{width:9.5em}
+@media(max-width:760px){.tabs{align-items:center}.tabs a.tx{display:none}.tmore{display:block;margin-left:auto;font-size:13.5px;min-height:32px;padding:3px 6px}.tmore.on{border-color:var(--blue);color:var(--blue)}.hrow{column-gap:8px}.sub{order:2}h1{font-size:17px}table.cmp thead th:first-child{width:7em}}
+table.cmp{min-width:640px;table-layout:fixed}table.cmp td,table.cmp thead th{font-size:13.5px}table.cmp thead th{color:var(--ink);font-size:14.5px}table.cmp ul{margin:0;padding-left:16px}
+@media(max-width:760px){.fbox{margin:0 0 10px}.fbox>summary{display:flex;justify-content:space-between;cursor:pointer;list-style:none;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;min-height:36px;align-items:center}.fbox>summary::-webkit-details-marker{display:none}.fbox>summary::after{content:"+";color:var(--mute)}.fbox[open]>summary::after{content:"−"}.fbox[open]>summary{margin-bottom:8px}table.cmp{min-width:540px}}
 /* long URLs and identifiers must wrap on phones instead of widening the page */
 #main a,#main code,#main p,#main li,#main dd{overflow-wrap:anywhere}
 </style>
@@ -120,12 +128,12 @@ const safeUrl=u=>/^https:\/\//.test(u||"")||/^http:\/\//.test(u||"")?u:"#";
 const zh=()=>L==="zh";
 const T=(z,e)=>zh()?z:e;
 const P=(a)=>Array.isArray(a)?(zh()?a[0]:a[1]):a;
-const hl=(t,q)=>{t=esc(t);if(!q)return t;const k=esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return t.replace(new RegExp(k,"gi"),m=>"<mark>"+m+"</mark>")};
+const hl=(t,q)=>{if(!q||!Q||!Q.re)return esc(t);return String(t??"").split(Q.re).map((x,i)=>i%2?"<mark>"+esc(x)+"</mark>":esc(x)).join("")};
 const U={
  tag:["免费、可靠的学术金融数据与报告索引 · 只收录链接，不转存数据","Free, reliable academic finance data and reports · links only, nothing rehosted"],
  q:["搜索数据集、作者、论文、变量（如 动量、PERMNO、EPU、日本国债、AI）","Search datasets, authors, papers, variables (e.g. momentum, PERMNO, EPU, JGB, AI)"],
  data:["数据","Data"],reports:["报告","Reports"],ai:["人工智能","AI"],starter:["入门路径","Starter paths"],factors:["因子对比","Factor comparison"],vars:["按变量反查","Variable lookup"],journals:["期刊复制包","Replication packages"],more:["更多","More"],
- pit:["数据陷阱","Pitfalls"],freealt:["免费替代","Free alternatives"],deadlines:["会议截止日期","Conference deadlines"],submit:["提交数据","Submit data"],queue:["审核队列","Moderation queue"],watch:["我的关注","My watchlist"],changes:["更新日志","Changelog"],news:["邮件订阅","Newsletter"],about:["关于与免责","About & disclaimer"],
+ compare:["数据集对比","Compare datasets"],pit:["数据陷阱","Pitfalls"],freealt:["免费替代","Free alternatives"],deadlines:["会议截止日期","Conference deadlines"],submit:["提交数据","Submit data"],queue:["审核队列","Moderation queue"],watch:["我的关注","My watchlist"],changes:["更新日志","Changelog"],news:["邮件订阅","Newsletter"],about:["关于与免责","About & disclaimer"],
  topics:["研究主题","Topics"],browse:["浏览","Browse"],all:["全部","All"],country:["国家/市场","Country/market"],sort:["排序","Sort"],tagf:["标签","Tag"],
  sScore:["影响力与可用性","Influence & usability"],sName:["名称","Name"],sNew:["最新收录","Newest"],
  teach:["适合教学","Good for teaching"],fa:["可替代付费库","Replaces paid data"],nf:["非金融数据","Non-finance data"],community:["社区提交","Community"],
@@ -139,8 +147,182 @@ const cname=id=>{const c=D.countries.find(c=>c[0]===id);return c?(zh()?c[1]:c[2]
 const pitName=id=>{const p=D.pits.find(p=>p[0]===id);return p?(zh()?p[1]:p[2]):id};
 const byId=id=>D.entries.find(e=>e.id===id);
 const nm=e=>e.community?e.name:(zh()?e.zh.name:e.en.name);
+// ---- Search: words in any order, aliases (FF5, 法玛 …), small typos, Chinese and English
+const NRM=s=>String(s??"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").replace(/(\p{Script=Han})(?=[a-z0-9])|([a-z0-9])(?=\p{Script=Han})/gu,"$1$2 ").trim();
+const HAN=/\p{Script=Han}/u;
+const AL={ff:["fama french"],ff3:["fama french","three factor"],ff5:["fama french","five factor"],ff6:["fama french"],ffc:["carhart","fama french"],famafrench:["fama french"],
+ "法玛":["fama"],"法马":["fama"],"弗伦奇":["french"],"弗兰奇":["french"],"法玛弗伦奇":["fama french"],"三因子":["three factor","fama french"],"五因子":["five factor","fama french"],
+ "席勒":["shiller"],"希勒":["shiller"],"斯坦博":["stambaugh"],"斯坦博夫":["stambaugh"],"卡哈特":["carhart"],
+ hxz:["hou xue zhang","q factor"],"q因子":["q factor"],qfactor:["q factor"],jkp:["jensen kelly pedersen"],gkx:["gu kelly xiu"],osap:["open source asset pricing"],
+ epu:["economic policy uncertainty"],"经济政策不确定性":["economic policy uncertainty"],"恐慌指数":["vix"],"波动率指数":["vix"],ibes:["i b e s"],
+ fed:["federal reserve"],"美联储":["federal reserve"],"央行":["central bank"],"中央银行":["central bank"],"人民银行":["pboc","people s bank"],"人行":["pboc","人民银行"],
+ "股市":["股票","stock"],"比特币":["bitcoin","加密"],"做空":["short interest","卖空","short sell"],"薪酬":["compensation"],"高管薪酬":["executive compensation"],
+ us:["united states","美国"],usa:["united states"],uk:["united kingdom","英国"],llm:["large language model","大语言模型"],ai:["artificial intelligence","人工智能"],nlp:["text","文本"],
+ "高频":["high frequency","intraday"],"日内":["intraday"],"分析师":["analyst"],"机构投资者":["institutional"],"复制包":["replication"],"因子":["factor"],
+ hf:["high frequency"],cape:["cyclically adjusted"]};
+let IDX=new Map(),RES=new Map(),Q=null,ALLT=null,VOC=null;
+const fld=a=>{const n=NRM(a.filter(Boolean).join(" ")),s=" "+n+" ";return [s,n.replace(/ /g,"")]};
+function efields(e){
+ let f=IDX.get(e);if(f)return f;
+ if(e.community)f=[[8,fld([e.name,e.id])],[5,fld([e.author,e.paper])],[2,fld([e.desc])],[1,fld([e.files,e.url,...e.countries.flatMap(c=>{const x=D.countries.find(y=>y[0]===c);return x?[x[1],x[2]]:[c]})])]];
+ else{const L=[e.zh,e.en],c=D.cats.find(c=>c[0]===e.cat)||[];
+  f=[[8,fld([e.id,e.zh.name,e.en.name])],[5,fld([e.prov,e.papers])],[4,fld(e.vars.flat())],[2,fld(L.map(x=>x.what))],
+   [1,fld([...L.flatMap(x=>[(x.files||[]).join(" "),(x.uses||[]).join(" "),x.ids,x.cov,x.freq,x.fmt,x.ver,x.cite]),e.url,c[1],c[2],e.freealt&&e.freealt.join(" "),...e.countries.flatMap(k=>{const x=D.countries.find(y=>y[0]===k);return x?[x[1],x[2],k]:[k]})])]]}
+ IDX.set(e,f);return f;
+}
+function rfields(r){
+ let f=IDX.get(r);if(f)return f;
+ f=[[8,fld([r.id,r.zh.name,r.en.name])],[5,fld([r.prov])],[4,fld([...(r.topics||[]).flatMap(t=>{const x=RT.find(y=>y[0]===t);return x?[x[1],x[2]]:[t]}),...(r.datasets||[]).map(d=>d.name)])],[2,fld([r.zh.what,r.en.what])],
+  [1,fld([(r.zh.uses||[]).join(" "),(r.en.uses||[]).join(" "),r.date,r.url,...(r.countries||[]).flatMap(k=>{const x=D.countries.find(y=>y[0]===k);return x?[x[1],x[2],k]:[k]})])]];
+ IDX.set(r,f);return f;
+}
+function corpus(){
+ if(ALLT)return;const fs=D.entries.concat(R||[]).map(x=>(x.type==="report"?rfields(x):efields(x)).map(f=>f[1][0]).join(" "));
+ ALLT=fs.join(" ");VOC=[...new Set(ALLT.split(" ").filter(w=>w.length>=4&&!HAN.test(w)))];
+}
+function dist(a,b,k){
+ if(Math.abs(a.length-b.length)>k)return k+1;let p=Array.from({length:b.length+1},(_,j)=>j),pp=null;
+ for(let i=1;i<=a.length;i++){const c=[i];let mn=i;for(let j=1;j<=b.length;j++){let v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(pp&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,pp[j-2]+1);c[j]=v;mn=Math.min(mn,v)}if(mn>k)return k+1;pp=p;p=c}
+ return p[b.length];
+}
+function hitIn(f,a){
+ const s=f[0],n=a.replace(/ /g,"");
+ if(HAN.test(a))return s.includes(a);
+ if(a.length<=2)return s.includes(" "+a+" ");
+ if(a.length===3)return s.includes(" "+a);
+ return s.includes(a)||(n.length>=4&&f[1].includes(n));
+}
+function compileQ(q){
+ const n=NRM(q);if(!n)return null;corpus();
+ const raw=n.split(" "),toks=[],fuzzy=[];
+ for(let i=0;i<raw.length;i++){let t=raw[i];if(/^[a-z0-9]$/.test(t))while(i+1<raw.length&&!HAN.test(raw[i+1])&&(t.length===1||/^[a-z0-9]$/.test(raw[i+1])))t+=" "+raw[++i];
+  if(HAN.test(t)&&t.length>=3&&!AL[t]&&!ALLT.includes(t)){for(let j=0;j<t.length;j+=2){let c=t.slice(j,j+2);if(j+3===t.length){c=t.slice(j);j++}toks.push(c)}continue}
+  toks.push(t)}
+ const T2=toks.map(t=>{const alts=[t,...(AL[t]||[]),...(AL[t.replace(/ /g,"")]||[])];
+  if(!HAN.test(t)&&!t.includes(" ")&&t.length>=4&&!ALLT.includes(t)){const k=t.length>=7?2:1;
+   const c=VOC.map(w=>[w,Math.min(dist(t,w,k),w.length>t.length?dist(t,w.slice(0,t.length),k)+0.5:9)]).filter(x=>x[1]<=k).sort((a,b)=>a[1]-b[1]).slice(0,4).map(x=>x[0]).filter((w,_,a)=>!a.some(v=>v!==w&&v.startsWith(w)));
+   alts.push(...c);fuzzy.push(...c)}
+  return {t,alts:[...new Set(alts)]}});
+ const terms=[...new Set(T2.flatMap(x=>x.alts))].filter(a=>a.length>=2||HAN.test(a)).sort((a,b)=>b.length-a.length);
+ const re=terms.length?new RegExp("("+terms.map(a=>a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"[\\s\\-_/.·]*")).join("|")+")","giu"):null;
+ return {q,toks:T2,fuzzy:[...new Set(fuzzy)],re};
+}
+function setQ(q){q=(q||"").trim();if(Q&&Q.q===q)return;RES.clear();Q=q?compileQ(q):null}
+function resetSearch(){IDX.clear();RES.clear();ALLT=VOC=null;const q=Q&&Q.q;Q=null;if(q)setQ(q)}
+// one result per item: {w: relevance, all: every word found, strong: every word found in a name, provider, paper or variable}
+function qres(x){
+ if(!Q)return {w:0,all:true,strong:false};let r=RES.get(x);if(r)return r;
+ const fs=x.type==="report"?rfields(x):efields(x);let w=0,all=true,any=false,strong=true;
+ for(const k of Q.toks){let b=0;for(const [fw,f] of fs)if(fw>b&&k.alts.some(a=>hitIn(f,a)))b=fw;w+=b;if(b){any=true}else all=false;if(b<4)strong=false}
+ r={w,all,any,strong:strong&&all};RES.set(x,r);return r;
+}
+// keep items that contain every word; if none does, those with any word (Q.or tells the page to say so)
+function qfilter(l){
+ if(!Q)return l;let a=l.filter(x=>qres(x).all);Q.or=false;
+ if(!a.length&&Q.toks.length>1){a=l.filter(x=>qres(x).any);Q.or=a.length>0}
+ return a;
+}
+const qsort=(a,b)=>{const x=qres(a),y=qres(b);return (y.strong-x.strong)||(Q.or?y.w-x.w:0)||b.score-a.score||y.w-x.w};
+function qnote(){
+ if(!Q)return "";let s="";
+ if(Q.fuzzy.length)s+=" · "+esc(T("也匹配相近拼写：","also matching similar spellings: "))+Q.fuzzy.map(esc).join(", ");
+ if(Q.or)s+=" · "+esc(T("没有条目同时包含所有词，下面是包含其中任一词的条目","no entry has all the words; showing entries with any of them"));
+ return s;
+}
+const strHit=s=>{if(!Q)return true;const f=fld([s]);return Q.toks.every(k=>k.alts.some(a=>hitIn(f,a)))};
+// ---- Filters and search in the address, so a result list can be shared: #data?q=momentum&country=US
+const SKEYS={data:["q","cat","country","tag","yr","sort"],reports:["q","rt","ry","country","sort"],vars:["q"],compare:["ids"]};
+function hparts(){const h=location.hash.slice(1),i=h.indexOf("?");return {v:i<0?h:h.slice(0,i),p:new URLSearchParams(i<0?"":h.slice(i+1))}}
+function applyHash(){
+ const {v,p}=hparts(),ks=SKEYS[v||"data"];if(!ks||![...p.keys()].length)return;
+ for(const k of ks){const x=(p.get(k)||"").slice(0,200);
+  if(k==="q")$("#q").value=x;else if(k==="ids"){CMP=x.split(",").filter(byId).slice(0,3);saveCmp()}else F[k]=x||(k==="sort"?"score":"")}
+}
+function syncHash(){
+ const {v}=hparts(),w=view(),ks=SKEYS[w],np=new URLSearchParams();
+ if(ks)for(const k of ks){const x=k==="q"?$("#q").value.trim():k==="ids"?CMP.join(","):F[k];if(x&&!(k==="sort"&&x==="score"))np.set(k,x)}
+ const s=np.toString().replace(/%2C/g,",");let h=location.hash;
+ if(s)h="#"+w+"?"+s;else if(h.includes("?"))h="#"+w;
+ if(v.startsWith("d/")&&!s)return;
+ if(h!==location.hash)history.replaceState(null,"",h||location.pathname+location.search);
+}
+// ---- Export the current list as CSV (opens in Excel) or BibTeX
+const SITE="https://finance-data-dictionary.pages.dev";
+function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+const csvC=v=>{v=String(v??"").replace(/\s+/g," ").trim();return /[",;\n]/.test(v)||/^[=+\-@]/.test(v)?'"'+(/^[=+\-@]/.test(v)?"'":"")+v.replace(/"/g,'""')+'"':v};
+const csv=rows=>"\ufeff"+rows.map(r=>r.map(csvC).join(",")).join("\r\n")+"\r\n";
+const bE=s=>String(s??"").replace(/\s+/g," ").trim().replace(/\\/g,"\u0000").replace(/([&%$#_{}])/g,"\\$1").replace(/~/g,"\\textasciitilde{}").replace(/\^/g,"\\textasciicircum{}").replace(/\u0000/g,"\\textbackslash{}");
+const bU=s=>String(s??"").replace(/([%#\\{}])/g,"\\$1");
+const bK=s=>String(s).replace(/[^A-Za-z0-9_-]/g,"_");
+const today=()=>new Date().toISOString().slice(0,10);
+const cnames=a=>(a||[]).map(k=>{const c=D.countries.find(c=>c[0]===k);return c?c[2]:k}).join("; ");
+async function exportData(kind){
+ await loadDetail();const l=filtered($("#q").value.trim()),f="finance-data-dictionary-datasets-"+today().replace(/-/g,"");
+ if(kind==="csv")return dl(f+".csv",csv([["id","name","name_zh","provider","category","countries","coverage","coverage_start","frequency","format","source_papers","identifiers","url","link_verified","entry_page"]].concat(l.map(e=>e.community?[e.id,e.name,"",e.author,"community",cnames(e.countries),"","","","",e.paper,"",e.url,"",""]:
+  [e.id,e.en.name,e.zh.name,e.prov,(D.cats.find(c=>c[0]===e.cat)||[,,e.cat])[2],cnames(e.countries),e.en.cov,e.start??"",e.en.freq,e.en.fmt,(e.papers||"").replace(/；/g,"; "),e.en.ids,e.url,e.verified||"",SITE+"/d/"+e.id+"/"]))),"text/csv;charset=utf-8");
+ dl(f+".bib",`% ${l.length} datasets from the Finance Research Data Dictionary (${SITE}), exported ${today()}\n% Cite the source papers too. Catalogue: Sun, Yuanchi (2026), Zenodo, doi:10.5281/zenodo.25074701\n\n`+l.map(e=>{const c=e.community;
+  const note=c?[e.paper&&"Source paper: "+e.paper]:["Dataset",e.papers&&"Source papers: "+e.papers.replace(/；/g,"; "),e.en.cov&&"Coverage: "+e.en.cov,"Catalogue entry: "+SITE+"/d/"+e.id+"/"];
+  return `@misc{fdd_${bK(e.id)},\n  title = {{${bE(c?e.name:e.en.name)}}},\n  author = {{${bE(c?e.author:e.prov)}}},\n  howpublished = {\\url{${bU(e.url)}}},\n  url = {${bU(e.url)}},\n  urldate = {${today()}},\n  note = {${bE(note.filter(Boolean).join(". "))}}\n}`}).join("\n\n")+"\n","application/x-bibtex;charset=utf-8");
+}
+function exportReports(kind){
+ const l=rfilt($("#q").value.trim()),f="finance-data-dictionary-reports-"+today().replace(/-/g,""),tn=t=>{const x=RT.find(y=>y[0]===t);return x?x[2]:t};
+ if(kind==="csv")return dl(f+".csv",csv([["id","title","title_zh","publisher","date","frequency","topics","countries","url","url_en","datasets","entry_page"]].concat(l.map(r=>[r.id,r.en.name,r.zh.name,r.prov,r.date,P2(r.freq),(r.topics||[]).map(tn).join("; "),cnames(r.countries),r.url,r.url_en||"",(r.datasets||[]).map(d=>d.name).join("; "),SITE+"/r/"+r.id+"/"]))),"text/csv;charset=utf-8");
+ dl(f+".bib",`% ${l.length} reports from the Finance Research Data Dictionary (${SITE}), exported ${today()}\n\n`+l.map(r=>`@techreport{fddr_${bK(r.id)},\n  title = {{${bE(r.en.name)}}},\n  institution = {{${bE(r.prov)}}},\n  year = {${bE((r.date||"").slice(0,4))}},${/^\d{4}-\d{2}/.test(r.date||"")?`\n  month = {${+r.date.slice(5,7)}},`:""}\n  type = {Report},\n  url = {${bU(r.url)}},\n  urldate = {${today()}}\n}`).join("\n\n")+"\n","application/x-bibtex;charset=utf-8");
+}
+const P2=a=>Array.isArray(a)?a[1]:(a||"");
+const expBar=k=>`<span class="exp">${esc(T("导出本列表：","Export this list: "))}<button class="lnk" data-exp="${k}-csv">CSV</button> · <button class="lnk" data-exp="${k}-bib">BibTeX</button></span>`;
+// ---- Compare up to three datasets side by side (#compare?ids=a,b,c)
+let CMP=[];try{CMP=JSON.parse(localStorage.getItem("sfdh-cmp")||"[]")}catch(e){CMP=[]}
+function saveCmp(){localStorage.setItem("sfdh-cmp",JSON.stringify(CMP))}
+function cmpBtn(e){const i=CMP.includes(e.id),full=!i&&CMP.length>=3;
+ return `<button class="btn ${i?"on":""}" data-cmp="${esc(e.id)}" ${full?"disabled":""}>${esc(i?T("已加入对比 ✓","In comparison ✓"):full?T("对比已满（最多 3 个）","Comparison full (max 3)"):T("加入对比","Add to compare"))}</button>`}
+function cmpLine(){
+ if(!CMP.length)return "";
+ return `<div class="note">${esc(T("对比：","Comparing: "))}${CMP.map(id=>esc(nm(byId(id)))).join(" · ")} · <a href="#compare?ids=${esc(CMP.join(","))}">${esc(CMP.length>1?T("查看对比 →","Open comparison →"):T("再选 1–2 个，或打开对比 →","Pick 1–2 more, or open it →"))}</a> · <button class="lnk" data-cmpclr="1">${esc(T("清空","Clear"))}</button></div>`}
+function renderCompare(){
+ if(!DET)loadDetail().then(()=>{if(view()==="compare")route()});
+ const es=CMP.map(byId).filter(Boolean),o=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
+ const add=es.length<3?`<label class="meta" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${esc(T("添加数据集：","Add a dataset:"))} <select data-cmpadd="1" style="max-width:100%">${o("",T("选择…","Choose…"))}${D.entries.filter(e=>!CMP.includes(e.id)).sort((a,b)=>nm(a).localeCompare(nm(b),zh()?"zh":"en")).map(e=>o(e.id,nm(e))).join("")}</select></label>`:"";
+ let h=`<h2>${esc(u("compare"))}</h2><div class="note">${esc(T("最多并排比较 3 个数据集。在任一条目里点“加入对比”，或用下面的选择框添加。本页网址可以直接分享。","Compare up to three datasets side by side. Use “Add to compare” on any entry, or the menu below. This page's address can be shared as is."))}</div>${add}`;
+ if(!es.length){$("#main").innerHTML=h+`<p class="empty">${esc(T("还没有选择数据集。","No datasets chosen yet."))}</p>`;return}
+ const x=e=>zh()?e.zh:e.en,ul=a=>a&&a.length?"<ul>"+a.map(s=>"<li>"+esc(s)+"</li>").join("")+"</ul>":"";
+ const rows=[[T("提供者","Provider"),e=>esc(e.prov)],[T("主题","Topic"),e=>esc(cat(e.cat))],[T("国家/市场","Countries"),e=>esc(e.countries.map(cname).join(", "))],
+  [T("覆盖期","Coverage"),e=>esc(x(e).cov)],[T("频率","Frequency"),e=>esc(x(e).freq)],[T("格式","Format"),e=>esc(x(e).fmt)],[T("是什么","What it is"),e=>esc(x(e).what)],
+  [T("具体文件/变量","Files and variables"),e=>ul(x(e).files)],[T("标识与合并","Identifiers and merging"),e=>esc(x(e).ids)],[T("来源论文","Source papers"),e=>esc(e.papers)],
+  [T("相关变量","Related variables"),e=>esc(e.vars.map(P).join(", "))],[T("版本提示","Version notes"),e=>esc(x(e).ver)],[T("引用与条款","Citation and terms"),e=>esc(x(e).cite)],
+  [T("注意陷阱","Pitfalls"),e=>(e.pit||[]).map(p=>esc(pitName(p))).join(", ")],[T("可替代","Free alternative to"),e=>esc(e.freealt?P(e.freealt):"")],
+  [T("标签","Tags"),e=>[e.teach&&T("适合教学","Teaching"),e.hand&&T("人工核对","Hand-checked"),e.ai&&"AI",e.nonfin&&T("非金融","Non-finance")].filter(Boolean).map(esc).join(", ")],
+  [T("链接","Link"),e=>`<a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${esc(e.url)}</a>${e.verified?` <small>· ${esc(T("核实于","verified"))} ${esc(e.verified)}</small>`:""}`]];
+ h+=`<div class="scroll"><table class="cmp"><thead><tr><th></th>${es.map(e=>`<th><a href="#d/${esc(e.id)}">${esc(nm(e))}</a><br><button class="lnk" data-cmprm="${esc(e.id)}">${esc(T("移除","Remove"))}</button></th>`).join("")}</tr></thead><tbody>`+
+  rows.map(([k,f])=>{const v=es.map(f);return v.some(Boolean)?`<tr><th scope="row">${esc(k)}</th>${v.map(s=>`<td>${s||"—"}</td>`).join("")}</tr>`:""}).join("")+`</tbody></table></div>`+
+  `<div class="acts"><button class="btn" data-cmplink="1">${esc(T("复制本对比的链接","Copy link to this comparison"))}</button><button class="btn" data-cmpclr="1">${esc(T("清空对比","Clear comparison"))}</button></div>`;
+ $("#main").innerHTML=h;
+}
+// filters fold away on phones (open by default on wider screens)
+let FOPEN=null;
+const fwrap=(h,n)=>`<details class="fbox" ${(FOPEN??(matchMedia("(min-width:761px)").matches||n>0))?"open":""}><summary>${esc(T("筛选与排序","Filters and sort"))}${n?` (${n})`:""}</summary>${h}</details>`;
 
-Promise.all([fetch("data.json").then(r=>r.json()),fetch("reports.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,r])=>{D=j;deepOpen();if(r&&r.entries){R=r.entries;RT=r.topics||[];(r.countries||[]).forEach(c=>{if(!D.countries.some(x=>x[0]===c[0]))D.countries.push(c)})}applyLang();deepScroll();initDb()}).catch(()=>{$("#main").innerHTML='<p class="empty">Failed to load the catalogue. Please reload.</p>'});
+// The page first loads app/list.json (what the list and filters need), draws it, then fetches
+// app/detail.json and reports.json. Both are built from data.json by scripts/build_app_data.py;
+// if they are missing the page falls back to data.json.
+const APPV=/*APPV*/"0b3be3be13"/*APPV*/;
+let DET=false,detP=null,repP=null,RFAIL=false;
+fetch("app/list.json?v="+APPV).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch("data.json").then(r=>r.json()).then(j=>{DET=true;return j}))
+ .then(j=>{D=j;CMP=CMP.filter(byId);applyHash();deepOpen();applyLang();deepScroll();loadDetail();loadReports();initDb()})
+ .catch(()=>{$("#main").innerHTML='<p class="empty">Failed to load the catalogue. Please reload.</p>'});
+function loadDetail(){
+ if(DET)return Promise.resolve();
+ return detP=detP||fetch("app/detail.json?v="+APPV).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.entries)
+  .catch(()=>fetch("data.json").then(r=>r.json()).then(j=>Object.fromEntries(j.entries.map(e=>[e.id,e]))))
+  .then(m=>{D.entries.forEach(e=>{const x=m[e.id];if(!x)return;if(x.snip!=null)e.snip=x.snip;if(x.mkt)e.mkt=x.mkt;Object.assign(e.zh,x.zh);Object.assign(e.en,x.en)});DET=true;resetSearch();
+   if(openId||Q||view()==="compare")route();if(deepId())deepScroll()})
+  .catch(()=>{detP=null});
+}
+function loadReports(){
+ return repP=repP||fetch("reports.json").then(r=>r.ok?r.json():null).catch(()=>null).then(r=>{
+  if(r&&r.entries){R=r.entries;RT=r.topics||[];(r.countries||[]).forEach(c=>{if(!D.countries.some(x=>x[0]===c[0]))D.countries.push(c)});resetSearch()}else RFAIL=true;
+  const v=view();if(v==="reports"||v==="ai"||openId)route()});
+}
 
 function applyLang(){
  document.documentElement.lang=zh()?"zh-CN":"en";$("#h1").textContent=T("金融研究数据索引","Finance Research Data Dictionary");document.title=T("金融研究数据索引","Finance Research Data Dictionary");$("#lang").textContent=zh()?"English":"中文";
@@ -156,14 +338,17 @@ function ticker(){
  const ds=D.deadlines.filter(d=>!d[1]||d[1]>=today).sort((a,b)=>(a[1]||"9")<(b[1]||"9")?-1:1);
  $("#tt").innerHTML=ds.map(d=>`<span><a href="${esc(safeUrl(d[4]))}" target="_blank" rel="noopener">${esc(d[0])}</a> · ${d[1]?`<span class="d">${esc(d[1])}</span> `:""}${esc(zh()?d[2]:d[3])}</span>`).join("");
 }
-function view(){const h=location.hash.slice(1);return h.startsWith("d/")?"data":(h||"data")}
+function view(){const h=hparts().v;return h.startsWith("d/")?"data":(h||"data")}
 function deepId(){const m=location.hash.match(/^#d\/([A-Za-z0-9_.-]+)$/);return m&&D&&D.entries.some(e=>e.id===m[1])?m[1]:null}
-function deepOpen(){const id=deepId();if(!id)return false;$("#q").value="";F.cat=F.country=F.tag=F.yr="";openId=id;return true}
+function deepOpen(){const id=deepId();if(!id)return false;$("#q").value="";F.cat=F.country=F.tag=F.yr="";F.sort="score";openId=id;return true}
 function deepScroll(){if(!deepId())return;const r=document.getElementById("r-"+openId);r&&r.scrollIntoView({block:"start"})}
 const TABS=["data","reports","ai","starter","factors","vars","journals","pit","freealt","deadlines","submit","watch","changes","news","about"];
 function tabs(){
- const v=view().split("/")[0],t=TABS.concat(isOwner?["queue"]:[]);
- $("#tabs").innerHTML=t.map(k=>`<a href="#${k}" class="${v===k?"on":""}">${esc(u(k))}${k==="queue"&&pending().length?` (${pending().length})`:""}</a>`).join("");
+ const v=view().split("/")[0],t=TABS.slice();if(CMP.length)t.splice(t.indexOf("factors")+1,0,"compare");if(isOwner)t.push("queue");
+ const lab=k=>esc(u(k))+(k==="queue"&&pending().length?` (${pending().length})`:"")+(k==="compare"?` (${CMP.length})`:""),hr=k=>"#"+(k==="compare"?"compare?ids="+CMP.join(","):k),main=["data","reports","ai"];
+ // on phones only Data / Reports / AI stay as tabs; the rest go in a "More" menu so the list is not pushed off the screen
+ $("#tabs").innerHTML=t.map(k=>`<a href="${esc(hr(k))}" class="${v===k?"on":""}${main.includes(k)?"":" tx"}">${lab(k)}</a>`).join("")+
+  `<select class="tmore${main.includes(v)?"":" on"}" data-tabsel="1" aria-label="${esc(u("more"))}"><option value="">${esc(u("more"))}…</option>${t.filter(k=>!main.includes(k)).map(k=>`<option value="${esc(hr(k))}" ${v===k?"selected":""}>${lab(k)}</option>`).join("")}</select>`;
 }
 function allEntries(){return D.entries.concat(approved)}
 function nav(list){
@@ -174,38 +359,37 @@ function nav(list){
   `<h3>${esc(u("country"))}</h3>`+A("country","",u("all"),list.length)+cs.map(c=>A("country",c[0],zh()?c[1]:c[2],n(e=>e.countries.includes(c[0])))).join("")+`<h3>${esc(T("数据起始年份","Coverage starts"))}</h3>`+A("yr","",u("all"),list.length)+YB.map(b=>A("yr",b[0],zh()?b[3]:b[4],n(e=>inYB(e,b[0])))).join("");
 }
 function inCat(e,c){return e.cat===c||(c==="china"&&e.countries.includes("CN")&&e.cat!=="china")||(c==="ai"&&e.ai)}
-function text(e){if(e.community)return [e.name,e.desc,e.paper,e.author,e.url].join(" ");const a=[e.zh,e.en].map(x=>[x.name,x.what,(x.files||[]).join(" "),(x.uses||[]).join(" "),x.ids,x.cov].join(" ")).join(" ");return [a,e.papers,e.prov,e.url,e.vars.flat().join(" "),e.countries.map(cname).join(" "),cat(e.cat)].join(" ")}
-const match=(e,q)=>!q||text(e).toLowerCase().includes(q.toLowerCase());
 function filtered(q){
- let l=allEntries().filter(e=>(!F.cat||inCat(e,F.cat))&&(!F.country||e.countries.includes(F.country))&&match(e,q));
+ setQ(q);let l=qfilter(allEntries().filter(e=>(!F.cat||inCat(e,F.cat))&&(!F.country||e.countries.includes(F.country))));
  if(F.yr)l=l.filter(e=>inYB(e,F.yr));if(F.tag==="teach")l=l.filter(e=>e.teach);if(F.tag==="hand")l=l.filter(e=>e.hand);if(F.tag==="freealt")l=l.filter(e=>e.freealt);if(F.tag==="nonfin")l=l.filter(e=>e.nonfin);if(F.tag==="community")l=l.filter(e=>e.community);
  if(F.tag&&F.tag.startsWith("pit-"))l=l.filter(e=>(e.pit||[]).includes(F.tag.slice(4)));
  if(F.sort==="name")l=l.slice().sort((a,b)=>nm(a).localeCompare(nm(b),zh()?"zh":"en"));
  else if(F.sort==="new")l=l.slice().sort((a,b)=>(b.batch||0)-(a.batch||0)||b.score-a.score);
+ else if(Q)l=l.slice().sort(qsort);
  else l=l.slice().sort((a,b)=>b.score-a.score);
  return l;
 }
 function route(){
- if(!D)return;tabs();const v=view(),q=$("#q").value.trim(),w=$("#wrap");
+ if(!D)return;tabs();const v=view(),q=$("#q").value.trim(),w=$("#wrap");setQ(q);
  const full=v!=="data"&&v!=="reports";w.classList.toggle("full",full&&!(v==="reports"&&!R));
  if(v==="data")nav(allEntries());if(v==="reports"&&R)rnav();
- const map={reports:renderReports,ai:renderAI,starter:renderStarter,factors:renderFactors,vars:renderVars,journals:renderJournals,pit:renderPits,freealt:renderFreeAlt,deadlines:renderDeadlines,submit:renderSubmit,queue:renderQueue,watch:renderWatch,changes:renderChanges,news:renderNews,about:renderAbout};
- if(map[v])return map[v](q);
- renderData(q);
+ const map={compare:renderCompare,reports:renderReports,ai:renderAI,starter:renderStarter,factors:renderFactors,vars:renderVars,journals:renderJournals,pit:renderPits,freealt:renderFreeAlt,deadlines:renderDeadlines,submit:renderSubmit,queue:renderQueue,watch:renderWatch,changes:renderChanges,news:renderNews,about:renderAbout};
+ if(map[v])map[v](q);else renderData(q);
+ syncHash();
 }
 function filtersBar(){
  const o=(v,t,s)=>`<option value="${esc(v)}" ${s===v?"selected":""}>${esc(t)}</option>`;
- return `<div class="flt"><label>${esc(u("topics"))} <select data-sel="cat">${o("",u("all"),F.cat)}${D.cats.map(c=>o(c[0],zh()?c[1]:c[2],F.cat)).join("")}</select></label><label>${esc(u("sort"))} <select data-sel="sort">${o("score",u("sScore"),F.sort)}${o("name",u("sName"),F.sort)}${o("new",u("sNew"),F.sort)}</select></label>
+ return fwrap(`<div class="flt"><label>${esc(u("topics"))} <select data-sel="cat">${o("",u("all"),F.cat)}${D.cats.map(c=>o(c[0],zh()?c[1]:c[2],F.cat)).join("")}</select></label><label>${esc(u("sort"))} <select data-sel="sort">${o("score",u("sScore"),F.sort)}${o("name",u("sName"),F.sort)}${o("new",u("sNew"),F.sort)}</select></label>
  <label>${esc(u("country"))} <select data-sel="country">${o("",u("all"),F.country)}${D.countries.map(c=>o(c[0],zh()?c[1]:c[2],F.country)).join("")}</select></label>
- <label>${esc(T("数据起始年份","Coverage starts"))} <select data-sel="yr">${o("",u("all"),F.yr)}${YB.map(b=>o(b[0],zh()?b[3]:b[4],F.yr)).join("")}</select></label><label>${esc(u("tagf"))} <select data-sel="tag">${o("",u("all"),F.tag)}${o("hand",T("人工核对过","Hand-checked"),F.tag)}${o("teach",u("teach"),F.tag)}${o("freealt",u("fa"),F.tag)}${o("nonfin",u("nf"),F.tag)}${o("community",u("community"),F.tag)}${D.pits.map(p=>o("pit-"+p[0],T("陷阱：","Pitfall: ")+(zh()?p[1]:p[2]),F.tag)).join("")}</select></label></div>`;
+ <label>${esc(T("数据起始年份","Coverage starts"))} <select data-sel="yr">${o("",u("all"),F.yr)}${YB.map(b=>o(b[0],zh()?b[3]:b[4],F.yr)).join("")}</select></label><label>${esc(u("tagf"))} <select data-sel="tag">${o("",u("all"),F.tag)}${o("hand",T("人工核对过","Hand-checked"),F.tag)}${o("teach",u("teach"),F.tag)}${o("freealt",u("fa"),F.tag)}${o("nonfin",u("nf"),F.tag)}${o("community",u("community"),F.tag)}${D.pits.map(p=>o("pit-"+p[0],T("陷阱：","Pitfall: ")+(zh()?p[1]:p[2]),F.tag)).join("")}</select></label></div>`,[F.cat,F.country,F.yr,F.tag,F.sort!=="score"&&F.sort].filter(Boolean).length);
 }
 function renderData(q){
  const list=filtered(q),home=!q&&!F.cat&&!F.country&&!F.tag;
  let h="";
  if(home){const nw=D.entries.filter(e=>e.batch>=3).sort((a,b)=>b.score-a.score);
-  h+=`<div class="note"><b>${esc(u("newm"))}</b> (${nw.length}) · ${nw.slice(0,14).map(e=>`<a href="#data" data-goto="${e.id}">${esc(nm(e))}</a>`).join(" · ")}${nw.length>14?` · <a href="#data" data-f="sort" data-v="new">${esc(T("查看全部","see all"))}</a>`:""}</div>`}
+  h+=`<div class="note"><b>${esc(u("newm"))}</b> (${nw.length}) · ${nw.slice(0,matchMedia("(max-width:760px)").matches?5:14).map(e=>`<a href="#data" data-goto="${e.id}">${esc(nm(e))}</a>`).join(" · ")}${nw.length>(matchMedia("(max-width:760px)").matches?5:14)?` · <a href="#data" data-f="sort" data-v="new">${esc(T("查看全部","see all"))}</a>`:""}</div>`}
  h+=filtersBar();
- h+=`<p class="meta">${list.length} ${esc(T("条","entries"))}${F.cat?" · "+esc(cat(F.cat)):""}${F.country?" · "+esc(cname(F.country)):""}${F.yr?" · "+esc(T("起始 ","starts ")+(zh()?YB.find(b=>b[0]===F.yr)[3]:YB.find(b=>b[0]===F.yr)[4])):""}${q?` · “${esc(q)}”`:""}${F.sort==="score"?" · "+esc(T("按数据/论文/作者影响力与可用性排序","sorted by influence of data/paper/author and usability")):""}</p>`;
+ h+=`<p class="meta">${list.length} ${esc(T("条","entries"))}${F.cat?" · "+esc(cat(F.cat)):""}${F.country?" · "+esc(cname(F.country)):""}${F.yr?" · "+esc(T("起始 ","starts ")+(zh()?YB.find(b=>b[0]===F.yr)[3]:YB.find(b=>b[0]===F.yr)[4])):""}${q?` · “${esc(q)}”`:""}${F.sort==="score"?" · "+esc(q?T("先按相关度，再按影响力与可用性排序","sorted by relevance, then influence and usability"):T("按数据/论文/作者影响力与可用性排序","sorted by influence of data/paper/author and usability")):""}${qnote()} · ${expBar("d")}</p>`+cmpLine();
  if(F.cat==="china")h+=`<div class="note">${esc(T("包含中国专门数据源与覆盖中国的国际数据。CSMAR、Wind、CNRDS 等订阅库不收录。","Includes China-specific sources and international data covering China. Subscription databases such as CSMAR, Wind and CNRDS are not listed."))}</div>`;
  $("#main").innerHTML=h+(list.length?list.map(e=>row(e,q)).join(""):`<p class="empty">${esc(T("没有匹配的条目。换个关键词，或试试“按变量反查”。","No matches. Try another keyword or the variable lookup."))}</p>`);
 }
@@ -230,15 +414,15 @@ function card(e){
  ${Fd(T("具体文件/变量","Files and variables"),li(x.files))}${Fd(T("研究用途","Research uses"),li(x.uses))}
  ${Fd(T("覆盖期","Coverage"),esc(x.cov))}${Fd(T("频率","Frequency"),esc(x.freq))}${Fd(T("格式","Format"),esc(x.fmt))}
  ${Fd(T("国家/市场","Countries"),esc(e.countries.map(cname).join(", ")))}
- ${Fd(T("来源论文","Source papers"),esc(e.papers))}${Fd(T("标识与合并","Identifiers and merging"),esc(x.ids))}${Fd(T("版本提示","Version notes"),esc(x.ver)+` <small>${esc(T("建议保存下载日期与原始文件。","Keep the download date and the raw file."))}</small>`)}
+ ${Fd(T("来源论文","Source papers"),esc(e.papers))}${Fd(T("标识与合并","Identifiers and merging"),esc(x.ids))}${x.ver?Fd(T("版本提示","Version notes"),esc(x.ver)+` <small>${esc(T("建议保存下载日期与原始文件。","Keep the download date and the raw file."))}</small>`):""}
  ${Fd(T("引用与条款","Citation and terms"),esc(x.cite))}
  ${e.pit&&e.pit.length?Fd(T("注意陷阱","Pitfalls"),e.pit.map(p=>`<a href="#pit">${esc(pitName(p))}</a>`).join(", ")):""}
  ${e.freealt?Fd(T("可替代","Free alternative to"),esc(P(e.freealt))):""}
  ${Fd(T("相关变量","Related variables"),e.vars.map(v=>`<button class="chip" data-var="${esc(P(v))}">${esc(P(v))}</button>`).join(""))}
  ${rel.length?Fd(T("使用该数据的报告","Reports using it"),rel.map(r=>`<a href="#reports" data-rgoto="${esc(r.id)}">${esc(zh()?r.zh.name:r.en.name)}</a> <small>· ${esc(r.prov)} ${esc(r.date)}</small>`).join("<br>")):""}
  ${e.snip?Fd(T("读取代码","Loading code"),`<pre>${esc(e.snip)}</pre>`):""}
- </dl>
- <div class="acts"><button class="btn" data-copy="${e.id}">${esc(T("复制条目信息","Copy entry"))}</button><button class="btn ${w?"on":""}" data-watch="${e.id}">${esc(w?T("已关注","Watching"):T("关注更新","Watch"))}</button><button class="btn" data-broken="${e.id}">${esc(T("报告链接失效/问题","Report broken link or problem"))}</button> <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#d/${esc(e.id)}">${esc(T("本条链接","Link to this entry"))}</a></div>
+ </dl>${DET?"":`<p class="meta">${esc(T("正在加载详细信息…","Loading details…"))}</p>`}
+ <div class="acts">${cmpBtn(e)}<button class="btn" data-copy="${e.id}">${esc(T("复制条目信息","Copy entry"))}</button><button class="btn ${w?"on":""}" data-watch="${e.id}">${esc(w?T("已关注","Watching"):T("关注更新","Watch"))}</button><button class="btn" data-broken="${e.id}">${esc(T("报告链接失效/问题","Report broken link or problem"))}</button> <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#d/${esc(e.id)}">${esc(T("本条链接","Link to this entry"))}</a></div>
  <div class="cm" id="cm-${e.id}">${cmHtml(e.id)}</div></div>`;
 }
 function ccard(e){
@@ -256,9 +440,8 @@ function cmHtml(id){
 // ---- Reports
 const rtName=id=>{const t=RT.find(t=>t[0]===id);return t?(zh()?t[1]:t[2]):id};
 const rn=r=>zh()?r.zh.name:r.en.name;
-function rtext(r){return [r.zh.name,r.en.name,r.zh.what,r.en.what,(r.zh.uses||[]).join(" "),(r.en.uses||[]).join(" "),r.prov,r.date,(r.topics||[]).map(rtName).join(" "),(r.countries||[]).map(cname).join(" "),(r.datasets||[]).map(d=>d.name).join(" ")].join(" ")}
-function rfilt(q){let l=R.filter(r=>(!F.ry||ryear(r)===F.ry)&&(!F.rt||(r.topics||[]).includes(F.rt))&&(!F.country||(r.countries||[]).includes(F.country))&&(!q||rtext(r).toLowerCase().includes(q.toLowerCase())));
- if(F.sort==="name")l=l.slice().sort((a,b)=>rn(a).localeCompare(rn(b)));else if(F.sort==="new")l=l.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));else l=l.slice().sort((a,b)=>b.score-a.score);return l}
+function rfilt(q){setQ(q);let l=qfilter(R.filter(r=>(!F.ry||ryear(r)===F.ry)&&(!F.rt||(r.topics||[]).includes(F.rt))&&(!F.country||(r.countries||[]).includes(F.country))));
+ if(F.sort==="name")l=l.slice().sort((a,b)=>rn(a).localeCompare(rn(b)));else if(F.sort==="new")l=l.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));else if(Q)l=l.slice().sort(qsort);else l=l.slice().sort((a,b)=>b.score-a.score);return l}
 function rnav(){
  const on=(k,v)=>F[k]===v?"on":"",n=f=>R.filter(f).length;
  const A=(k,v,t,c)=>`<a href="#reports" data-rf="${k}" data-v="${esc(v)}" class="${on(k,v)}">${esc(t)}<span>${c}</span></a>`;
@@ -278,10 +461,10 @@ function rcard(r){
  ${(r.datasets||[]).length?Fd(T("使用的数据","Data it uses"),r.datasets.map(d=>byId(d.id)?`<a href="#data" data-goto="${esc(d.id)}">${esc(nm(byId(d.id)))}</a>`:`<a href="${esc(safeUrl(d.url))}" target="_blank" rel="noopener">${esc(d.name)}</a>`).join(" · ")):""}</dl></div>`;
 }
 function renderReports(q){
- if(!R){$("#main").innerHTML=`<h2>${esc(u("reports"))}</h2><p class="empty">${esc(T("报告列表加载失败。","Could not load the report list."))}</p>`;return}
+ if(!R){$("#main").innerHTML=`<h2>${esc(u("reports"))}</h2><p class="empty">${esc(RFAIL?T("报告列表加载失败。","Could not load the report list."):T("正在加载报告…","Loading reports…"))}</p>`;return}
  const l=rfilt(q),o=(v,t,s)=>`<option value="${esc(v)}" ${s===v?"selected":""}>${esc(t)}</option>`;
- $("#main").innerHTML=`<div class="flt"><label>${esc(u("topics"))} <select data-sel="rt">${o("",u("all"),F.rt)}${RT.map(t=>o(t[0],zh()?t[1]:t[2],F.rt)).join("")}</select></label><label>${esc(T("发布年份","Year"))} <select data-sel="ry">${o("",u("all"),F.ry)}${[...new Set(R.map(ryear).filter(Boolean))].sort().reverse().map(y=>o(y,y,F.ry)).join("")}</select></label><label>${esc(u("sort"))} <select data-sel="sort">${o("score",u("sScore"),F.sort)}${o("new",T("最新发布","Most recent"),F.sort)}${o("name",u("sName"),F.sort)}</select></label><label>${esc(u("country"))} <select data-sel="country">${o("",u("all"),F.country)}${D.countries.map(c=>o(c[0],zh()?c[1]:c[2],F.country)).join("")}</select></label></div>
- <p class="meta">${l.length} ${esc(T("份报告 · 近 1–5 年免费、权威的金融报告，链接均已核实","reports · free, authoritative finance reports from the last 1–5 years, every link checked"))}${q?` · “${esc(q)}”`:""}</p>`+(l.length?l.map(r=>rrow(r,q)).join(""):`<p class="empty">${esc(T("没有匹配的报告。","No matching reports."))}</p>`);
+ $("#main").innerHTML=fwrap(`<div class="flt"><label>${esc(u("topics"))} <select data-sel="rt">${o("",u("all"),F.rt)}${RT.map(t=>o(t[0],zh()?t[1]:t[2],F.rt)).join("")}</select></label><label>${esc(T("发布年份","Year"))} <select data-sel="ry">${o("",u("all"),F.ry)}${[...new Set(R.map(ryear).filter(Boolean))].sort().reverse().map(y=>o(y,y,F.ry)).join("")}</select></label><label>${esc(u("sort"))} <select data-sel="sort">${o("score",u("sScore"),F.sort)}${o("new",T("最新发布","Most recent"),F.sort)}${o("name",u("sName"),F.sort)}</select></label><label>${esc(u("country"))} <select data-sel="country">${o("",u("all"),F.country)}${D.countries.map(c=>o(c[0],zh()?c[1]:c[2],F.country)).join("")}</select></label></div>`,[F.rt,F.ry,F.country,F.sort!=="score"&&F.sort].filter(Boolean).length)+`
+ <p class="meta">${l.length} ${esc(T("份报告 · 近 1–5 年免费、权威的金融报告，链接均已核实","reports · free, authoritative finance reports from the last 1–5 years, every link checked"))}${q?` · “${esc(q)}”`:""}${qnote()} · ${expBar("r")}</p>`+(l.length?l.map(r=>rrow(r,q)).join(""):`<p class="empty">${esc(T("没有匹配的报告。","No matching reports."))}</p>`);
 }
 // ---- AI topic page
 function renderAI(q){
@@ -304,7 +487,7 @@ function renderFactors(){
 function renderVars(q){
  const m={};D.entries.forEach(e=>e.vars.forEach(v=>{const k=P(v);(m[k]=m[k]||[]).push(e)}));
  let ks=Object.keys(m).sort((a,b)=>m[b].length-m[a].length||a.localeCompare(b));
- if(q)ks=ks.filter(k=>k.toLowerCase().includes(q.toLowerCase())||m[k].some(e=>match(e,q)));
+ setQ(q);if(q)ks=ks.filter(k=>strHit(k)||m[k].some(e=>qres(e).all));
  $("#main").innerHTML=`<h2>${esc(u("vars"))}</h2><p class="meta">${ks.length} ${esc(T("个变量/指标","variables"))}</p><div class="scroll"><table class="stack"><thead><tr><th>${esc(T("变量","Variable"))}</th><th>${esc(T("数据集","Datasets"))}</th></tr></thead><tbody>`+
  ks.map(k=>`<tr><td><b>${hl(k,q)}</b></td><td>${m[k].map(e=>`<a href="#data" data-goto="${e.id}">${esc(nm(e))}</a>`).join("; ")}</td></tr>`).join("")+"</tbody></table></div>";
 }
@@ -455,7 +638,12 @@ document.addEventListener("click",ev=>{
  if(t.dataset.id){openId=openId===t.dataset.id?null:t.dataset.id;route();if(openId)subComments(openId);return}
  if(t.dataset.var){$("#q").value=t.dataset.var;location.hash="vars";route();return}
  if(t.dataset.goto){ev.preventDefault();$("#q").value="";F.cat=F.country=F.tag="";openId=t.dataset.goto;if(location.hash!=="#data")history.pushState(null,"","#data");route();subComments(openId);const r=document.getElementById("r-"+openId);r&&r.scrollIntoView({block:"start"});return}
- if(t.dataset.copy){const e=byId(t.dataset.copy),x=zh()?e.zh:e.en;navigator.clipboard?.writeText([x.name,e.url,x.what,(x.files||[]).join("; "),e.papers].join("\n")).then(()=>{t.textContent=T("已复制","Copied")},()=>{t.textContent=T("复制失败","Copy failed")});return}
+ if(t.dataset.exp){const [w,k]=t.dataset.exp.split("-");(w==="d"?exportData(k):exportReports(k));return}
+ if(t.dataset.cmp){const id=t.dataset.cmp,i=CMP.indexOf(id);if(i>=0)CMP.splice(i,1);else if(CMP.length<3)CMP.push(id);saveCmp();route();return}
+ if(t.dataset.cmprm){CMP=CMP.filter(x=>x!==t.dataset.cmprm);saveCmp();route();return}
+ if(t.dataset.cmpclr){CMP=[];saveCmp();route();return}
+ if(t.dataset.cmplink){navigator.clipboard?.writeText(location.href).then(()=>{t.textContent=T("已复制链接","Link copied")},()=>{});return}
+ if(t.dataset.copy){loadDetail().then(()=>{const e=byId(t.dataset.copy),x=zh()?e.zh:e.en;navigator.clipboard?.writeText([x.name,e.url,x.what,(x.files||[]).join("; "),e.papers].join("\n")).then(()=>{t.textContent=T("已复制","Copied")},()=>{t.textContent=T("复制失败","Copy failed")})});return}
  if(t.dataset.watch){toggleWatch(t.dataset.watch,t);return}
  if(t.dataset.broken){if(!db){t.textContent=T("暂时无法报告","Reporting unavailable");return}postComment(t.dataset.broken,T("该链接可能已失效、内容已变动或有问题。","This link may be broken, changed or problematic."),"broken").then(()=>t.textContent=T("已报告，谢谢","Reported, thanks"));return}
  if(t.dataset.post){const ta=$("#ta-"+t.dataset.post),v=ta.value.trim();if(v)postComment(t.dataset.post,v,"comment");return}
@@ -467,10 +655,12 @@ document.addEventListener("click",ev=>{
  if(t.dataset.ok){decide(t.dataset.ok,true);return}if(t.dataset.no){decide(t.dataset.no,false);return}
  if(t.dataset.unpub){api("/admin/unpublish",{body:{id:t.dataset.unpub}}).then(loadApproved).then(route).catch(()=>{});return}
 });
-document.addEventListener("toggle",ev=>{const d=ev.target;if(d.classList&&d.classList.contains("grp")){COL[d.dataset.g]=!d.open;localStorage.setItem("sfdh-col",JSON.stringify(COL))}},true);
-document.addEventListener("change",ev=>{const s=ev.target.closest("select[data-sel]");if(s){F[s.dataset.sel]=s.value;route()}});
+document.addEventListener("toggle",ev=>{const d=ev.target;if(d.classList&&d.classList.contains("fbox")){FOPEN=d.open;return}if(d.classList&&d.classList.contains("grp")){COL[d.dataset.g]=!d.open;localStorage.setItem("sfdh-col",JSON.stringify(COL))}},true);
+document.addEventListener("change",ev=>{const ts=ev.target.closest("select[data-tabsel]");if(ts){if(ts.value)location.hash=ts.value.slice(1);return}const a=ev.target.closest("select[data-cmpadd]");if(a){if(a.value&&CMP.length<3&&!CMP.includes(a.value)){CMP.push(a.value);saveCmp()}route();return}const s=ev.target.closest("select[data-sel]");if(s){F[s.dataset.sel]=s.value;route()}});
+// "/" jumps to the search box; Esc clears it
+document.addEventListener("keydown",ev=>{const q=$("#q");if(ev.key==="/"&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||"")&&!document.activeElement?.isContentEditable){ev.preventDefault();q.focus();q.select()}else if(ev.key==="Escape"&&document.activeElement===q&&q.value){q.value="";route()}});
 let tm;$("#q").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{const v=view();if(!["data","vars","reports","ai"].includes(v))location.hash="data";route()},150)});
-window.addEventListener("hashchange",()=>{openId=null;openR=null;const d=deepOpen();route();if(d){subComments(openId);deepScroll()}else window.scrollTo(0,0)});
+window.addEventListener("hashchange",()=>{openId=null;openR=null;applyHash();const d=deepOpen();route();if(d){subComments(openId);deepScroll()}else window.scrollTo(0,0)});
 
 async function api(path,opt={}){
  const h={"content-type":"application/json"};if(adminTok)h["x-admin-token"]=adminTok;
