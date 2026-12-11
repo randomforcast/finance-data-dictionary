@@ -1,3 +1,5 @@
+# Search engines and AI crawlers are welcome. Only the comment/submission API is off limits.
+# Plain-text summary for AI tools: https://finance-data-dictionary.pages.dev/llms.txt
 User-agent: *
 Allow: /
 Disallow: /api/
