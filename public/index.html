@@ -512,5 +512,17 @@ async function postComment(id,text,k){
 }
 }
 </script>
+<button type="button" id="totop" hidden>↑</button>
+<style>#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:5;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--mute);font-family:inherit;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}#totop:hover{color:var(--blue);border-color:var(--blue)}@media print{#totop{display:none}}</style>
+<script>
+/* back-to-top: shows after scrolling about one and a half screens; label follows the page language */
+(()=>{const b=document.getElementById("totop"),h=document.documentElement;
+ const lab=()=>{const t=h.lang.startsWith("zh")?"返回顶部":"Back to top";b.title=t;b.setAttribute("aria-label",t)};
+ const vis=()=>{b.hidden=scrollY<innerHeight*1.5};
+ lab();vis();addEventListener("scroll",vis,{passive:true});addEventListener("resize",vis);
+ new MutationObserver(lab).observe(h,{attributes:true,attributeFilter:["lang"]});
+ b.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+})();
+</script>
 </body>
 </html>
