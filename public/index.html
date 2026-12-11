@@ -125,7 +125,7 @@ const U={
  tag:["免费、可靠的学术金融数据与报告索引 · 只收录链接，不转存数据","Free, reliable academic finance data and reports · links only, nothing rehosted"],
  q:["搜索数据集、作者、论文、变量（如 动量、PERMNO、EPU、日本国债、AI）","Search datasets, authors, papers, variables (e.g. momentum, PERMNO, EPU, JGB, AI)"],
  data:["数据","Data"],reports:["报告","Reports"],ai:["人工智能","AI"],starter:["入门路径","Starter paths"],factors:["因子对比","Factor comparison"],vars:["按变量反查","Variable lookup"],journals:["期刊复制包","Replication packages"],more:["更多","More"],
- pit:["数据陷阱","Pitfalls"],freealt:["免费替代","Free alternatives"],deadlines:["会议截止日期","Conference deadlines"],submit:["提交数据","Submit data"],queue:["审核队列","Moderation queue"],watch:["我的关注","My watchlist"],changes:["更新日志","Changelog"],about:["关于与免责","About & disclaimer"],
+ pit:["数据陷阱","Pitfalls"],freealt:["免费替代","Free alternatives"],deadlines:["会议截止日期","Conference deadlines"],submit:["提交数据","Submit data"],queue:["审核队列","Moderation queue"],watch:["我的关注","My watchlist"],changes:["更新日志","Changelog"],news:["邮件订阅","Newsletter"],about:["关于与免责","About & disclaimer"],
  topics:["研究主题","Topics"],browse:["浏览","Browse"],all:["全部","All"],country:["国家/市场","Country/market"],sort:["排序","Sort"],tagf:["标签","Tag"],
  sScore:["影响力与可用性","Influence & usability"],sName:["名称","Name"],sNew:["最新收录","Newest"],
  teach:["适合教学","Good for teaching"],fa:["可替代付费库","Replaces paid data"],nf:["非金融数据","Non-finance data"],community:["社区提交","Community"],
@@ -146,7 +146,7 @@ function applyLang(){
  document.documentElement.lang=zh()?"zh-CN":"en";$("#h1").textContent=T("金融研究数据索引","Finance Research Data Dictionary");document.title=T("金融研究数据索引","Finance Research Data Dictionary");$("#lang").textContent=zh()?"English":"中文";
  $("#tag").textContent=u("tag");$("#q").placeholder=u("q");$("#q").setAttribute("aria-label",u("q"));
  $("#tickL").textContent=u("deadlines");$("#tickAll").textContent=T("全部 →","All →");
- $("#foot").innerHTML=esc(T("本站是学术索引，只提供外部链接与说明，不存储、不转载任何数据，也不对链接内容负责。数据版权与使用条款以原始来源为准。","This site is an academic index. It only links to and describes external sources; it stores no data and is not responsible for linked content. Copyright and terms belong to the original sources."))+` · ${esc(T("更新于","Updated"))} ${esc(D.updated)} · <a href="#about">${esc(u("about"))}</a> · <a href="/d/">${esc(T("全部数据（简明列表）","All datasets (plain list)"))}</a> · <a href="/r/">${esc(T("全部报告（简明列表）","All reports (plain list)"))}</a>`;
+ $("#foot").innerHTML=esc(T("本站是学术索引，只提供外部链接与说明，不存储、不转载任何数据，也不对链接内容负责。数据版权与使用条款以原始来源为准。","This site is an academic index. It only links to and describes external sources; it stores no data and is not responsible for linked content. Copyright and terms belong to the original sources."))+` · ${esc(T("更新于","Updated"))} ${esc(D.updated)} · <a href="#news">${esc(T("每月邮件订阅","Monthly email"))}</a> · <a href="#about">${esc(u("about"))}</a> · <a href="/d/">${esc(T("全部数据（简明列表）","All datasets (plain list)"))}</a> · <a href="/r/">${esc(T("全部报告（简明列表）","All reports (plain list)"))}</a>`;
  ticker();route();
 }
 $("#lang").onclick=()=>{L=zh()?"en":"zh";localStorage.setItem("sfdh-lang",L);applyLang()};
@@ -160,7 +160,7 @@ function view(){const h=location.hash.slice(1);return h.startsWith("d/")?"data":
 function deepId(){const m=location.hash.match(/^#d\/([A-Za-z0-9_.-]+)$/);return m&&D&&D.entries.some(e=>e.id===m[1])?m[1]:null}
 function deepOpen(){const id=deepId();if(!id)return false;$("#q").value="";F.cat=F.country=F.tag=F.yr="";openId=id;return true}
 function deepScroll(){if(!deepId())return;const r=document.getElementById("r-"+openId);r&&r.scrollIntoView({block:"start"})}
-const TABS=["data","reports","ai","starter","factors","vars","journals","pit","freealt","deadlines","submit","watch","changes","about"];
+const TABS=["data","reports","ai","starter","factors","vars","journals","pit","freealt","deadlines","submit","watch","changes","news","about"];
 function tabs(){
  const v=view().split("/")[0],t=TABS.concat(isOwner?["queue"]:[]);
  $("#tabs").innerHTML=t.map(k=>`<a href="#${k}" class="${v===k?"on":""}">${esc(u(k))}${k==="queue"&&pending().length?` (${pending().length})`:""}</a>`).join("");
@@ -189,7 +189,7 @@ function route(){
  if(!D)return;tabs();const v=view(),q=$("#q").value.trim(),w=$("#wrap");
  const full=v!=="data"&&v!=="reports";w.classList.toggle("full",full&&!(v==="reports"&&!R));
  if(v==="data")nav(allEntries());if(v==="reports"&&R)rnav();
- const map={reports:renderReports,ai:renderAI,starter:renderStarter,factors:renderFactors,vars:renderVars,journals:renderJournals,pit:renderPits,freealt:renderFreeAlt,deadlines:renderDeadlines,submit:renderSubmit,queue:renderQueue,watch:renderWatch,changes:renderChanges,about:renderAbout};
+ const map={reports:renderReports,ai:renderAI,starter:renderStarter,factors:renderFactors,vars:renderVars,journals:renderJournals,pit:renderPits,freealt:renderFreeAlt,deadlines:renderDeadlines,submit:renderSubmit,queue:renderQueue,watch:renderWatch,changes:renderChanges,news:renderNews,about:renderAbout};
  if(map[v])return map[v](q);
  renderData(q);
 }
@@ -336,9 +336,15 @@ function renderChanges(){
 function renderAbout(){
  $("#main").innerHTML=`<h2>${esc(u("about"))}</h2>
  <p>${esc(T("金融研究数据索引收录免费、可靠的学术金融数据：教授个人数据库、期刊复制包、央行与统计机构等官方来源。不收录需要订阅的数据库。每条都写明具体有哪些文件和变量、能做什么研究。","Finance Research Data Dictionary lists free, reliable academic finance data: professor data libraries, journal replication packages and official sources such as central banks and statistics offices. Subscription databases are excluded. Every entry states which files and variables it has and what research it serves."))}</p>
+ <h4>${esc(T("收录与推荐","Listed by"))}</h4><p>${esc(T("本站已被布里斯托大学图书馆收入其开放获取数据资源清单 “Economics, finance and management open access statistical and data sources”（Global Economics and Finance 部分）：","This site is listed in the University of Bristol Library's reading list “Economics, finance and management open access statistical and data sources” (Global Economics and Finance section):"))} <a href="https://rl.talis.com/3/bristol/lists/90A9E914-D4C4-B337-A17C-D7471F13F209.html" target="_blank" rel="noopener">${esc(T("查看清单","view the list"))}</a>${esc(T("。本站是个人独立维护的项目，不是布里斯托大学的官方项目，也不代表该校立场。",". This is an independent project maintained by an individual; it is not an official University of Bristol project and does not speak for the University."))}</p>
  <h4>${esc(T("核实方式","How entries are verified"))}</h4><p>${esc(T("每个条目的链接旁显示“已核实链接”及日期：这一天有人打开过该链接，确认页面可访问、内容与条目对应、数据免费。标有“人工核对”的条目，另外逐项对照来源页面核对过文件名、变量、覆盖期、更新状态和使用条款，并注明核对日期。其余条目的说明整理自来源页面，但尚未逐项复核，使用前请以原始来源为准。每月维护时重新检查全部链接，并逐步人工核对更多条目，优先核对使用最广的数据。","Each entry shows “Link verified” with a date: on that day someone opened the link and confirmed the page loads, matches the entry and the data are free. Entries flagged “Hand-checked” were also compared item by item with the source page (file names, variables, coverage, update status and terms), with the date of that check. Descriptions of other entries were compiled from the source pages but not yet re-checked item by item, so confirm details at the source before relying on them. Monthly maintenance re-checks every link and hand-checks more entries, starting with the most widely used."))}</p>
  <h4>${esc(T("免责声明","Disclaimer"))}</h4><p>${esc(T("本站只负责学术索引，提供外部链接与说明，不存储、不转载任何数据，不对外部链接的内容、可用性或合法性负责。数据版权与使用条款以原始来源为准。社区提交的条目由提交者负责，站长审核后才会公开；发现问题请点“举报”。","This site is an academic index only. It links to and describes external sources, stores and rehosts no data, and is not responsible for the content, availability or legality of linked sites. Copyright and terms belong to the original sources. Community submissions are the submitter's responsibility and are published only after the owner reviews them; use “Report” if you see a problem."))}</p>
  <h4>${esc(T("排序方法","How entries are ranked"))}</h4><p>${esc(T("默认按数据、来源论文或作者的影响力（引用与学界使用程度），以及数据可用性（免费直接下载、文档完整、持续更新）综合打分，好的排在前面。","By default, entries are ranked on the influence of the data, source paper or author (citations and use in the literature) and on usability (free direct download, documentation, ongoing updates), best first."))}</p>
+ <h4>${esc(T("隐私说明","Privacy"))}</h4><ul>
+ <li>${esc(T("本站不用 Cookie，不要求注册。语言、关注列表等偏好只保存在你自己的浏览器（localStorage）里。","The site sets no cookies and needs no account. Preferences such as language and your watchlist stay in your own browser (localStorage)."))}</li>
+ <li>${esc(T("访问统计使用 Cloudflare Web Analytics：不用 Cookie、不做跨站追踪，统计结果只有站长可见，本站不公开显示访问量。","Visits are counted with Cloudflare Web Analytics, which uses no cookies and no cross-site tracking. Only the owner sees the totals; the site shows no visit counts."))}</li>
+ <li>${esc(T("发表评论、举报链接或提交数据时，服务器只保存你填写的内容、时间和一个不可逆的 IP 哈希（用于防刷），不保存原始 IP。","When you comment, report a link or submit data, the server keeps only what you typed, the time and a one-way hash of your IP address (to stop spam). Raw IP addresses are not stored."))}</li>
+ <li>${esc(T("每月邮件订阅的隐私说明见","For the monthly email, see the privacy note on the"))} <a href="#news">${esc(T("邮件订阅页","Newsletter page"))}</a>${esc(T("。","."))}</li></ul>
  <h4>${esc(T("如何引用","How to cite"))}</h4><p>${esc(T("如果本站对你的研究有帮助，请引用：","If this site helps your research, please cite:"))}</p>
  <p style="padding:8px 12px;background:var(--soft);border:1px solid var(--line)">Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i> (catalogue release, v1.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25074701</a></p>
  <p>${esc(T("DOI 指向本站目录的存档版本（data.json、reports.json），目录文字采用 CC BY 4.0；所列数据和报告归各自所有者。","The DOI points to an archived release of this catalogue (data.json, reports.json). The catalogue text is CC BY 4.0; the datasets and reports listed belong to their owners."))}</p>
@@ -348,6 +354,31 @@ function renderAbout(){
  <li><a href="/data.json" target="_blank">/data.json</a> · <a href="/reports.json" target="_blank">/reports.json</a> · ${esc(T("数据和报告目录（中英双语 JSON，字段说明见 llms.txt）","dataset and report catalogues (bilingual JSON; fields described in llms.txt)"))}</li>
  <li>${esc(T("单个条目的链接：","Link to a single entry:"))} <code>${esc(location.origin)}/#d/&lt;id&gt;</code></li></ul>
  <p>${esc(T("AI 引用本站时，请同样使用上面的引用格式和 DOI。","AI tools citing this site should use the same citation and DOI as above."))}</p>`;
+}
+// ---- Monthly email (Kit free plan). NEWS.form = the Kit form id (from the form's HTML embed); empty = form not live yet.
+// NEWS.archive = public Kit creator-profile/archive URL, optional.
+const NEWS={form:"",archive:""};
+function renderNews(){
+ const live=/^\d+$/.test(NEWS.form);
+ $("#main").innerHTML=`<h2>${esc(T("每月邮件：本月新增","Monthly email: new this month"))}</h2>
+ <p>${esc(T("每月一封，列出当月新收录的数据集和报告、重要的数据更新与链接变动。中英双语，内容和网站一致。不发广告，也不会用你的邮箱做别的事。","One email a month listing the datasets and reports added that month, important data updates and link changes. Bilingual (English / 中文), same content as the site. No ads, and your address is used for nothing else."))}</p>
+ ${live?`<form class="box" id="nl" action="https://app.kit.com/forms/${esc(NEWS.form)}/subscriptions" method="post" target="_blank" style="display:grid;gap:10px;max-width:520px">
+ <label>${esc(T("邮箱","Email address"))}<br><input type="email" name="email_address" required autocomplete="email" style="width:100%;padding:6px 8px" placeholder="name@university.edu"></label>
+ <label style="font-size:14px"><input type="checkbox" required> ${esc(T("我同意本站每月给我发一封“本月新增”邮件，并已阅读下面的隐私说明。我可以随时一键退订。","I agree to receive one “new this month” email a month from this site and have read the privacy note below. I can unsubscribe at any time with one click."))}</label>
+ <button type="submit" style="justify-self:start">${esc(T("订阅","Subscribe"))}</button>
+ <small>${esc(T("提交后会打开一个新页面，并给你发一封确认邮件。点邮件里的确认链接后才算订阅成功（双重确认）；不点就不会收到任何邮件。","A new tab opens and a confirmation email is sent. You are subscribed only after you click the link in that email (double opt-in); if you don't, you will get nothing."))}</small></form>`
+ :`<p class="empty">${esc(T("订阅功能即将开放。","Sign-up opens soon."))}</p>`}
+ <h4>${esc(T("退订","Unsubscribe"))}</h4><p>${esc(T("每封邮件底部都有退订链接，点一下即可，不需要登录或说明理由。退订后不会再收到任何邮件。","Every email has an unsubscribe link at the bottom. One click, no login, no questions. After that you receive nothing more."))}</p>
+ <h4>${esc(T("隐私说明","Privacy note"))}</h4><ul>
+ <li>${esc(T("收集什么：只有你的邮箱地址，以及订阅和确认的时间。","What is collected: only your email address and when you subscribed and confirmed."))}</li>
+ <li>${esc(T("用来做什么：只用于发送这份每月邮件。不出售、不出借、不与任何人分享，也不用于其他用途。","Purpose: sending this monthly email, and nothing else. It is never sold, lent or shared."))}</li>
+ <li>${esc(T("法律依据：你的同意（GDPR 第 6(1)(a) 条）。你可以随时通过退订撤回同意。","Legal basis: your consent (GDPR Art. 6(1)(a)). You can withdraw it at any time by unsubscribing."))}</li>
+ <li>${esc(T("谁来保存和发送：邮件名单由邮件服务商 Kit（ConvertKit LLC，美国）代为保存和发送，它只按本站指示处理数据。","Who stores and sends it: the list is held and the emails are sent by the email service Kit (ConvertKit LLC, United States), which processes the data only on this site's instructions."))} <a href="https://kit.com/privacy" target="_blank" rel="noopener">${esc(T("Kit 隐私政策","Kit privacy policy"))}</a></li>
+ <li>${esc(T("统计：Kit 默认记录邮件是否被打开、链接是否被点击。站长只看整体数字（比如送达和打开的总数），不查看或使用个人的记录。","Statistics: Kit records by default whether an email is opened and links are clicked. The owner looks only at overall totals (such as how many were delivered and opened), never at individual records."))}</li>
+ <li>${esc(T("保存多久：直到你退订。退订后地址只作为“已退订”记录保留，以确保不再给你发信；要求彻底删除也可以。","How long: until you unsubscribe. After that the address is kept only as an unsubscribed record so you are never emailed again, unless you ask for full deletion."))}</li>
+ <li>${esc(T("你的权利：可以要求查看、更正或删除你的数据。直接回复任何一期邮件即可，站长会处理。你也有权向所在地的数据保护机构投诉（英国为 ICO）。","Your rights: you can ask to see, correct or delete your data by replying to any issue; the owner will handle it. You may also complain to your data protection authority (in the UK, the ICO)."))}</li>
+ <li>${esc(T("数据控制者：本站站长 Yuanchi Sun（个人项目）。","Data controller: the site owner, Yuanchi Sun (a personal project)."))}</li></ul>
+ ${live&&NEWS.archive?`<p><a href="${esc(safeUrl(NEWS.archive))}" target="_blank" rel="noopener">${esc(T("往期邮件","Past issues"))}</a></p>`:""}`;
 }
 // ---- Submissions
 const SHORT=/^(bit\.ly|tinyurl\.com|t\.co|goo\.gl|ow\.ly|is\.gd|buff\.ly|rebrand\.ly|cutt\.ly|shorturl\.at|t\.cn|dwz\.cn|url\.cn|tiny\.cc|s\.id|rb\.gy)$/i;
