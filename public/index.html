@@ -139,7 +139,7 @@ const pitName=id=>{const p=D.pits.find(p=>p[0]===id);return p?(zh()?p[1]:p[2]):i
 const byId=id=>D.entries.find(e=>e.id===id);
 const nm=e=>e.community?e.name:(zh()?e.zh.name:e.en.name);
 
-Promise.all([fetch("data.json").then(r=>r.json()),fetch("reports.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,r])=>{D=j;if(r&&r.entries){R=r.entries;RT=r.topics||[];(r.countries||[]).forEach(c=>{if(!D.countries.some(x=>x[0]===c[0]))D.countries.push(c)})}applyLang();initDb()}).catch(()=>{$("#main").innerHTML='<p class="empty">Failed to load the catalogue. Please reload.</p>'});
+Promise.all([fetch("data.json").then(r=>r.json()),fetch("reports.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,r])=>{D=j;deepOpen();if(r&&r.entries){R=r.entries;RT=r.topics||[];(r.countries||[]).forEach(c=>{if(!D.countries.some(x=>x[0]===c[0]))D.countries.push(c)})}applyLang();deepScroll();initDb()}).catch(()=>{$("#main").innerHTML='<p class="empty">Failed to load the catalogue. Please reload.</p>'});
 
 function applyLang(){
  document.documentElement.lang=zh()?"zh-CN":"en";$("#h1").textContent=T("金融研究数据索引","Finance Research Data Dictionary");document.title=T("金融研究数据索引","Finance Research Data Dictionary");$("#lang").textContent=zh()?"English":"中文";
@@ -155,7 +155,10 @@ function ticker(){
  const ds=D.deadlines.filter(d=>!d[1]||d[1]>=today).sort((a,b)=>(a[1]||"9")<(b[1]||"9")?-1:1);
  $("#tt").innerHTML=ds.map(d=>`<span><a href="${esc(safeUrl(d[4]))}" target="_blank" rel="noopener">${esc(d[0])}</a> · ${d[1]?`<span class="d">${esc(d[1])}</span> `:""}${esc(zh()?d[2]:d[3])}</span>`).join("");
 }
-function view(){return location.hash.slice(1)||"data"}
+function view(){const h=location.hash.slice(1);return h.startsWith("d/")?"data":(h||"data")}
+function deepId(){const m=location.hash.match(/^#d\/([A-Za-z0-9_.-]+)$/);return m&&D&&D.entries.some(e=>e.id===m[1])?m[1]:null}
+function deepOpen(){const id=deepId();if(!id)return false;$("#q").value="";F.cat=F.country=F.tag=F.yr="";openId=id;return true}
+function deepScroll(){if(!deepId())return;const r=document.getElementById("r-"+openId);r&&r.scrollIntoView({block:"start"})}
 const TABS=["data","reports","ai","starter","factors","vars","journals","pit","freealt","deadlines","submit","watch","changes","about"];
 function tabs(){
  const v=view().split("/")[0],t=TABS.concat(isOwner?["queue"]:[]);
@@ -234,7 +237,7 @@ function card(e){
  ${rel.length?Fd(T("使用该数据的报告","Reports using it"),rel.map(r=>`<a href="#reports" data-rgoto="${esc(r.id)}">${esc(zh()?r.zh.name:r.en.name)}</a> <small>· ${esc(r.prov)} ${esc(r.date)}</small>`).join("<br>")):""}
  ${e.snip?Fd(T("读取代码","Loading code"),`<pre>${esc(e.snip)}</pre>`):""}
  </dl>
- <div class="acts"><button class="btn" data-copy="${e.id}">${esc(T("复制条目信息","Copy entry"))}</button><button class="btn ${w?"on":""}" data-watch="${e.id}">${esc(w?T("已关注","Watching"):T("关注更新","Watch"))}</button><button class="btn" data-broken="${e.id}">${esc(T("报告链接失效/问题","Report broken link or problem"))}</button></div>
+ <div class="acts"><button class="btn" data-copy="${e.id}">${esc(T("复制条目信息","Copy entry"))}</button><button class="btn ${w?"on":""}" data-watch="${e.id}">${esc(w?T("已关注","Watching"):T("关注更新","Watch"))}</button><button class="btn" data-broken="${e.id}">${esc(T("报告链接失效/问题","Report broken link or problem"))}</button> <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#d/${esc(e.id)}">${esc(T("本条链接","Link to this entry"))}</a></div>
  <div class="cm" id="cm-${e.id}">${cmHtml(e.id)}</div></div>`;
 }
 function ccard(e){
@@ -428,7 +431,7 @@ document.addEventListener("click",ev=>{
 document.addEventListener("toggle",ev=>{const d=ev.target;if(d.classList&&d.classList.contains("grp")){COL[d.dataset.g]=!d.open;localStorage.setItem("sfdh-col",JSON.stringify(COL))}},true);
 document.addEventListener("change",ev=>{const s=ev.target.closest("select[data-sel]");if(s){F[s.dataset.sel]=s.value;route()}});
 let tm;$("#q").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{const v=view();if(!["data","vars","reports","ai"].includes(v))location.hash="data";route()},150)});
-window.addEventListener("hashchange",()=>{openId=null;openR=null;route();window.scrollTo(0,0)});
+window.addEventListener("hashchange",()=>{openId=null;openR=null;const d=deepOpen();route();if(d){subComments(openId);deepScroll()}else window.scrollTo(0,0)});
 
 async function api(path,opt={}){
  const h={"content-type":"application/json"};if(adminTok)h["x-admin-token"]=adminTok;
@@ -452,7 +455,7 @@ async function initDb(){
  try{await loadApproved();db=true}catch(e){db=false}
  if(db&&mySubs.length){try{const j=await api("/status?k="+encodeURIComponent(mySubs.map(s=>s.k).join(",")));Object.assign(decisions,j.s||{})}catch(e){}}
  if(db)await loadQueue();
- route();
+ route();if(deepId()){subComments(openId);deepScroll()}
 }
 function savePrefs(){localStorage.setItem("sfdh-prefs",JSON.stringify({watch:prefs.watch,seen:prefs.seen}))}
 function toggleWatch(id,btn){const i=prefs.watch.indexOf(id);i<0?prefs.watch.push(id):prefs.watch.splice(i,1);savePrefs();route()}
