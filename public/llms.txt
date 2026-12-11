@@ -1,0 +1,329 @@
+# Finance Research Data Dictionary (金融研究数据索引)
+
+> A bilingual (English / Chinese), link-verified catalogue of free data sources and research reports for academic finance research: professor data libraries (Kenneth French, Stambaugh, global-q, Open Asset Pricing, AQR, Hoberg-Phillips and more), journal replication packages, central-bank and statistics-office sources for the top world markets, a China section and an AI topic. Subscription databases are excluded. Each entry states which files and variables the source has, what research it supports, how to merge it (identifiers), version notes and common pitfalls. The site links to sources only and rehosts no data.
+
+- Website: https://finance-data-dictionary.pages.dev/
+- Catalogue updated: 2026-12-11 (datasets), 2026-12-10 (reports). Updated monthly.
+- Size: 252 datasets, 212 reports.
+- Licence: catalogue text (descriptions, summaries, notes) is CC BY 4.0. The datasets and reports listed belong to their owners and keep their own terms.
+- Cite as: Sun, Yuanchi (2026). Finance Research Data Dictionary (catalogue release, v1.0). Zenodo. https://doi.org/10.5281/zenodo.25074701
+- Link to one dataset entry: https://finance-data-dictionary.pages.dev/#d/<id> (ids are listed below and in data.json).
+
+## Machine-readable files
+
+Plain static files, no key, no rate limit beyond normal hosting, CORS open (Access-Control-Allow-Origin: *). Please cache them rather than fetching on every request.
+
+- [data.json](https://finance-data-dictionary.pages.dev/data.json): all dataset entries. Per entry: `id`, `cat` (topic), `url` (original source), `prov` (provider), `papers` (source papers), `vars` (key variables, [zh, en] pairs), `countries` (ISO-like codes), `en` / `zh` objects with `name`, `what`, `files`, `uses`, `ids` (identifiers and merge notes), `ver` (version notes), `cov` (coverage), `freq`, `fmt`, `cite`; plus `pit` (pitfall codes), `freealt` (free alternative to a paid database), `teach`, `ai`, `score` (ranking), `verified` (date link last checked), `hand` (date hand-checked, or null). Top-level keys: `cats`, `countries`, `pits`, `factors`, `starter`, `journals`, `deadlines`, `changes`.
+- [reports.json](https://finance-data-dictionary.pages.dev/reports.json): all report entries. Per entry: `id`, `url`, `prov`, `date`, `countries`, `topics`, `en` / `zh` with `name`, `what`, `uses`; `datasets` cross-links to data.json ids.
+- [llms-full.txt](https://finance-data-dictionary.pages.dev/llms-full.txt): every entry in English as plain text, for reading in one pass.
+- Archived release with DOI: https://doi.org/10.5281/zenodo.25074701
+
+
+## Datasets by topic (best-ranked first)
+
+
+### Factors and asset pricing
+
+- [Kenneth R. French Data Library](https://finance-data-dictionary.pages.dev/#d/french): The standard source for Fama-French factors, sorted portfolios, industry portfolios and NYSE breakpoints, for the US and international regions. Source: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+- [Global-q: q-factors and q5](https://finance-data-dictionary.pages.dev/#d/globalq): The q-factor and q5 models, plus decile returns for 150+ replicated anomalies. Source: https://global-q.org/index.html#/
+- [JKP Global Factor Data](https://finance-data-dictionary.pages.dev/#d/jkp): Returns for 153 characteristic factors and 13 themes in 93 countries. Factor returns are free; underlying characteristics need WRDS. Source: https://jkpfactors.com/data
+- [Robert Stambaugh data (liquidity, mispricing, China factors)](https://finance-data-dictionary.pages.dev/#d/stambaugh): Liquidity factor, the M-4 mispricing factor model, and the CH-3/CH-4 China factors. Source: https://fnce.wharton.upenn.edu/profile/stambaug/
+- [AQR Datasets](https://finance-data-dictionary.pages.dev/#d/aqr): Industry-built factors from AQR: BAB, QMJ and HML Devil, US and international, daily and monthly. Source: https://www.aqr.com/Insights/Datasets
+- [Kent Daniel data](https://finance-data-dictionary.pages.dev/#d/kentdaniel): Factor and portfolio returns posted by Columbia's Kent Daniel. Source: https://www.kentdaniel.net/data.php
+- [Daniel-Hirshleifer-Sun behavioral factors (FIN, PEAD)](https://finance-data-dictionary.pages.dev/#d/dhs): A short-horizon factor (PEAD) and a long-horizon factor (FIN) forming a three-factor behavioral model. Source: https://sites.google.com/view/linsunhome
+- [Asaf Manela data (intermediary factor, NVIX, Chrono language models)](https://finance-data-dictionary.pages.dev/#d/hkm): Primary dealer capital ratio and intermediary risk factor, and NVIX, a news-implied volatility index built from WSJ front pages. Source: http://asaf.manela.org/data/
+- [Currency factors and portfolios (Della Corte-Riddiough)](https://finance-data-dictionary.pages.dev/#d/currfactors): Monthly currency portfolios and long-short factors sorted on forward discount, real exchange rate, past returns, volatility, skewness and kurtosis, before and after transaction costs; ready for FX asset pricing tests. Source: https://www.currencyfactors.com/currency-data
+- [Turan Bali data page](https://finance-data-dictionary.pages.dev/#d/bali): Corporate bond factors, a systemic risk measure, several equity factors (left-tail momentum, MAX, regret), a macro risk index and option portfolio returns. Source: https://sites.google.com/a/georgetown.edu/turan-bali/data-working-papers
+
+### Anomalies and return prediction
+
+- [Open Source Asset Pricing](https://finance-data-dictionary.pages.dev/#d/osap): Firm-level values and portfolio returns for 200+ cross-sectional return predictors, with full construction code. Source: https://www.openassetpricing.com/
+- [Amit Goyal data (Welch-Goyal predictors)](https://finance-data-dictionary.pages.dev/#d/goyal): The standard predictor dataset for equity premium prediction, updated to recent years. Source: https://sites.google.com/view/agoyal145
+- [Dacheng Xiu data page (GKX characteristics, high-frequency factors, image data)](https://finance-data-dictionary.pages.dev/#d/xiu): Empirical data for Gu-Kelly-Xiu machine-learning asset pricing, plus high-frequency Fama-French factors and price-image data. Source: https://dachxiu.chicagobooth.edu/
+
+### Bonds, rates and options
+
+- [Fed Gürkaynak-Sack-Wright Treasury yield curve](https://finance-data-dictionary.pages.dev/#d/gsw): Daily fitted zero-coupon, forward and par Treasury yields (1–30 years). Source: https://www.federalreserve.gov/data/nominal-yield-curve.htm
+- [Gilchrist-Zakrajšek excess bond premium (EBP)](https://finance-data-dictionary.pages.dev/#d/ebp): The GZ credit spread and the excess bond premium net of default risk, updated by the Fed. Source: https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html
+- [Fed H.15 selected interest rates](https://finance-data-dictionary.pages.dev/#d/h15): Daily key interest rates from the Federal Reserve. Source: https://www.federalreserve.gov/releases/h15/
+- [US Treasury daily interest rates](https://finance-data-dictionary.pages.dev/#d/ustyield): Treasury's daily par yield curve, real yields and bill rates. Source: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve
+- [Open Source Bond Asset Pricing](https://finance-data-dictionary.pages.dev/#d/osbap): Cleaned TRACE corporate bond returns, characteristics and factors, with cleaning code. Source: https://openbondassetpricing.com/
+- [Liu-Wu Treasury yield curve](https://finance-data-dictionary.pages.dev/#d/liuwu): Nonparametric kernel-smoothed zero-coupon yields with smaller fitting errors at the short and long ends. Source: https://sites.google.com/view/jingcynthiawu/yield-data
+- [NY Fed ACM term premia and other indicators](https://finance-data-dictionary.pages.dev/#d/acm): Adrian-Crump-Moench term premia and other NY Fed indicators. Source: https://www.newyorkfed.org/research/data_indicators/term-premia-tabs
+- [Cboe VIX and volatility index history](https://finance-data-dictionary.pages.dev/#d/vix): Daily history of VIX and related volatility indices. Source: https://www.cboe.com/tradable-products/vix/vix-historical-data
+- [Bollerslev-Tauchen-Zhou variance risk premium (Hao Zhou)](https://finance-data-dictionary.pages.dev/#d/vrp): Variance risk premium = implied minus realized variance. Source: https://sites.google.com/site/haozhouspersonalhomepage/
+- [Ian Martin option-implied expected returns](https://finance-data-dictionary.pages.dev/#d/martin): Market and stock-level expected returns from option prices (SVIX method), 1996–2025. Source: https://personal.lse.ac.uk/martiniw/oiret.html
+- [Japan Ministry of Finance JGB interest rates](https://finance-data-dictionary.pages.dev/#d/mofjgb): Daily benchmark JGB yields by maturity from the MOF. Source: https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm
+- [TreasuryDirect auction query](https://finance-data-dictionary.pages.dev/#d/tdauctions): Results of every US Treasury auction. Source: https://www.treasurydirect.gov/auctions/auction-query/
+- [Grigory Vilkov code and data](https://finance-data-dictionary.pages.dev/#d/vilkov): Public code and data from an option-implied information researcher, incl. the qmoms Python package. Source: https://www.vilkov.net/codedata.html
+- [UK Debt Management Office data (DMO)](https://finance-data-dictionary.pages.dev/#d/dmo): Gilt issuance, outstanding and market data. Source: https://www.dmo.gov.uk/data/
+
+### Text, sentiment and news
+
+- [Loughran-McDonald dictionary and EDGAR text data (SRAF)](https://finance-data-dictionary.pages.dev/#d/lm): The finance-specific sentiment dictionary, cleaned 10-K/10-Q texts and summary statistics. Source: https://sraf.nd.edu/
+- [Baker-Wurgler investor sentiment index](https://finance-data-dictionary.pages.dev/#d/bw): The Baker-Wurgler sentiment index kept up to date on Jeffrey Wurgler's homepage (SENTIMENT.xlsx), the first principal component of closed-end fund discount, IPO volume and first-day returns, equity share in new issues and related proxies; now to December 2025. The Huang-Jiang-Tu-Zhou (2015) PLS aligned index is on Mendeley (to Dec 2014). Source: https://pages.stern.nyu.edu/~jwurgler/main.htm
+- [Congressional Record, 43rd–114th Congresses](https://finance-data-dictionary.pages.dev/#d/congresstext): Gentzkow-Shapiro-Taddy parsed speeches and phrase counts (Stanford Libraries). Source: https://data.stanford.edu/congress_text
+- [FinBERT sentiment models (open source)](https://finance-data-dictionary.pages.dev/#d/finbert): BERT models fine-tuned on finance text, giving positive/negative/neutral probabilities; also yiyanghkust/finbert-tone. Source: https://huggingface.co/ProsusAI/finbert
+- [Tony Cookson social media investor data](https://finance-data-dictionary.pages.dev/#d/cookson): Firm-day attention, sentiment and disagreement from social media, echo-chamber and partisan belief measures, and text-based innovation. Source: https://tonycookson.com/
+- [Firm-level Risk (Hassan-Hollander-van Lent-Tahoun)](https://finance-data-dictionary.pages.dev/#d/frl): Firm-quarter political risk, sentiment and topic exposures from earnings call transcripts. Source: https://www.firmlevelrisk.com/
+- [Google Trends](https://finance-data-dictionary.pages.dev/#d/gtrends): Search volume index by keyword, region and time. Source: https://trends.google.com/
+- [Social Connectedness Index (Meta Data for Good)](https://finance-data-dictionary.pages.dev/#d/sci): Strength of Facebook friendship links between regions. Source: https://data.humdata.org/dataset/social-connectedness-index
+- [EDGAR-CORPUS (10-K by section)](https://finance-data-dictionary.pages.dev/#d/edgarcorpus): All 10-K filings 1993–2020 split by Item, ready for NLP. Source: https://huggingface.co/datasets/eloukas/edgar-corpus
+- [GDELT global news event database](https://finance-data-dictionary.pages.dev/#d/gdelt): Events, people, organizations, themes and tone extracted from multilingual global news, updated every 15 minutes. Source: https://www.gdeltproject.org/
+- [SEC EDGAR log file data sets](https://finance-data-dictionary.pages.dev/#d/edgarlogs): EDGAR server logs (partly anonymised IP) showing which filings were downloaded when. Source: https://www.sec.gov/data-research/sec-markets-data/edgar-log-file-data-sets
+- [SF Fed Daily News Sentiment Index](https://finance-data-dictionary.pages.dev/#d/sfnews): Daily economic sentiment from economics articles in 16 major newspapers. Source: https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/
+- [Fed Beige Book](https://finance-data-dictionary.pages.dev/#d/beigebook): Qualitative reports on economic conditions in the 12 Fed districts, eight times a year. Source: https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm
+
+### Alternative data and crypto
+
+- [Coin Metrics community data (crypto)](https://finance-data-dictionary.pages.dev/#d/coinmetrics): Daily prices, market caps and on-chain metrics for major crypto assets; community edition is free on GitHub. Source: https://github.com/coinmetrics/data
+- [Opportunity Insights Economic Tracker](https://finance-data-dictionary.pages.dev/#d/oitracker): High-frequency US indicators from private data at state/county level. Source: https://economictracker.org
+- [DefiLlama](https://finance-data-dictionary.pages.dev/#d/defillama): Free DeFi data aggregator. Source: https://defillama.com/
+- [Wikipedia pageviews](https://finance-data-dictionary.pages.dev/#d/wikiviews): Complete hourly pageview dumps from Wikimedia, also via API. Source: https://dumps.wikimedia.org/other/pageviews/
+- [Robintrack (Robinhood holder counts)](https://finance-data-dictionary.pages.dev/#d/robintrack): Hourly snapshots of the number of Robinhood users holding each stock, May 2018–Aug 2020; discontinued but downloadable. Source: https://robintrack.net/
+
+### Uncertainty and risk indices
+
+- [Economic Policy Uncertainty (incl. China EPU)](https://finance-data-dictionary.pages.dev/#d/epu): Newspaper-based policy uncertainty indices for the US, China and 20+ countries, with category, trade and market volatility trackers. Source: https://www.policyuncertainty.com/
+- [Chicago Fed National Financial Conditions Index (NFCI)](https://finance-data-dictionary.pages.dev/#d/nfci): Weekly financial conditions index built from 105 indicators. Source: https://www.chicagofed.org/research/data/nfci/current-data
+- [Geopolitical Risk Index (Caldara-Iacoviello)](https://finance-data-dictionary.pages.dev/#d/gpr): Newspaper-based geopolitical risk indices, with threats/acts components and country indices. Source: https://www.matteoiacoviello.com/gpr.htm
+- [Jurado-Ludvigson-Ng macro and financial uncertainty](https://finance-data-dictionary.pages.dev/#d/jln): Model-based macro, financial and real uncertainty indices at 1, 3 and 12-month horizons. Source: https://www.sydneyludvigson.com/macro-and-financial-uncertainty-indexes
+- [World Uncertainty Index](https://finance-data-dictionary.pages.dev/#d/wui): Country uncertainty indices from EIU country reports, with trade and pandemic components. Source: https://worlduncertaintyindex.com/
+- [Bekaert-Engstrom-Xu risk aversion and uncertainty](https://finance-data-dictionary.pages.dev/#d/berisk): Time-varying risk aversion and economic uncertainty indices. Source: https://www.nancyxu.net/risk-aversion-index
+- [NYU V-Lab (SRISK etc.)](https://finance-data-dictionary.pages.dev/#d/vlab): Systemic risk (SRISK), volatility forecasts, correlations and climate risk for financial institutions worldwide. Source: https://vlab.stern.nyu.edu/
+- [OFR Financial Stress Index](https://finance-data-dictionary.pages.dev/#d/ofrfsi): Daily global financial stress index from the Treasury's Office of Financial Research. Source: https://www.financialresearch.gov/financial-stress-index/
+- [Atlanta Fed Survey of Business Uncertainty (SBU)](https://finance-data-dictionary.pages.dev/#d/atlsbu): Monthly survey of US firms, with Bloom and Davis, eliciting subjective distributions for sales, hiring and investment. Source: https://www.atlantafed.org/research-and-data/surveys/business-uncertainty
+- [Andrew Patton code page](https://finance-data-dictionary.pages.dev/#d/patton): Financial econometrics Matlab code from Duke's Andrew Patton. Source: https://public.econ.duke.edu/~ap172/code.html
+
+### Corporate finance, governance, innovation
+
+- [Kogan-Papanikolaou-Seru-Stoffman patent values](https://finance-data-dictionary.pages.dev/#d/kpss): Economic value of patents from stock reactions on grant dates, linked to CRSP. Source: https://github.com/KPSS2017/Technological-Innovation-Resource-Allocation-and-Growth-Extended-Data
+- [Hoberg-Phillips Data Library (TNIC etc.)](https://finance-data-dictionary.pages.dev/#d/hp): Text-based industry classifications and firm-pair similarity from 10-K product descriptions, plus fluidity and other text measures. Source: https://hobergphillips.tuck.dartmouth.edu/
+- [Jay Ritter IPO data](https://finance-data-dictionary.pages.dev/#d/ritter): IPO counts, first-day returns, founding dates, underwriter rankings and international underpricing. Source: https://site.warrington.ufl.edu/ritter/ipo-data/
+- [Damodaran Online](https://finance-data-dictionary.pages.dev/#d/damodaran): Industry cost of capital, betas, multiples and margins by region; implied equity risk premium history; country risk premia. Source: https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html
+- [EDINET (Japan FSA electronic disclosure)](https://finance-data-dictionary.pages.dev/#d/edinet): Statutory filings of Japanese listed companies: Japan's EDGAR. Source: https://disclosure2.edinet-fsa.go.jp/
+- [DIME: Database on Ideology, Money in Politics, and Elections (Bonica)](https://finance-data-dictionary.pages.dev/#d/dime): Over 850 million itemised contributions by individuals and organisations to US local, state and federal races, 1979–2024, with ideology scores (CFscores) for every candidate and donor. In finance it measures the partisanship of CEOs, directors, fund managers and corporate PACs. Source: https://data.stanford.edu/dime
+- [Duke/Richmond Fed CFO Survey](https://finance-data-dictionary.pages.dev/#d/cfo): Quarterly survey of CFOs on optimism, investment, hiring, prices and expected returns. Source: https://www.richmondfed.org/research/national_economy/cfo_survey
+- [USPTO Open Data Portal (incl. former PatentsView data)](https://finance-data-dictionary.pages.dev/#d/patentsview): PatentsView bulk data moved into the USPTO Open Data Portal; since June 2026 a free USPTO.gov account with MFA is required. Source: https://data.uspto.gov
+- [Companies House free company data product](https://finance-data-dictionary.pages.dev/#d/companieshouse): Bulk download of basic information on all UK registered companies, including private firms. Source: https://download.companieshouse.gov.uk/en_output.html
+- [HKEXnews](https://finance-data-dictionary.pages.dev/#d/hkexnews): HKEX platform for listed company announcements and disclosure of interests. Source: https://www.hkexnews.hk/
+- [OPENDART (Korea FSS disclosure API)](https://finance-data-dictionary.pages.dev/#d/opendart): Official API for Korean company filings and financials. Source: https://opendart.fss.or.kr/
+- [World Bank Enterprise Surveys](https://finance-data-dictionary.pages.dev/#d/enterprise): Firm-level surveys in 150+ countries on finance, corruption, infrastructure and the business environment. Source: https://www.enterprisesurveys.org/en/enterprisesurveys
+- [GLEIF LEI Golden Copy](https://finance-data-dictionary.pages.dev/#d/gleif): Free full download of the global LEI registry, including parent relationships. Source: https://www.gleif.org/en/lei-data/gleif-golden-copy
+- [OpenFIGI identifier mapping](https://finance-data-dictionary.pages.dev/#d/openfigi): Free API mapping ISIN, CUSIP, SEDOL and tickers to FIGIs. Source: https://www.openfigi.com/
+- [SEC Form D data sets](https://finance-data-dictionary.pages.dev/#d/formd): Structured data from exempt private offering notices (Reg D). Source: https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets
+- [Census Business Formation Statistics (BFS)](https://finance-data-dictionary.pages.dev/#d/bfs): High-frequency new business applications from EIN filings. Source: https://www.census.gov/econ/bfs/index.html
+- [Census Quarterly Financial Report (QFR)](https://finance-data-dictionary.pages.dev/#d/qfr): Aggregate quarterly income statements and balance sheets of US corporations by industry and size. Source: https://www.census.gov/econ/qfr/index.html
+- [MIT Election Data and Science Lab](https://finance-data-dictionary.pages.dev/#d/medsl): US presidential, congressional, state and county election returns (hosted on Harvard Dataverse). Source: https://electionlab.mit.edu/data
+- [OpenSanctions](https://finance-data-dictionary.pages.dev/#d/opensanctions): Consolidated database of global sanctions lists, PEPs and crime-linked entities. Source: https://www.opensanctions.org/datasets/
+- [World Management Survey](https://finance-data-dictionary.pages.dev/#d/wms): First cross-country, cross-industry dataset on the quality of management practices (LSE CEP). Source: https://worldmanagementsurvey.org/data/
+- [County Business Patterns](https://finance-data-dictionary.pages.dev/#d/cbp): US establishments, employment and payroll by industry at county and ZIP level. Source: https://www.census.gov/programs-surveys/cbp.html
+- [FEC campaign finance data](https://finance-data-dictionary.pages.dev/#d/fec): Raw individual and PAC contributions and spending in US federal elections. Source: https://www.fec.gov/data/
+- [CourtListener (Free Law Project)](https://finance-data-dictionary.pages.dev/#d/courtlistener): Free US case law and federal dockets (incl. the RECAP PACER archive). Source: https://www.courtlistener.com/
+- [Open-source CEO Dismissal Database 1992–2023 (Gentry et al.)](https://finance-data-dictionary.pages.dev/#d/ceodismissal): Open database of CEO departures in S&P 1500 firms, hand-coded as forced or voluntary. Source: https://zenodo.org/records/17725939
+- [Violation Tracker (corporate penalties)](https://finance-data-dictionary.pages.dev/#d/violation): Database of corporate misconduct cases: banking, consumer protection, contracting, environment, wage and hour, safety, discrimination, price-fixing, bribery; federal agencies and DOJ; UK and global editions too. Source: https://violationtracker.goodjobsfirst.org/
+- [OpenSecrets campaign finance and lobbying data](https://finance-data-dictionary.pages.dev/#d/opensecrets): Bulk data on US federal political contributions and lobbying. Source: https://www.opensecrets.org/bulk-data
+
+### Institutions and market structure
+
+- [SEC Form 13F data sets](https://finance-data-dictionary.pages.dev/#d/sec13f): Structured quarterly institutional holdings extracted by the SEC from 13F filings. Source: https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets
+- [Koijen-Yogo demand system code and data](https://finance-data-dictionary.pages.dev/#d/koijenyogo): Authors' code and derived data for demand system asset pricing: estimate institutions' demand for stock characteristics from 13F holdings and run counterfactuals. Raw holdings and price data (Thomson 13F, CRSP, Compustat) must come from WRDS. Source: https://koijen.net/code-and-data.html
+- [Bushee institutional investor classification](https://finance-data-dictionary.pages.dev/#d/bushee): Classifies 13F institutions by trading behaviour (transient, quasi-indexer, dedicated; also investment style and tax sensitivity) and adds a corrected legal-type code. It complements, not replaces, the Thomson 13F type code: Thomson classifies by legal type (banks, insurers, investment companies and so on), Bushee by trading behaviour. You still need 13F holdings to use it. Source: https://accounting-faculty.wharton.upenn.edu/bushee/
+- [Matthew Ringgenberg data (short interest index etc.)](https://finance-data-dictionary.pages.dev/#d/ringgenberg): Aggregate short interest index and replication packages for index fund papers. Source: https://sites.google.com/site/ringgenberghomepage/data
+- [CFTC Commitments of Traders (COT)](https://finance-data-dictionary.pages.dev/#d/cot): Weekly futures and options positions by trader type. Source: https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm
+- [SEC Form ADV investment adviser data](https://finance-data-dictionary.pages.dev/#d/formadv): Form ADV filings of SEC-registered investment advisers and exempt reporting advisers (including hedge fund and private equity managers): size, clients, fees, private funds, disciplinary history and conflicts. Widely used in hedge fund and asset management research. Source: https://www.sec.gov/foia-services/frequently-requested-documents/form-adv-data
+- [FINRA data (short sales, ATS/OTC transparency)](https://finance-data-dictionary.pages.dev/#d/finra): Free daily short sale volume, semi-monthly short interest and weekly ATS (dark pool) volumes. Source: https://www.finra.org/finra-data
+- [ICI fund statistics](https://finance-data-dictionary.pages.dev/#d/ici): Weekly/monthly aggregate flows and assets for US mutual funds, ETFs and money market funds. Source: https://www.ici.org/statistics
+- [Japan Exchange Group (JPX) equity market statistics](https://finance-data-dictionary.pages.dev/#d/jpx): Official market statistics of the Tokyo Stock Exchange. Source: https://www.jpx.co.jp/english/markets/statistics-equities/index.html
+- [National Stock Exchange of India reports](https://finance-data-dictionary.pages.dev/#d/nse): Archive of NSE daily market reports. Source: https://www.nseindia.com/all-reports
+- [Korea Exchange data system (KRX Data)](https://finance-data-dictionary.pages.dev/#d/krx): KRX official market data platform. Source: https://data.krx.co.kr/
+- [OFR Hedge Fund Monitor](https://finance-data-dictionary.pages.dev/#d/ofrhf): Aggregated US hedge fund statistics from regulatory data such as SEC Form PF. Source: https://www.financialresearch.gov/hedge-fund-monitor/
+- [NY Fed primary dealer statistics](https://finance-data-dictionary.pages.dev/#d/primarydealer): Weekly positions, transactions and financing of primary dealers (FR 2004). Source: https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics
+- [SEC Form N-PORT data sets](https://finance-data-dictionary.pages.dev/#d/nport): Structured monthly portfolio holdings of registered funds (mutual funds, ETFs). Source: https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets
+- [SEC fails-to-deliver data](https://finance-data-dictionary.pages.dev/#d/ftd): Daily fails-to-deliver balances by security. Source: https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data
+- [ESMA databases and registers](https://finance-data-dictionary.pages.dev/#d/esma): Regulatory registers and data from the European Securities and Markets Authority. Source: https://www.esma.europa.eu/publications-and-data/databases-and-registers
+- [CFTC Weekly Swaps Report](https://finance-data-dictionary.pages.dev/#d/cftcswaps): Weekly aggregates of US swaps notional and volumes. Source: https://www.cftc.gov/MarketReports/SwapsReports/index.htm
+- [SIFMA statistics](https://finance-data-dictionary.pages.dev/#d/sifma): US securities industry statistics on bond and equity issuance, trading and outstanding. Source: https://www.sifma.org/research/statistics
+- [World Federation of Exchanges statistics (WFE)](https://finance-data-dictionary.pages.dev/#d/wfe): Market cap, turnover and listings of exchanges worldwide. Source: https://www.world-exchanges.org/our-work/statistics
+- [HKEX market statistics](https://finance-data-dictionary.pages.dev/#d/hkexstats): HKEX monthly market highlights and statistics reports. Source: https://www.hkex.com.hk/Market-Data/Statistics/Consolidated-Reports/HKEX-Monthly-Market-Highlights?sc_lang=en
+- [Hong Kong SFC statistics](https://finance-data-dictionary.pages.dev/#d/sfc): Statistics on Hong Kong's securities and futures industry and markets. Source: https://www.sfc.hk/en/Published-resources/Statistics
+- [SEC market structure metrics by security (MIDAS)](https://finance-data-dictionary.pages.dev/#d/midas): Daily market structure metrics per security and exchange, Jan 2012–Sep 2026, in quarterly files. Source: https://www.sec.gov/data-research/sec-markets-data/market-structure-data-security-exchange
+
+### Household finance and real estate
+
+- [Fed Survey of Consumer Finances (SCF)](https://finance-data-dictionary.pages.dev/#d/scf): Triennial survey of US household balance sheets, the standard microdata for household finance. Source: https://www.federalreserve.gov/econres/scfindex.htm
+- [Global Findex Database](https://finance-data-dictionary.pages.dev/#d/findex): World Bank survey of how adults save, borrow, pay and manage risk; latest edition 2025. Source: https://www.worldbank.org/en/publication/globalfindex
+- [NY Fed Survey of Consumer Expectations (SCE)](https://finance-data-dictionary.pages.dev/#d/sce): Monthly rotating panel on household expectations of inflation, income, house prices and credit, with public microdata. Source: https://www.newyorkfed.org/microeconomics/sce
+- [HMDA mortgage data](https://finance-data-dictionary.pages.dev/#d/hmda): Loan-level data on nearly all US mortgage applications, free. Source: https://ffiec.cfpb.gov/data-browser/
+- [Fed Financial Accounts (Z.1) and Distributional Financial Accounts](https://finance-data-dictionary.pages.dev/#d/z1): Flow of funds and balance sheets by sector; DFA splits households by wealth percentile. Source: https://www.federalreserve.gov/releases/z1/
+- [NY Fed Household Debt and Credit Report](https://finance-data-dictionary.pages.dev/#d/hhdc): Aggregate household debt statistics from the Equifax Consumer Credit Panel. Source: https://www.newyorkfed.org/microeconomics/hhdc
+- [Freddie Mac Single-Family Loan-Level Dataset (and Fannie Mae equivalent)](https://finance-data-dictionary.pages.dev/#d/freddie): Origination and monthly performance for GSE fixed-rate mortgages; free registration. Source: https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset
+- [Zillow Research housing data](https://finance-data-dictionary.pages.dev/#d/zillow): Home value (ZHVI) and rent (ZORI) indices plus inventory and sales by ZIP, county, city and metro. Source: https://www.zillow.com/research/data/
+- [FHFA House Price Index](https://finance-data-dictionary.pages.dev/#d/fhfa): Repeat-sales house price indices from GSE loans, at national to census-tract level. Source: https://www.fhfa.gov/data/hpi
+- [Opportunity Insights data](https://finance-data-dictionary.pages.dev/#d/oi): County, ZIP and school-level mobility, social capital and real-time economic tracker data. Source: https://opportunityinsights.org/data/
+- [IRS SOI individual income tax ZIP code data](https://finance-data-dictionary.pages.dev/#d/irssoi): Individual income tax returns aggregated by ZIP code. Source: https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi
+- [Fed G.19 consumer credit](https://finance-data-dictionary.pages.dev/#d/g19): Monthly US consumer credit outstanding (revolving and non-revolving). Source: https://www.federalreserve.gov/releases/g19/current/default.htm
+- [Fed Distributional Financial Accounts (DFA)](https://finance-data-dictionary.pages.dev/#d/dfa): Quarterly Z.1 household balance sheet split by income, wealth, age, race and more. Source: https://www.federalreserve.gov/releases/z1/dataviz/dfa/
+- [Fed Survey of Household Economics and Decisionmaking (SHED)](https://finance-data-dictionary.pages.dev/#d/shed): Annual survey of US adults' financial well-being and risks. Source: https://www.federalreserve.gov/consumerscommunities/shed.htm
+- [CFPB Consumer Complaint Database](https://finance-data-dictionary.pages.dev/#d/cfpb): Consumer complaints about US financial products and companies. Source: https://www.consumerfinance.gov/data-research/consumer-complaints/
+- [Fannie Mae Single-Family Loan Performance Data](https://finance-data-dictionary.pages.dev/#d/fanniemae): Origination and monthly performance of fixed-rate mortgages acquired by Fannie Mae. Source: https://capitalmarkets.fanniemae.com/credit-risk-transfer/fannie-mae-single-family-loan-performance-data
+- [Redfin housing market data center](https://finance-data-dictionary.pages.dev/#d/redfin): Free US housing market data from Redfin. Source: https://www.redfin.com/news/data-center/
+- [Dallas Fed International House Price Database](https://finance-data-dictionary.pages.dev/#d/dallashp): Comparable quarterly house prices, rents and income across countries. Source: https://www.dallasfed.org/research/international/houseprice
+- [HM Land Registry Price Paid Data](https://finance-data-dictionary.pages.dev/#d/landregistry): Every residential property sale in England and Wales. Source: https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads
+- [CMHC housing data](https://finance-data-dictionary.pages.dev/#d/cmhc): Canadian housing starts, rents, mortgages and housing finance data. Source: https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data-statistics-sources-datasets
+
+### Banks and intermediaries
+
+- [FFIEC National Information Center (NIC)](https://finance-data-dictionary.pages.dev/#d/npw): Structure, relationships and history of US banks and holding companies. Source: https://www.ffiec.gov/npw
+- [FFIEC Call Reports and FR Y-9C](https://finance-data-dictionary.pages.dev/#d/ffiec): Quarterly balance sheets and income statements for all US commercial banks and bank holding companies. Source: https://cdr.ffiec.gov/public/
+- [FDIC Summary of Deposits](https://finance-data-dictionary.pages.dev/#d/sod): Branch-level deposits and locations for all FDIC-insured institutions as of June 30 each year. Source: https://banks.data.fdic.gov/bankfind-suite/SOD
+- [FDIC failed bank list and BankFind](https://finance-data-dictionary.pages.dev/#d/fdicfail): Failed banks since 1934 with dates and acquirers, plus history and financials for all insured institutions. Source: https://www.fdic.gov/bank-failures/failed-bank-list
+- [OFR Short-term Funding Monitor](https://finance-data-dictionary.pages.dev/#d/ofrstfm): Data on US repo, money market funds, commercial paper and other short-term funding. Source: https://www.financialresearch.gov/short-term-funding-monitor/
+- [NCUA credit union call report data](https://finance-data-dictionary.pages.dev/#d/ncua): Quarterly financial statements of all federally insured US credit unions. Source: https://ncua.gov/analysis/credit-union-corporate-call-report-data/quarterly-data
+- [FDIC Quarterly Banking Profile](https://finance-data-dictionary.pages.dev/#d/fdicqbp): FDIC quarterly aggregate statistics on insured institutions. Source: https://www.fdic.gov/quarterly-banking-profile
+- [Fed H.8 assets and liabilities of commercial banks](https://finance-data-dictionary.pages.dev/#d/h8): Weekly estimates of aggregate US commercial bank balance sheets. Source: https://www.federalreserve.gov/releases/h8/
+- [EBA EU-wide transparency exercise](https://finance-data-dictionary.pages.dev/#d/eba): Bank-level capital, exposure and asset quality data for large EU banks. Source: https://www.eba.europa.eu/risk-and-data-analysis/risk-analysis/eu-wide-transparency-exercise
+- [Fed Senior Credit Officer Opinion Survey on Dealer Financing Terms (SCOOS)](https://finance-data-dictionary.pages.dev/#d/scoos): Quarterly survey of dealers on securities financing and OTC derivatives terms for clients. Source: https://www.federalreserve.gov/data/scoos.htm
+- [Fed stress test results](https://finance-data-dictionary.pages.dev/#d/stresstest): Scenarios and bank-level results of annual supervisory stress tests. Source: https://www.federalreserve.gov/supervisionreg/stress-tests-capital-planning.htm
+- [APRA statistics](https://finance-data-dictionary.pages.dev/#d/apra): Prudential statistics on Australian banks, insurers and superannuation. Source: https://www.apra.gov.au/statistics
+
+### Monetary policy and central banks
+
+- [Valerie Ramey data](https://finance-data-dictionary.pages.dev/#d/ramey): Macro shock and historical data with replication programs from Ramey's page. Source: https://econweb.ucsd.edu/~vramey/research.html
+- [Jarociński-Karadi ECB monetary policy and information shocks (updated)](https://finance-data-dictionary.pages.dev/#d/jkshocks): Splits high-frequency rate and stock surprises around ECB meetings into policy and central bank information shocks; kept up to date. Source: https://github.com/marekjarocinski/jkshocks_update_ecb
+- [NY Fed natural rate estimates (HLW r*)](https://finance-data-dictionary.pages.dev/#d/rstar): Natural rate of interest estimates from the Holston-Laubach-Williams model. Source: https://www.newyorkfed.org/research/policy/rstar
+- [Wu-Xia shadow federal funds rate](https://finance-data-dictionary.pages.dev/#d/wuxia): Shadow rate measuring US monetary policy stance at the zero lower bound. Source: https://www.atlantafed.org/research-and-data/data/wu-xia-shadow-federal-funds-rate
+- [Fed H.4.1 balance sheet](https://finance-data-dictionary.pages.dev/#d/h41): Weekly Federal Reserve balance sheet and factors affecting reserves. Source: https://www.federalreserve.gov/releases/h41/
+- [Bauer-Swanson monetary policy surprises (SF Fed)](https://finance-data-dictionary.pages.dev/#d/bswanson): High-frequency monetary policy shocks from rate futures around FOMC announcements and Chair speeches, orthogonalized to predictable news. Source: https://www.frbsf.org/research-and-insights/data-and-indicators/monetary-policy-surprises/
+- [Jarociński-Karadi monetary policy and information shocks](https://finance-data-dictionary.pages.dev/#d/jk): Splits FOMC/ECB surprises into pure policy shocks and central bank information shocks using co-movement of rates and stocks. Source: https://github.com/marekjarocinski/jkshocks_update_fed
+- [FOMC historical materials (statements, minutes, transcripts, Greenbook)](https://finance-data-dictionary.pages.dev/#d/fomc): All public FOMC texts and materials, the corpus for central bank communication research. Source: https://www.federalreserve.gov/monetarypolicy/fomc_historical.htm
+- [ECB Data Portal](https://finance-data-dictionary.pages.dev/#d/ecbdata): Euro area money, banking, markets and balance of payments statistics (formerly SDW). Source: https://data.ecb.europa.eu/
+- [Fed Senior Loan Officer Opinion Survey (SLOOS)](https://finance-data-dictionary.pages.dev/#d/sloos): Quarterly survey of banks on lending standards, terms and loan demand. Source: https://www.federalreserve.gov/data/sloos.htm
+- [HKMA data and statistics](https://finance-data-dictionary.pages.dev/#d/hkma): Hong Kong monetary, banking and market statistics. Source: https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/
+- [NY Fed reference rates](https://finance-data-dictionary.pages.dev/#d/nyfedrates): Official overnight reference rates published by the New York Fed. Source: https://www.newyorkfed.org/markets/reference-rates
+- [Cleveland Fed inflation expectations](https://finance-data-dictionary.pages.dev/#d/clevie): Model-based inflation expectations and real rates from Treasury yields, inflation data, swaps and surveys. Source: https://www.clevelandfed.org/indicators-and-data/inflation-expectations
+- [ECB Survey of Professional Forecasters (ECB SPF)](https://finance-data-dictionary.pages.dev/#d/ecbspf): Quarterly professional forecasts of euro area inflation, growth and unemployment, with individual responses and densities. Source: https://www.ecb.europa.eu/stats/ecb_surveys/survey_of_professional_forecasters/html/index.en.html
+
+### Climate and ESG
+
+- [Firm-level Climate Change Exposure (OSF fd6jq)](https://finance-data-dictionary.pages.dev/#d/ccexpo): Firm-level climate exposure, risk and sentiment from earnings calls, split into opportunity, physical and regulatory topics. Source: https://osf.io/fd6jq/
+- [EPA GHGRP and Toxics Release Inventory (TRI)](https://finance-data-dictionary.pages.dev/#d/ghgrp): Facility-level greenhouse gas and toxic chemical emissions in the US, public. Source: https://www.epa.gov/ghgreporting
+- [NOAA Storm Events Database](https://finance-data-dictionary.pages.dev/#d/noaa): County-level records of extreme weather events, casualties and property damage. Source: https://www.ncei.noaa.gov/access/storm-events-database/
+- [EM-DAT international disaster database](https://finance-data-dictionary.pages.dev/#d/emdat): Global disaster event database maintained by CRED (UCLouvain). Source: https://www.emdat.be/
+- [ND-GAIN Country Index](https://finance-data-dictionary.pages.dev/#d/ndgain): Notre Dame index of climate vulnerability and adaptation readiness. Source: https://gain.nd.edu/our-work/country-index/
+- [Global Carbon Budget (Global Carbon Project)](https://finance-data-dictionary.pages.dev/#d/gcp): Annual global and national CO2 emissions and sinks. Source: https://www.globalcarbonproject.org/carbonbudget/
+- [Climate Watch (WRI)](https://finance-data-dictionary.pages.dev/#d/climatewatch): Country GHG emissions and climate commitments. Source: https://www.climatewatchdata.org/
+- [OpenFEMA data sets](https://finance-data-dictionary.pages.dev/#d/openfema): Open data from the US Federal Emergency Management Agency. Source: https://www.fema.gov/about/openfema/data-sets
+- [CEADs Carbon Emission Accounts and Datasets](https://finance-data-dictionary.pages.dev/#d/ceads): Chinese national, provincial and city carbon inventories and input-output tables. Source: https://www.ceads.net/
+- [US Energy Information Administration Open Data (EIA)](https://finance-data-dictionary.pages.dev/#d/eia): API for US energy production, consumption, prices and emissions. Source: https://www.eia.gov/opendata/
+- [EPA Toxics Release Inventory (TRI)](https://finance-data-dictionary.pages.dev/#d/tri): Plant-level US toxic chemical releases and waste management. Source: https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present
+- [Science Based Targets initiative (SBTi) target data](https://finance-data-dictionary.pages.dev/#d/sbti): Public list of companies' science-based targets and net-zero commitments. Source: https://sciencebasedtargets.org/target-dashboard
+- [ICAP allowance price explorer](https://finance-data-dictionary.pages.dev/#d/icap): Allowance prices in the world's main emissions trading systems. Source: https://icapcarbonaction.com/en/ets-prices
+- [World Bank Carbon Pricing Dashboard](https://finance-data-dictionary.pages.dev/#d/carbonpricing): Coverage, prices and revenues of carbon taxes and ETSs worldwide. Source: https://carbonpricingdashboard.worldbank.org/
+- [NGFS Scenarios Portal](https://finance-data-dictionary.pages.dev/#d/ngfs): Climate transition and physical risk scenarios from the Network for Greening the Financial System. Source: https://www.ngfs.net/ngfs-scenarios-portal/
+
+### Macro and international finance
+
+- [Robert Shiller online data](https://finance-data-dictionary.pages.dev/#d/shiller): Long-run US stock prices, dividends, earnings, CPI, interest rates and CAPE. Source: http://www.econ.yale.edu/~shiller/data.htm
+- [Jordà-Schularick-Taylor Macrohistory Database](https://finance-data-dictionary.pages.dev/#d/jst): 50+ macro-financial variables for 18 advanced economies since 1870. Source: https://www.macrohistory.net/database/
+- [IMF data (IFS, BOP, DOTS, COFER)](https://finance-data-dictionary.pages.dev/#d/imf): All IMF statistics are free: international financial statistics, balance of payments, trade, reserve composition. Source: https://data.imf.org/en
+- [World Bank World Development Indicators (WDI)](https://finance-data-dictionary.pages.dev/#d/wdi): The World Bank's flagship cross-country database: ~1,400 indicators for 200+ economies. Source: https://databank.worldbank.org/source/world-development-indicators
+- [World Inequality Database (WID)](https://finance-data-dictionary.pages.dev/#d/wid): Long-run income and wealth distribution series by country. Source: https://wid.world/data/
+- [Maddison Historical Statistics](https://finance-data-dictionary.pages.dev/#d/maddison): Very long-run GDP per capita and population from Groningen. Source: https://www.rug.nl/ggdc/historicaldevelopment/maddison/
+- [Treasury International Capital (TIC) System](https://finance-data-dictionary.pages.dev/#d/tic): Official data on cross-border securities transactions and holdings between the US and abroad. Source: https://home.treasury.gov/data/treasury-international-capital-tic-system
+- [FRED-MD / FRED-QD](https://finance-data-dictionary.pages.dev/#d/fredmd): McCracken-Ng monthly (~130 series) and quarterly (~250 series) macro panels with monthly vintages. Source: https://www.stlouisfed.org/research/economists/mccracken/fred-databases
+- [NY Fed Global Supply Chain Pressure Index (GSCPI)](https://finance-data-dictionary.pages.dev/#d/gscpi): Monthly global supply chain pressure index built from 27 variables incl. freight costs and PMI delivery times. Source: https://www.newyorkfed.org/research/policy/gscpi
+- [Reinhart-Rogoff financial crisis data](https://finance-data-dictionary.pages.dev/#d/rr): Dates of banking, currency, inflation and sovereign debt crises, and long public debt series. Source: https://carmenreinhart.com/data/
+- [Penn World Table](https://finance-data-dictionary.pages.dev/#d/pwt): Cross-country comparable real output, capital, TFP and price levels. Source: https://www.rug.nl/ggdc/productivity/pwt/
+- [Global Macro Database](https://finance-data-dictionary.pages.dev/#d/gmd): Open long-run macro database combining 100+ sources for 240+ economies. Source: https://www.globalmacrodata.com/
+- [Lane-Milesi-Ferretti External Wealth of Nations](https://finance-data-dictionary.pages.dev/#d/ewn): Long-run estimates of countries' external assets and liabilities by type. Source: https://www.brookings.edu/articles/the-external-wealth-of-nations-database/
+- [Chinn-Ito capital account openness index (KAOPEN)](https://finance-data-dictionary.pages.dev/#d/kaopen): De jure capital account openness from the IMF AREAER. Source: https://web.pdx.edu/~ito/Chinn-Ito_website.htm
+- [Ilzetzki-Reinhart-Rogoff exchange rate regimes](https://finance-data-dictionary.pages.dev/#d/irr): De facto exchange rate regime classification and anchor currencies. Source: https://carmenreinhart.com/exchange-rate/
+- [Martin Lettau data (cay)](https://finance-data-dictionary.pages.dev/#d/lettau): The consumption-wealth ratio cay and its updates. Source: https://sites.google.com/view/martinlettau/data
+- [Bank of England research datasets](https://finance-data-dictionary.pages.dev/#d/boeresearch): Topic datasets assembled by BoE researchers, including the famous millennium of UK macro data. Source: https://www.bankofengland.co.uk/statistics/research-datasets
+- [Worldwide Governance Indicators (WGI)](https://finance-data-dictionary.pages.dev/#d/wgi): Country governance quality on six dimensions. Source: https://www.worldbank.org/en/publication/worldwide-governance-indicators
+- [UN Comtrade](https://finance-data-dictionary.pages.dev/#d/comtrade): Official country-to-country trade by commodity. Source: https://comtradeplus.un.org/
+- [UNCTADstat Data Hub](https://finance-data-dictionary.pages.dev/#d/unctad): UNCTAD statistics on trade, investment and development. Source: https://unctadstat.unctad.org/
+- [Our World in Data](https://finance-data-dictionary.pages.dev/#d/owid): Cross-country data and charts from an Oxford-based team; everything downloadable. Source: https://ourworldindata.org/
+- [V-Dem dataset](https://finance-data-dictionary.pages.dev/#d/vdem): One of the most detailed datasets on political institutions worldwide. Source: https://v-dem.net/data/the-v-dem-dataset/
+- [Kansas City Fed Labor Market Conditions Indicators (LMCI)](https://finance-data-dictionary.pages.dev/#d/kclmci): Two indicators distilled from 24 labour market variables. Source: https://www.kansascityfed.org/data-and-trends/labor-market-conditions-indicators/
+- [MeasuringWorth](https://finance-data-dictionary.pages.dev/#d/measuringworth): Long-run GDP, prices, wages, interest rates and stock indices for the US, UK and others. Source: https://www.measuringworth.com/
+
+### China
+
+- [CNINFO (official A-share disclosure platform)](https://finance-data-dictionary.pages.dev/#d/cninfo): Full texts of all A-share listed company announcements. Source: https://www.cninfo.com.cn/
+- [AKShare open-source financial data API](https://finance-data-dictionary.pages.dev/#d/akshare): Open-source Python library with about 1,000 interfaces for stocks, futures, options, funds, bonds, FX and macro, returning DataFrames with Chinese column names. Source: https://akshare.akfamily.xyz/
+- [PBoC and National Bureau of Statistics data](https://finance-data-dictionary.pages.dev/#d/pboc): Official Chinese macro, price, regional and monetary statistics. Source: https://data.stats.gov.cn/
+- [ChinaBond yield curves](https://finance-data-dictionary.pages.dev/#d/chinabond): Public yield curves for Chinese government, policy bank, corporate and LGFV bonds. Source: https://yield.chinabond.com.cn/
+- [Chang-Chen-Waggoner-Zha China macro data (Atlanta Fed)](https://finance-data-dictionary.pages.dev/#d/atlchina): Quarterly Chinese macro series rebuilt to standard definitions and kept up to date. Source: https://www.atlantafed.org/research-and-data/data/china-macroeconomy
+- [SSE and SZSE statistics](https://finance-data-dictionary.pages.dev/#d/sse): Exchange statistics on trading, margin financing and indices. Source: https://www.sse.com.cn/market/stockdata/statistic/
+- [Huang-Luk China Economic Policy Uncertainty](https://finance-data-dictionary.pages.dev/#d/cepu_hl): China EPU and category indices from 10 mainland newspapers. Source: https://economicpolicyuncertaintyinchina.weebly.com/
+- [China Household Finance Survey (CHFS)](https://finance-data-dictionary.pages.dev/#d/chfs): National household finance microdata from SWUFE; free for academics on application. Source: https://chfs.swufe.edu.cn/
+- [China Family Panel Studies (CFPS)](https://finance-data-dictionary.pages.dev/#d/cfps): Peking University national panel: 25 provinces, target 16,000 households, at individual, household and community levels. Source: https://www.isss.pku.edu.cn/cfps/
+- [Peking University Digital Financial Inclusion Index](https://finance-data-dictionary.pages.dev/#d/pkudfiic): Province, city and county index compiled by PKU's Institute of Digital Finance with Ant Group. Source: https://idf.pku.edu.cn/
+- [China Health and Retirement Longitudinal Study (CHARLS)](https://finance-data-dictionary.pages.dev/#d/charls): National panel of Chinese adults aged 45+, run by PKU's National School of Development. Source: https://charls.pku.edu.cn/
+- [Chinese General Social Survey (CGSS)](https://finance-data-dictionary.pages.dev/#d/cgss): National repeated cross-section survey run by Renmin University. Source: http://cgss.ruc.edu.cn/
+- [BaoStock](https://finance-data-dictionary.pages.dev/#d/baostock): Free, no-registration Python API for historical A-share data. Source: https://www.baostock.com/
+- [Shenzhen Stock Exchange market data](https://finance-data-dictionary.pages.dev/#d/szse): Official SZSE market statistics. Source: https://www.szse.cn/market/index.html
+- [ChinaMoney (CFETS)](https://finance-data-dictionary.pages.dev/#d/chinamoney): Official site of the China Foreign Exchange Trade System. Source: https://www.chinamoney.com.cn/english/
+- [SAFE statistics (China)](https://finance-data-dictionary.pages.dev/#d/safe): Official Chinese balance of payments, reserves, external debt and bank FX settlement. Source: https://www.safe.gov.cn/safe/tjsj1/index.html
+- [PBoC Survey and Statistics Department](https://finance-data-dictionary.pages.dev/#d/pbcstats): Official financial statistics releases of the People's Bank of China. Source: https://www.pbc.gov.cn/diaochatongjisi/116219/index.html
+- [Asset Management Association of China (AMAC)](https://finance-data-dictionary.pages.dev/#d/amac): Registration and statistics for China's mutual and private fund industry. Source: https://www.amac.org.cn/
+
+### Official data platforms
+
+- [FRED / ALFRED (St. Louis Fed)](https://finance-data-dictionary.pages.dev/#d/fred): 800k+ macro and financial time series; ALFRED keeps real-time vintages. Source: https://fred.stlouisfed.org/
+- [SEC EDGAR and DERA datasets](https://finance-data-dictionary.pages.dev/#d/edgar): Full filing texts plus structured XBRL financials, 13F holdings, insider transactions and fails-to-deliver. Source: https://www.sec.gov/data-research
+- [BIS statistics](https://finance-data-dictionary.pages.dev/#d/bis): Cross-border banking, credit gaps, property prices, exchange rates and policy rates. Source: https://data.bis.org/
+- [US Bureau of Economic Analysis (BEA)](https://finance-data-dictionary.pages.dev/#d/bea): US national, industry and regional accounts. Source: https://www.bea.gov/data
+- [US Bureau of Labor Statistics (BLS)](https://finance-data-dictionary.pages.dev/#d/bls): Data on jobs, prices, wages and productivity. Source: https://www.bls.gov/data/
+- [Philadelphia Fed SPF, Livingston and real-time data](https://finance-data-dictionary.pages.dev/#d/phil): Professional forecaster surveys, real-time macro data and the ADS business conditions index. Source: https://www.philadelphiafed.org/surveys-and-data
+- [University of Michigan Surveys of Consumers](https://finance-data-dictionary.pages.dev/#d/umich): Consumer sentiment, inflation expectations and respondent-level microdata. Source: https://data.sca.isr.umich.edu/
+- [Bank of Japan Time-Series Data Search](https://finance-data-dictionary.pages.dev/#d/boj): Official BOJ statistics database; search by topic and download series. Source: https://www.stat-search.boj.or.jp/index_en.html
+- [Bank of England Database](https://finance-data-dictionary.pages.dev/#d/boe): BoE time series on rates, money, credit and exchange rates. Source: https://www.bankofengland.co.uk/boeapps/database/
+- [World Bank FinData (successor to GFDD)](https://finance-data-dictionary.pages.dev/#d/gfdd): New World Bank financial development dataset: 218 economies, 67 indicators, updated yearly. Source: https://data.worldbank.org/collections/findata
+- [e-Stat: Portal Site of Official Statistics of Japan](https://finance-data-dictionary.pages.dev/#d/estat): Single gateway to Japanese government statistics, with an API. Source: https://www.e-stat.go.jp/en
+- [UK Office for National Statistics (ONS)](https://finance-data-dictionary.pages.dev/#d/ons): Official UK economic and social statistics. Source: https://www.ons.gov.uk/
+- [Eurostat database](https://finance-data-dictionary.pages.dev/#d/eurostat): Official EU statistics for member states and regions. Source: https://ec.europa.eu/eurostat/data/database
+- [Deutsche Bundesbank time series databases](https://finance-data-dictionary.pages.dev/#d/bundesbank): German central bank series on rates, banking, capital markets and macro. Source: https://www.bundesbank.de/en/statistics/time-series-databases/time-series-databases-759784
+- [Banque de France Webstat](https://finance-data-dictionary.pages.dev/#d/bdf): Statistics portal of the French central bank. Source: https://webstat.banque-france.fr/en/
+- [Reserve Bank of India DBIE](https://finance-data-dictionary.pages.dev/#d/rbi): RBI's official database on the Indian economy. Source: https://data.rbi.org.in/
+- [Bank of Canada Valet API](https://finance-data-dictionary.pages.dev/#d/bocvalet): Open data API of the Bank of Canada. Source: https://www.bankofcanada.ca/valet/docs
+- [Bank of Korea ECOS](https://finance-data-dictionary.pages.dev/#d/ecos): BOK's official statistics database with an English interface and Open API. Source: https://ecos.bok.or.kr/
+- [Reserve Bank of Australia statistical tables](https://finance-data-dictionary.pages.dev/#d/rba): Official RBA statistics. Source: https://www.rba.gov.au/statistics/tables/
+- [Swiss National Bank data portal](https://finance-data-dictionary.pages.dev/#d/snb): Official SNB statistics. Source: https://data.snb.ch/en
+- [Banco Central do Brasil SGS](https://finance-data-dictionary.pages.dev/#d/bcb): Tens of thousands of Brazilian macro-financial series. Source: https://www3.bcb.gov.br/sgspub/
+- [OECD Data Explorer](https://finance-data-dictionary.pages.dev/#d/oecd): New gateway to all OECD statistics. Source: https://data-explorer.oecd.org/
+- [US Treasury Fiscal Data](https://finance-data-dictionary.pages.dev/#d/fiscaldata): Single portal and API for federal fiscal data. Source: https://fiscaldata.treasury.gov/
+- [Japan Cabinet Office ESRI statistics](https://finance-data-dictionary.pages.dev/#d/esri): Japan's national accounts, business cycle indices and consumer confidence. Source: https://www.esri.cao.go.jp/en/stat/menu.html
+- [India Ministry of Statistics (MoSPI)](https://finance-data-dictionary.pages.dev/#d/mospi): India's official statistics agency. Source: https://www.mospi.gov.in/
+- [Hong Kong Census and Statistics Department](https://finance-data-dictionary.pages.dev/#d/censtatd): Official Hong Kong statistics. Source: https://www.censtatd.gov.hk/en/
+- [Korean Statistical Information Service (KOSIS)](https://finance-data-dictionary.pages.dev/#d/kosis): Korea's national statistics portal. Source: https://kosis.kr/eng/
+- [Australian Bureau of Statistics (ABS)](https://finance-data-dictionary.pages.dev/#d/abs): Official Australian statistics. Source: https://www.abs.gov.au/
+
+### Artificial intelligence
+
+- [AI Occupational Exposure (AIOE, Felten-Raj-Seamans)](https://finance-data-dictionary.pages.dev/#d/aioe): Exposure of occupations, industries and regions to advances in AI capabilities. Source: https://github.com/AIOE-Data/AIOE
+- [GPTs are GPTs exposure data](https://finance-data-dictionary.pages.dev/#d/gptsgpts): Task- and occupation-level LLM exposure from Eloundou, Manning, Mishkin and Rock. Source: https://github.com/openai/GPTs-are-GPTs
+- [Anthropic Economic Index data](https://finance-data-dictionary.pages.dev/#d/anthropic_ei): Privacy-preserving statistics of Claude usage across O*NET tasks and occupations, released several times. Source: https://huggingface.co/datasets/Anthropic/EconomicIndex
+- [Financial PhraseBank](https://finance-data-dictionary.pages.dev/#d/phrasebank): Human-labelled sentiment of financial news sentences; the standard financial NLP benchmark. Source: https://huggingface.co/datasets/takala/financial_phrasebank
+- [USPTO Artificial Intelligence Patent Dataset (AIPD)](https://finance-data-dictionary.pages.dev/#d/aipd): AI-related US patents and applications identified by machine learning, tagged by AI technology. Source: https://www.uspto.gov/ip-policy/economic-research/research-datasets/artificial-intelligence-patent-dataset
+- [Trillion Dollar Words: FOMC hawkish-dovish dataset](https://finance-data-dictionary.pages.dev/#d/fomccomm): Human hawkish/dovish/neutral labels on sentences from FOMC statements, minutes and speeches. Source: https://huggingface.co/datasets/gtfintechlab/fomc_communication
+- [ConvFinQA conversational financial QA](https://finance-data-dictionary.pages.dev/#d/convfinqa): Multi-turn numerical reasoning over earnings reports, built on FinQA. Source: https://github.com/czyssrs/ConvFinQA
+- [TAT-QA tabular and textual QA](https://finance-data-dictionary.pages.dev/#d/tatqa): 16,552 questions over 2,757 hybrid table-text contexts from real financial reports. Source: https://github.com/NExTplusplus/TAT-QA
+- [FinanceBench](https://finance-data-dictionary.pages.dev/#d/financebench): Open-sample benchmark of open-book financial QA over public filings (10-K, 10-Q, 8-K, earnings calls). Source: https://github.com/patronus-ai/financebench
+- [Twitter financial news sentiment](https://finance-data-dictionary.pages.dev/#d/twitterfin): Bullish/bearish/neutral labels on finance-related English tweets. Source: https://huggingface.co/datasets/zeroshot/twitter-financial-news-sentiment
+- [FNSPID financial news and stock price dataset](https://finance-data-dictionary.pages.dev/#d/fnspid): Large-scale dataset aligning financial news with S&P 500 stock prices. Source: https://huggingface.co/datasets/Zihan1004/FNSPID
+- [FinGPT open-source financial LLMs](https://finance-data-dictionary.pages.dev/#d/fingpt): Open-source financial LLM framework, fine-tuning data and model weights (Hugging Face). Source: https://github.com/AI4Finance-Foundation/FinGPT
+- [PIXIU / FinBen financial LLM evaluation](https://finance-data-dictionary.pages.dev/#d/pixiu): Open financial LLM, instruction data and multi-task benchmark. Source: https://github.com/The-FinAI/PIXIU
+- [Epoch AI data](https://finance-data-dictionary.pages.dev/#d/epoch): Training compute, parameters, data and cost of notable AI models. Source: https://epoch.ai/data
+- [FinQA financial numerical reasoning](https://finance-data-dictionary.pages.dev/#d/finqa): Question answering with reasoning programs over S&P 500 earnings reports. Source: https://github.com/czyssrs/FinQA
+- [OECD.AI Policy Observatory data](https://finance-data-dictionary.pages.dev/#d/oecdai): Cross-country indicators on AI R&D, investment, talent, patents and policy. Source: https://oecd.ai/en/data
+- [Stanford AI Index](https://finance-data-dictionary.pages.dev/#d/aiindex): Stanford HAI's annual AI Index with public underlying data. Source: https://hai.stanford.edu/ai-index
+- [ChronoBERT / ChronoGPT (chronologically consistent LLMs)](https://finance-data-dictionary.pages.dev/#d/manelalab): Language models trained with time cut-offs, avoiding look-ahead bias in return prediction. Source: https://huggingface.co/manelalab
+
+
+## Optional
+
+- [Research reports, 2022-2026](https://finance-data-dictionary.pages.dev/#reports): 212 free reports from central banks, international organisations, regulators and research institutes; full list in reports.json and llms-full.txt.
+- [Factor comparison](https://finance-data-dictionary.pages.dev/#factors), [Starter paths](https://finance-data-dictionary.pages.dev/#starter), [Pitfalls](https://finance-data-dictionary.pages.dev/#pit), [Free alternatives to paid databases](https://finance-data-dictionary.pages.dev/#freealt), [Variable lookup](https://finance-data-dictionary.pages.dev/#vars), [Replication packages by journal](https://finance-data-dictionary.pages.dev/#journals)

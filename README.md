@@ -9,6 +9,14 @@ Every entry is opened and checked by hand and lists concrete files, variables an
 - `functions/api/` — Cloudflare Pages Functions backend for comments, link reports and community submissions (stored in Cloudflare D1).
 - `scripts/` — the Python scripts used to build `data.json` and `reports.json`.
 
+## For AI tools and scripts
+- `/llms.txt`: site summary, field guide and a link to every entry ([llms.txt convention](https://llmstxt.org/)).
+- `/llms-full.txt`: every dataset and report entry in English plain text.
+- `/data.json`, `/reports.json`: the bilingual catalogues. Open CORS, no key.
+- Single entry: `https://finance-data-dictionary.pages.dev/#d/<id>`.
+
+After changing `data.json` or `reports.json`, run `python3 scripts/build_llms.py` to rebuild both text files.
+
 ## Hosting (Cloudflare Pages)
 - Build command: none. Build output directory: `public`.
 - Bindings: D1 database bound as `DB`. Tables are created automatically.
