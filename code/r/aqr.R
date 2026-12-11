@@ -13,7 +13,7 @@ load_aqr <- function(file = "Quality-Minus-Junk-Factors-Monthly.xlsx", sheet = "
   tmp <- tempfile(fileext = ".xlsx")
   download.file(paste0("https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/", file),
                 tmp, mode = "wb", quiet = TRUE)
-  raw <- as.data.frame(readxl::read_excel(tmp, sheet = sheet, col_names = FALSE, col_types = "text"))
+  raw <- as.data.frame(suppressMessages(readxl::read_excel(tmp, sheet = sheet, col_names = FALSE, col_types = "text")))
   hdr <- which(toupper(trimws(raw[[1]])) == "DATE")[1]
   df <- raw[(hdr + 1):nrow(raw), ]
   names(df) <- trimws(as.character(raw[hdr, ]))

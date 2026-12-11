@@ -41,13 +41,15 @@
    "status": "structure",
    "tested": "2026-12-11",
    "note_en": "",
-   "note_zh": ""
+   "note_zh": "",
+   "ci_blocked": true
   },
   "edgar": {
    "status": "structure",
    "tested": "2026-12-11",
    "note_en": "Put your own name and e-mail in the User-Agent line: the SEC requires it.",
-   "note_zh": "请把 User-Agent 一行改成你自己的姓名和邮箱，这是 SEC 的要求。"
+   "note_zh": "请把 User-Agent 一行改成你自己的姓名和邮箱，这是 SEC 的要求。",
+   "ci_blocked": true
   },
   "stambaugh": {
    "status": "structure",

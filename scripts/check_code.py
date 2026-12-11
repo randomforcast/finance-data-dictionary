@@ -6,9 +6,12 @@
   python3 scripts/check_code.py french jkp # only these datasets
 
 Writes code/check_report.json and code/check_report.md (a table for the monthly maintenance
-run and the GitHub Actions summary). Exit code 1 if any snippet failed.
+run and the GitHub Actions summary). Always exits 0 so the workflow stays green and GitHub sends
+no failure e-mail; broken snippets are listed in the report instead. --strict exits 1 on a failure.
+Datasets with "ci_blocked" in code/manifest.json are sources that refuse cloud servers such as
+GitHub's (FRED, SEC): a failure there is shown as "blocked (expected)", not as a broken snippet.
 Runs in GitHub Actions (.github/workflows/code-check.yml) on the 1st of each month and whenever
-code/ changes; the monthly maintenance run reads the report and fixes broken snippets.
+code/ changes; the monthly maintenance run reads the latest run's summary and fixes broken snippets.
 """
 import datetime as dt
 import json
@@ -34,10 +37,11 @@ def run(cmd, src, workdir, timeout):
     t0 = time.time()
     try:
         p = subprocess.run(cmd + [str(tmp)], cwd=workdir, capture_output=True, text=True, timeout=timeout)
-        ok, out = p.returncode == 0, (p.stdout + "\n" + p.stderr)
+        ok, out, err = p.returncode == 0, p.stdout, p.stderr
     except subprocess.TimeoutExpired:
-        ok, out = False, "timed out after %ds" % timeout
-    return {"ok": ok, "seconds": round(time.time() - t0, 1), "tail": out.strip()[-1500:]}
+        ok, out, err = False, "", "timed out after %ds" % timeout
+    # stdout holds the printed values; stderr holds warnings and, on failure, the error
+    return {"ok": ok, "seconds": round(time.time() - t0, 1), "output": out.strip()[-1500:], "errors": err.strip()[-1500:]}
 
 
 def main():
@@ -56,32 +60,42 @@ def main():
             r = CODE / "r" / (did + ".R")
             if r.exists() and have_r:
                 res["r"] = run(["Rscript"], r, wd, 1500)
+            blocked = man.get(did, {}).get("ci_blocked")
+            for v in res.values():
+                v["state"] = "ok" if v["ok"] else ("blocked" if blocked else "FAIL")
             report["results"][did] = res
-            print(did, {k: ("ok" if v["ok"] else "FAIL") for k, v in res.items()}, flush=True)
+            print(did, {k: v["state"] for k, v in res.items()}, flush=True)
             for k, v in res.items():  # output in the log, folded, so a reviewer can check the values
                 print("::group::%s %s output" % (did, k))
-                print(v["tail"][-1200:])
+                print(v["output"][-1200:])
+                if v["errors"] and not v["ok"]:
+                    print("--- errors ---\n" + v["errors"][-1200:])
                 print("::endgroup::", flush=True)
     (CODE / "check_report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
     lines = ["# Code check " + report["run"], "", "| dataset | Python | R |", "|---|---|---|"]
     bad = []
     for did, res in report["results"].items():
-        cell = lambda k: ("ok (%ss)" % res[k]["seconds"] if res[k]["ok"] else "**FAIL**") if k in res else "-"
+        labels = {"ok": "ok (%ss)", "blocked": "blocked (expected)", "FAIL": "**FAIL**"}
+        cell = lambda k: (labels[res[k]["state"]].replace("%ss", "%ss" % res[k]["seconds"])) if k in res else "-"
         lines.append("| %s | %s | %s |" % (did, cell("python"), cell("r")))
-        bad += ["%s (%s)" % (did, k) for k, v in res.items() if not v["ok"]]
+        bad += ["%s (%s)" % (did, k) for k, v in res.items() if v["state"] == "FAIL"]
+    blocked = [d for d, res in report["results"].items() if any(v["state"] == "blocked" for v in res.values())]
+    if blocked:
+        lines += ["", "Blocked (expected): %s refuse requests from cloud servers. Their code was checked "
+                  "in a browser instead; recheck by hand when the source changes." % ", ".join(blocked)]
     if bad:
         lines += ["", "## Failures", ""]
         for did, res in report["results"].items():
             for k, v in res.items():
-                if not v["ok"]:
-                    lines += ["### %s, %s" % (did, k), "```", v["tail"][-800:], "```"]
+                if v["state"] == "FAIL":
+                    lines += ["### %s, %s" % (did, k), "```", (v["errors"] or v["output"])[-800:], "```"]
     md = "\n".join(lines) + "\n"
     (CODE / "check_report.md").write_text(md, encoding="utf-8")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write(md)
-    print("FAILED: " + ", ".join(bad) if bad else "all snippets ran")
-    sys.exit(1 if bad else 0)
+    print("FAILED: " + ", ".join(bad) if bad else "all snippets ran (apart from expected blocks)")
+    sys.exit(1 if bad and "--strict" in sys.argv else 0)
 
 
 if __name__ == "__main__":

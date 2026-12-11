@@ -15,7 +15,7 @@ if (length(link) == 0) stop("ie_data.xls link not found; the page layout changed
 xls <- tempfile(fileext = ".xls")
 download.file(paste0("https:", sub("^https:", "", link)), xls, mode = "wb", quiet = TRUE)
 
-raw <- as.data.frame(readxl::read_excel(xls, sheet = "Data", col_names = FALSE, col_types = "text"))
+raw <- as.data.frame(suppressMessages(readxl::read_excel(xls, sheet = "Data", col_names = FALSE, col_types = "text")))
 hdr <- which(trimws(raw[[1]]) == "Date")[1]
 sh <- raw[(hdr + 1):nrow(raw), ]
 names(sh) <- make.unique(ifelse(is.na(raw[hdr, ]), "blank", gsub("\\s+", " ", trimws(as.character(raw[hdr, ])))))

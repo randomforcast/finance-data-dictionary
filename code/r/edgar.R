@@ -5,12 +5,13 @@
 #          company_tickers.json -> CIK, ticker, company name.
 # Keys   : CIK. Ticker is the CURRENT ticker only; use a CIK-gvkey link to merge with Compustat.
 # Terms  : public. The SEC requires a User-Agent with your name and e-mail and < 10 requests/second.
-# Needs  : install.packages(c("curl", "jsonlite"))
+# Needs  : install.packages("jsonlite")
 
 ua <- "Your Name your.email@university.edu"   # <- required by the SEC: put yours
 sec_json <- function(url) {
-  h <- curl::new_handle(useragent = ua)
-  jsonlite::fromJSON(rawToChar(curl::curl_fetch_memory(url, handle = h)$content))
+  f <- tempfile(fileext = ".json")
+  download.file(url, f, quiet = TRUE, headers = c("User-Agent" = ua))  # headers= needs R >= 4.0
+  jsonlite::fromJSON(f)
 }
 
 frame <- sec_json("https://data.sec.gov/api/xbrl/frames/us-gaap/Assets/USD/CY2024Q4I.json")

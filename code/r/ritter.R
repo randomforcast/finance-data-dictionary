@@ -14,15 +14,16 @@ ritter_get <- function(name) {
   tmp
 }
 
-ipo <- as.data.frame(readxl::read_excel(ritter_get("IPO-age.xlsx"), col_types = "text", na = "."))
+ipo <- as.data.frame(suppressMessages(readxl::read_excel(ritter_get("IPO-age.xlsx"), col_types = "text", na = ".")))
 ipo <- ipo[, !grepl("^(\\.\\.\\.|Citation)", names(ipo))]
 ipo$offer_date <- as.Date(ipo$`offer date`, "%Y%m%d")
-ipo$CUSIP <- ifelse(grepl("^[0-9]{1,7}$", ipo$CUSIP), formatC(as.numeric(ipo$CUSIP), width = 8, flag = "0", format = "d"), ipo$CUSIP)
+short <- grepl("^[0-9]{1,7}$", ipo$CUSIP)                 # Excel dropped the leading zeros
+ipo$CUSIP[short] <- formatC(as.integer(ipo$CUSIP[short]), width = 8, flag = "0")
 ipo$permno <- suppressWarnings(as.integer(ipo$`CRSP Perm`))
 tail(ipo[, c("offer_date", "IPO name", "Ticker", "CUSIP", "VC", "permno", "Founding")], 3)
 
-m <- as.data.frame(readxl::read_excel(ritter_get("IPOALL.xlsx"), col_names = FALSE, range = readxl::cell_cols("A:F"),
-                                      col_types = "text"))
+m <- as.data.frame(suppressMessages(readxl::read_excel(ritter_get("IPOALL.xlsx"), col_names = FALSE, range = readxl::cell_cols("A:F"),
+                                      col_types = "text")))
 names(m) <- c("month", "yy", "first_day_ret", "n_gross", "n_net", "pct_above_mid")
 num <- function(x) suppressWarnings(as.numeric(x))
 m <- m[!is.na(num(m$month)) & num(m$month) %in% 1:12 & !is.na(num(m$yy)), ]

@@ -19,14 +19,18 @@ HEADERS = {"User-Agent": "Your Name your.email@university.edu"}  # <- required b
 
 def load_frame(tag="Assets", unit="USD", period="CY2024Q4I", taxonomy="us-gaap"):
     url = "https://data.sec.gov/api/xbrl/frames/%s/%s/%s/%s.json" % (taxonomy, tag, unit, period)
-    j = requests.get(url, headers=HEADERS, timeout=60).json()
+    r = requests.get(url, headers=HEADERS, timeout=60)
+    r.raise_for_status()  # 403 = the SEC wants a real name and e-mail in HEADERS
+    j = r.json()
     df = pd.DataFrame(j["data"])
     df["end"] = pd.to_datetime(df["end"])
     return df.rename(columns={"val": tag})
 
 
 def load_tickers():
-    j = requests.get("https://www.sec.gov/files/company_tickers.json", headers=HEADERS, timeout=60).json()
+    r = requests.get("https://www.sec.gov/files/company_tickers.json", headers=HEADERS, timeout=60)
+    r.raise_for_status()
+    j = r.json()
     return pd.DataFrame(j.values()).rename(columns={"cik_str": "cik"})
 
 

@@ -8,7 +8,7 @@
 # Terms  : free for academic research; cite Hoberg & Phillips (2010 RFS; 2016 JPE).
 # Needs  : install.packages("data.table")  (fread reads the 680 MB file quickly)
 
-library(data.table)
+suppressPackageStartupMessages(library(data.table))
 options(timeout = 1800)
 hp_get <- function(name) {
   zip <- file.path(tempdir(), name)

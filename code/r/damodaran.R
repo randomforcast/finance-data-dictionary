@@ -10,7 +10,7 @@
 load_damodaran <- function(file = "betas.xls", sheet = "Industry Averages") {
   tmp <- tempfile(fileext = sub(".*(\\.xlsx?)$", "\\1", file))
   download.file(paste0("https://pages.stern.nyu.edu/~adamodar/pc/datasets/", file), tmp, mode = "wb", quiet = TRUE)
-  raw <- as.data.frame(readxl::read_excel(tmp, sheet = sheet, col_names = FALSE, col_types = "text"))
+  raw <- as.data.frame(suppressMessages(readxl::read_excel(tmp, sheet = sheet, col_names = FALSE, col_types = "text")))
   hdr <- which(trimws(raw[[1]]) == "Industry Name")[1]
   df <- raw[(hdr + 1):nrow(raw), ]
   names(df) <- trimws(as.character(raw[hdr, ]))

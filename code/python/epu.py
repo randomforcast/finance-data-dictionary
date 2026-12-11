@@ -35,12 +35,12 @@ def _monthly(df, y, m):
 
 def load_us_epu():
     x = _xlsx("US_Policy_Uncertainty_Data.xlsx")
-    return _monthly(x.parse("Main News Index"), "Year", "Month")
+    return _monthly(pd.read_excel(x, "Main News Index"), "Year", "Month")
 
 
 def load_china_epu():
     x = _xlsx("China_Mainland_Paper_EPU.xlsx")
-    parts = [x.parse(s, usecols="A:C") for s in x.sheet_names if s.startswith("EPU")]
+    parts = [pd.read_excel(x, s, usecols="A:C") for s in x.sheet_names if s.startswith("EPU")]
     return _monthly(pd.concat(parts, ignore_index=True), "year", "month")
 
 
