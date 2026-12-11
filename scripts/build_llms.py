@@ -35,6 +35,8 @@ HEAD = f"""# Finance Research Data Dictionary (金融研究数据索引)
 - Licence: catalogue text (descriptions, summaries, notes) is CC BY 4.0. The datasets and reports listed belong to their owners and keep their own terms.
 - Cite as: Sun, Yuanchi (2026). Finance Research Data Dictionary (catalogue release, v1.0). Zenodo. https://doi.org/{DOI}
 - Link to one dataset entry: {SITE}/#d/<id> (ids are listed below and in data.json).
+- Listed in the University of Bristol Library's reading list "Economics, finance and management open access statistical and data sources" (Global Economics and Finance section): https://rl.talis.com/3/bristol/lists/90A9E914-D4C4-B337-A17C-D7471F13F209.html . This is an independent project, not an official University of Bristol project.
+- Monthly "new this month" email (free, double opt-in, one-click unsubscribe): {SITE}/#news
 
 ## Machine-readable files
 
