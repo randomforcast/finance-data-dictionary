@@ -174,7 +174,7 @@ function text(e){if(e.community)return [e.name,e.desc,e.paper,e.author,e.url].jo
 const match=(e,q)=>!q||text(e).toLowerCase().includes(q.toLowerCase());
 function filtered(q){
  let l=allEntries().filter(e=>(!F.cat||inCat(e,F.cat))&&(!F.country||e.countries.includes(F.country))&&match(e,q));
- if(F.yr)l=l.filter(e=>inYB(e,F.yr));if(F.tag==="teach")l=l.filter(e=>e.teach);if(F.tag==="freealt")l=l.filter(e=>e.freealt);if(F.tag==="nonfin")l=l.filter(e=>e.nonfin);if(F.tag==="community")l=l.filter(e=>e.community);
+ if(F.yr)l=l.filter(e=>inYB(e,F.yr));if(F.tag==="teach")l=l.filter(e=>e.teach);if(F.tag==="hand")l=l.filter(e=>e.hand);if(F.tag==="freealt")l=l.filter(e=>e.freealt);if(F.tag==="nonfin")l=l.filter(e=>e.nonfin);if(F.tag==="community")l=l.filter(e=>e.community);
  if(F.tag&&F.tag.startsWith("pit-"))l=l.filter(e=>(e.pit||[]).includes(F.tag.slice(4)));
  if(F.sort==="name")l=l.slice().sort((a,b)=>nm(a).localeCompare(nm(b),zh()?"zh":"en"));
  else if(F.sort==="new")l=l.slice().sort((a,b)=>(b.batch||0)-(a.batch||0)||b.score-a.score);
@@ -193,12 +193,12 @@ function filtersBar(){
  const o=(v,t,s)=>`<option value="${esc(v)}" ${s===v?"selected":""}>${esc(t)}</option>`;
  return `<div class="flt"><label>${esc(u("topics"))} <select data-sel="cat">${o("",u("all"),F.cat)}${D.cats.map(c=>o(c[0],zh()?c[1]:c[2],F.cat)).join("")}</select></label><label>${esc(u("sort"))} <select data-sel="sort">${o("score",u("sScore"),F.sort)}${o("name",u("sName"),F.sort)}${o("new",u("sNew"),F.sort)}</select></label>
  <label>${esc(u("country"))} <select data-sel="country">${o("",u("all"),F.country)}${D.countries.map(c=>o(c[0],zh()?c[1]:c[2],F.country)).join("")}</select></label>
- <label>${esc(T("数据起始年份","Coverage starts"))} <select data-sel="yr">${o("",u("all"),F.yr)}${YB.map(b=>o(b[0],zh()?b[3]:b[4],F.yr)).join("")}</select></label><label>${esc(u("tagf"))} <select data-sel="tag">${o("",u("all"),F.tag)}${o("teach",u("teach"),F.tag)}${o("freealt",u("fa"),F.tag)}${o("nonfin",u("nf"),F.tag)}${o("community",u("community"),F.tag)}${D.pits.map(p=>o("pit-"+p[0],T("陷阱：","Pitfall: ")+(zh()?p[1]:p[2]),F.tag)).join("")}</select></label></div>`;
+ <label>${esc(T("数据起始年份","Coverage starts"))} <select data-sel="yr">${o("",u("all"),F.yr)}${YB.map(b=>o(b[0],zh()?b[3]:b[4],F.yr)).join("")}</select></label><label>${esc(u("tagf"))} <select data-sel="tag">${o("",u("all"),F.tag)}${o("hand",T("人工核对过","Hand-checked"),F.tag)}${o("teach",u("teach"),F.tag)}${o("freealt",u("fa"),F.tag)}${o("nonfin",u("nf"),F.tag)}${o("community",u("community"),F.tag)}${D.pits.map(p=>o("pit-"+p[0],T("陷阱：","Pitfall: ")+(zh()?p[1]:p[2]),F.tag)).join("")}</select></label></div>`;
 }
 function renderData(q){
  const list=filtered(q),home=!q&&!F.cat&&!F.country&&!F.tag;
  let h="";
- if(home){const nw=D.entries.filter(e=>e.batch===3).sort((a,b)=>b.score-a.score);
+ if(home){const nw=D.entries.filter(e=>e.batch>=3).sort((a,b)=>b.score-a.score);
   h+=`<div class="note"><b>${esc(u("newm"))}</b> (${nw.length}) · ${nw.slice(0,14).map(e=>`<a href="#data" data-goto="${e.id}">${esc(nm(e))}</a>`).join(" · ")}${nw.length>14?` · <a href="#data" data-f="sort" data-v="new">${esc(T("查看全部","see all"))}</a>`:""}</div>`}
  h+=filtersBar();
  h+=`<p class="meta">${list.length} ${esc(T("条","entries"))}${F.cat?" · "+esc(cat(F.cat)):""}${F.country?" · "+esc(cname(F.country)):""}${F.yr?" · "+esc(T("起始 ","starts ")+(zh()?YB.find(b=>b[0]===F.yr)[3]:YB.find(b=>b[0]===F.yr)[4])):""}${q?` · “${esc(q)}”`:""}${F.sort==="score"?" · "+esc(T("按数据/论文/作者影响力与可用性排序","sorted by influence of data/paper/author and usability")):""}</p>`;
@@ -207,8 +207,8 @@ function renderData(q){
 }
 function updated(e){return prefs.watch.includes(e.id)&&D.changes.some(c=>c[3]===e.id&&c[0]>(prefs.seen||""))}
 function badges(e){
- let b="";if(e.community)b+=`<span class="b c">${esc(u("community"))}</span>`;if(e.batch===3)b+=`<span class="b n">${esc(T("新","New"))}</span>`;
- if(e.teach)b+=`<span class="b">${esc(T("教学","Teaching"))}</span>`;if(e.freealt)b+=`<span class="b">${esc(T("免费替代","Free alt"))}</span>`;if(e.ai&&e.cat!=="ai")b+=`<span class="b">AI</span>`;
+ let b="";if(e.community)b+=`<span class="b c">${esc(u("community"))}</span>`;if(e.batch>=3)b+=`<span class="b n">${esc(T("新","New"))}</span>`;
+ if(e.hand)b+=`<span class="b">${esc(T("人工核对","Hand-checked"))}</span>`;if(e.teach)b+=`<span class="b">${esc(T("教学","Teaching"))}</span>`;if(e.freealt)b+=`<span class="b">${esc(T("免费替代","Free alt"))}</span>`;if(e.ai&&e.cat!=="ai")b+=`<span class="b">AI</span>`;
  if(updated(e))b+=`<span class="b c">${esc(T("有更新","Updated"))}</span>`;return b;
 }
 function row(e,q){
@@ -221,7 +221,7 @@ function card(e){
  const x=zh()?e.zh:e.en,Fd=(k,v)=>v&&v!=="—"?`<dt>${esc(k)}</dt><dd>${v}</dd>`:"",w=prefs.watch.includes(e.id);
  const rel=R?R.filter(r=>(r.datasets||[]).some(d=>d.id===e.id)):[];
  return `<div class="card"><dl>
- ${Fd(T("链接","Link"),`<a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${esc(e.url)}</a> <small>· ${esc(P(e.check))}</small>`)}
+ ${Fd(T("链接","Link"),`<a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${esc(e.url)}</a> <small>· ${esc(P(e.check))}${e.verified?" "+esc(e.verified):""}${e.hand?` · <b>${esc(T("人工核对","Hand-checked"))} ${esc(e.hand)}</b>`:""}</small>`)}
  ${Fd(T("提供者","Provider"),esc(e.prov))}${Fd(T("是什么","What it is"),esc(x.what))}
  ${Fd(T("具体文件/变量","Files and variables"),li(x.files))}${Fd(T("研究用途","Research uses"),li(x.uses))}
  ${Fd(T("覆盖期","Coverage"),esc(x.cov))}${Fd(T("频率","Frequency"),esc(x.freq))}${Fd(T("格式","Format"),esc(x.fmt))}
@@ -331,7 +331,8 @@ function renderChanges(){
 }
 function renderAbout(){
  $("#main").innerHTML=`<h2>${esc(u("about"))}</h2>
- <p>${esc(T("金融研究数据索引收录免费、可靠的学术金融数据：教授个人数据库、期刊复制包、央行与统计机构等官方来源。不收录需要订阅的数据库。每条都经人工打开核实，写明具体有哪些文件和变量、能做什么研究。","Finance Research Data Dictionary lists free, reliable academic finance data: professor data libraries, journal replication packages and official sources such as central banks and statistics offices. Subscription databases are excluded. Every entry was opened and checked by hand and states which files and variables it has and what research it serves."))}</p>
+ <p>${esc(T("金融研究数据索引收录免费、可靠的学术金融数据：教授个人数据库、期刊复制包、央行与统计机构等官方来源。不收录需要订阅的数据库。每条都写明具体有哪些文件和变量、能做什么研究。","Finance Research Data Dictionary lists free, reliable academic finance data: professor data libraries, journal replication packages and official sources such as central banks and statistics offices. Subscription databases are excluded. Every entry states which files and variables it has and what research it serves."))}</p>
+ <h4>${esc(T("核实方式","How entries are verified"))}</h4><p>${esc(T("每个条目的链接旁显示“已核实链接”及日期：这一天有人打开过该链接，确认页面可访问、内容与条目对应、数据免费。标有“人工核对”的条目，另外逐项对照来源页面核对过文件名、变量、覆盖期、更新状态和使用条款，并注明核对日期。其余条目的说明整理自来源页面，但尚未逐项复核，使用前请以原始来源为准。每月维护时重新检查全部链接，并逐步人工核对更多条目，优先核对使用最广的数据。","Each entry shows “Link verified” with a date: on that day someone opened the link and confirmed the page loads, matches the entry and the data are free. Entries flagged “Hand-checked” were also compared item by item with the source page (file names, variables, coverage, update status and terms), with the date of that check. Descriptions of other entries were compiled from the source pages but not yet re-checked item by item, so confirm details at the source before relying on them. Monthly maintenance re-checks every link and hand-checks more entries, starting with the most widely used."))}</p>
  <h4>${esc(T("免责声明","Disclaimer"))}</h4><p>${esc(T("本站只负责学术索引，提供外部链接与说明，不存储、不转载任何数据，不对外部链接的内容、可用性或合法性负责。数据版权与使用条款以原始来源为准。社区提交的条目由提交者负责，站长审核后才会公开；发现问题请点“举报”。","This site is an academic index only. It links to and describes external sources, stores and rehosts no data, and is not responsible for the content, availability or legality of linked sites. Copyright and terms belong to the original sources. Community submissions are the submitter's responsibility and are published only after the owner reviews them; use “Report” if you see a problem."))}</p>
  <h4>${esc(T("排序方法","How entries are ranked"))}</h4><p>${esc(T("默认按数据、来源论文或作者的影响力（引用与学界使用程度），以及数据可用性（免费直接下载、文档完整、持续更新）综合打分，好的排在前面。","By default, entries are ranked on the influence of the data, source paper or author (citations and use in the literature) and on usability (free direct download, documentation, ongoing updates), best first."))}</p>
  <h4>${esc(T("如何引用","How to cite"))}</h4><p>${esc(T("如果本站对你的研究有帮助，请引用：","If this site helps your research, please cite:"))}</p>
