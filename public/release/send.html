@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Send release files</title></head>
+<body><p id="s">Sending catalogue files to the Zenodo upload page…</p>
+<script>
+(async()=>{
+ const s=document.getElementById('s');
+ if(!window.opener){s.textContent='Open this page from the Zenodo upload page.';return}
+ const get=async p=>{const r=await fetch(p,{cache:'no-store'});return await r.arrayBuffer()};
+ const files={'data.json':await get('/data.json'),'reports.json':await get('/reports.json'),'README.md':await get('/release/README.md')};
+ window.opener.postMessage({fddRelease:files},'https://zenodo.org');
+ s.textContent='Sent. You can close this tab.';
+})();
+</script></body></html>
