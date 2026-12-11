@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEC EDGAR and DERA datasets · free data guide | Finance Research Data Dictionary</title>
+<meta name="description" content="SEC EDGAR and DERA datasets: Full filing texts plus structured XBRL financials, 13F holdings, insider transactions and fails-to-deliver.">
+<link rel="canonical" href="https://finance-data-dictionary.pages.dev/d/edgar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Research Data Dictionary">
+<meta property="og:title" content="SEC EDGAR and DERA datasets · free data guide | Finance Research Data Dictionary">
+<meta property="og:description" content="SEC EDGAR and DERA datasets: Full filing texts plus structured XBRL financials, 13F holdings, insider transactions and fails-to-deliver.">
+<meta property="og:url" content="https://finance-data-dictionary.pages.dev/d/edgar/">
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#e7e9ee);--mute:light-dark(#5b6170,#a0a6b4);--line:light-dark(#e3e5ea,#2a2e36);--soft:light-dark(#f5f6f8,#1a1d22);--blue:light-dark(#1f56c4,#7aa7ff);--ok:light-dark(#1d7a3a,#6fcf8f)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}
+header,main,footer{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+header .site{font-weight:600;font-size:17px;color:var(--ink)}header .sp{flex:1}header a.o{font-size:13.5px}
+main{padding-top:14px;padding-bottom:40px}
+.crumb{font-size:13px;color:var(--mute);margin:0 0 6px}
+h1{font-size:23px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:17px;margin:26px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:14px;margin:16px 0 4px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.meta{color:var(--mute);font-size:13.5px;margin:0 0 10px}
+.ok{color:var(--ok)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:14px;background:var(--bg)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c0e12)}
+dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;margin:8px 0}dt{color:var(--mute);font-size:14px}dd{margin:0}
+@media (max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:6px}}
+ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
+.list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "@id": "https://finance-data-dictionary.pages.dev/d/edgar/",
+ "name": "SEC EDGAR and DERA datasets",
+ "alternateName": "SEC EDGAR 与 DERA 数据集",
+ "description": "Full filing texts plus structured XBRL financials, 13F holdings, insider transactions and fails-to-deliver. Files: Financial Statement Data Sets: sub, num, tag, pre; Form 13F Data Sets: INFOTABLE holdings; Insider Transactions Data Sets: Forms 3/4/5; Fails-to-deliver data; Full-text search and filing texts. Uses: Build financial variables for free; Insider trading and institutional holdings; Text corpora for annual reports",
+ "url": "https://finance-data-dictionary.pages.dev/d/edgar/",
+ "sameAs": "https://www.sec.gov/data-research",
+ "isAccessibleForFree": true,
+ "keywords": [
+  "Financial statements XBRL",
+  "13F holdings",
+  "Insider trades (Form 4)",
+  "Fails to deliver",
+  "Annual report text",
+  "Official data platforms",
+  "finance research data"
+ ],
+ "creator": {
+  "@type": "Organization",
+  "name": "U.S. SEC"
+ },
+ "spatialCoverage": "United States",
+ "temporalCoverage": "1993/..",
+ "citation": "Loughran & McDonald (2016 JAR survey)",
+ "includedInDataCatalog": {
+  "@type": "DataCatalog",
+  "name": "Finance Research Data Dictionary",
+  "url": "https://finance-data-dictionary.pages.dev/"
+ },
+ "dateModified": "2026-12-10"
+}
+</script>
+</head>
+<body>
+<header><a class="site" href="/">Finance Research Data Dictionary · 金融研究数据索引</a><span class="sp"></span><a class="o" href="/d/">All datasets</a><a class="o" href="/r/">All reports</a><a class="o" href="/#about">About</a></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/d/">Datasets</a> › <a href="/d/#official">Official data platforms</a></p>
+<h1>SEC EDGAR and DERA datasets</h1>
+<p class="meta">U.S. SEC · Official data platforms · United States · Quarterly/daily · Free</p>
+<p class="meta">Link checked 2026-12-10</p>
+<div class="acts"><a class="btn p" href="https://www.sec.gov/data-research" rel="noopener">Open the source ↗</a><a class="btn" href="/#d/edgar">Open in the dictionary (comments, watch)</a><a class="btn" href="#zh" lang="zh-CN">中文说明</a></div>
+<p>Full filing texts plus structured XBRL financials, 13F holdings, insider transactions and fails-to-deliver.</p>
+<h3>Files and series</h3><ul><li>Financial Statement Data Sets: sub, num, tag, pre</li><li>Form 13F Data Sets: INFOTABLE holdings</li><li>Insider Transactions Data Sets: Forms 3/4/5</li><li>Fails-to-deliver data</li><li>Full-text search and filing texts</li></ul>
+<h3>Key variables</h3><p class="tags"><span>Financial statements XBRL</span><span>13F holdings</span><span>Insider trades (Form 4)</span><span>Fails to deliver</span><span>Annual report text</span></p>
+<h3>Research uses</h3><ul><li>Build financial variables for free</li><li>Insider trading and institutional holdings</li><li>Text corpora for annual reports</li></ul>
+<dl><dt>Coverage</dt><dd>1993/2009–present</dd><dt>Frequency</dt><dd>Quarterly/daily</dd><dt>Format</dt><dd>TXT/JSON/TSV/API</dd><dt>Identifiers and merging</dt><dd>CIK; link via WRDS or SEC ticker-CIK files.</dd><dt>Versions</dt><dd>Filings fixed; XBRL datasets released quarterly.</dd><dt>How to cite</dt><dd>Put a contact email in the User-Agent and respect rate limits.</dd></dl>
+<h3>Free alternative to</h3><p>SEC fundamentals</p>
+<h3>Source papers</h3><p>Loughran &amp; McDonald (2016 JAR survey)</p>
+<h3>Code to load it</h3><pre>Python: pip install edgartools
+from edgar import Company, set_identity
+set_identity(&#x27;Your Name you@example.com&#x27;)
+Company(&#x27;AAPL&#x27;).get_filings(form=&#x27;10-K&#x27;)</pre>
+<section id="zh" lang="zh-CN">
+<h2>中文说明：SEC EDGAR 与 DERA 数据集</h2>
+<p class="meta">U.S. SEC · 官方数据平台 · 美国 · 免费</p>
+<p>全部公司申报文件全文（10-K、8-K、13F、Form 4 等）；XBRL 财务报表数据集；13F、N-PORT 基金持仓；内部人交易数据集；未交割（FTD）数据。</p>
+<h3>文件与序列</h3><ul><li>Financial Statement Data Sets：sub.txt、num.txt、tag.txt、pre.txt（XBRL 财务数据）</li><li>Form 13F Data Sets：INFOTABLE 持仓</li><li>Insider Transactions Data Sets：Form 3/4/5 交易</li><li>Fails-to-Deliver 未交割数据</li><li>全文检索与 10-K/8-K 原文</li></ul>
+<h3>主要变量</h3><p class="tags"><span>财务报表 XBRL</span><span>13F 持仓</span><span>内部人交易 Form 4</span><span>未交割 FTD</span><span>年报文本</span></p>
+<h3>研究用途</h3><ul><li>免费构建财务变量（替代部分 Compustat）</li><li>内部人交易与机构持股研究</li><li>年报文本分析语料</li></ul>
+<dl><dt>覆盖范围</dt><dd>1993/2009 年至今</dd><dt>频率</dt><dd>季/日</dd><dt>格式</dt><dd>TXT/JSON/TSV/API</dd><dt>标识符与合并</dt><dd>以 CIK 为键；经 WRDS 链接或 SEC 的 ticker-CIK 文件与其他数据合并。</dd><dt>版本说明</dt><dd>原始文件不变，XBRL 数据集按季度发布。</dd><dt>引用方式</dt><dd>需在请求头注明联系邮箱，遵守访问频率限制。</dd></dl>
+<h3>可替代的付费数据</h3><p>SEC 财报基本面</p>
+</section>
+<h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/fred/">FRED / ALFRED (St. Louis Fed)</a> <span class="m">· Federal Reserve Bank of St. Louis</span></li><li><a href="/d/bis/">BIS statistics</a> <span class="m">· Bank for International Settlements</span></li><li><a href="/d/bea/">US Bureau of Economic Analysis (BEA)</a> <span class="m">· </span></li><li><a href="/d/bls/">US Bureau of Labor Statistics (BLS)</a> <span class="m">· </span></li><li><a href="/d/phil/">Philadelphia Fed SPF, Livingston and real-time data</a> <span class="m">· Federal Reserve Bank of Philadelphia</span></li><li><a href="/d/umich/">University of Michigan Surveys of Consumers</a> <span class="m">· University of Michigan</span></li></ul>
+</main>
+<footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
+本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
+Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+</body>
+</html>

@@ -1,0 +1,1324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All free finance research datasets | Finance Research Data Dictionary</title>
+<meta name="description" content="List of all 252 free academic finance datasets in the Finance Research Data Dictionary: factors, anomalies, bonds, text, corporate, banking, macro, China, official statistics and AI.">
+<link rel="canonical" href="https://finance-data-dictionary.pages.dev/d/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Research Data Dictionary">
+<meta property="og:title" content="All free finance research datasets | Finance Research Data Dictionary">
+<meta property="og:description" content="List of all 252 free academic finance datasets in the Finance Research Data Dictionary: factors, anomalies, bonds, text, corporate, banking, macro, China, official statistics and AI.">
+<meta property="og:url" content="https://finance-data-dictionary.pages.dev/d/">
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#e7e9ee);--mute:light-dark(#5b6170,#a0a6b4);--line:light-dark(#e3e5ea,#2a2e36);--soft:light-dark(#f5f6f8,#1a1d22);--blue:light-dark(#1f56c4,#7aa7ff);--ok:light-dark(#1d7a3a,#6fcf8f)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}
+header,main,footer{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+header .site{font-weight:600;font-size:17px;color:var(--ink)}header .sp{flex:1}header a.o{font-size:13.5px}
+main{padding-top:14px;padding-bottom:40px}
+.crumb{font-size:13px;color:var(--mute);margin:0 0 6px}
+h1{font-size:23px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:17px;margin:26px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:14px;margin:16px 0 4px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.meta{color:var(--mute);font-size:13.5px;margin:0 0 10px}
+.ok{color:var(--ok)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:14px;background:var(--bg)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c0e12)}
+dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;margin:8px 0}dt{color:var(--mute);font-size:14px}dd{margin:0}
+@media (max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:6px}}
+ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
+.list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "DataCatalog",
+ "name": "Finance Research Data Dictionary",
+ "alternateName": "金融研究数据索引",
+ "url": "https://finance-data-dictionary.pages.dev/",
+ "description": "A bilingual index of free academic finance datasets and research reports.",
+ "citation": "https://doi.org/10.5281/zenodo.25074701",
+ "dataset": [
+  {
+   "@type": "Dataset",
+   "name": "Kenneth R. French Data Library",
+   "url": "https://finance-data-dictionary.pages.dev/d/french/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Global-q: q-factors and q5",
+   "url": "https://finance-data-dictionary.pages.dev/d/globalq/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "JKP Global Factor Data",
+   "url": "https://finance-data-dictionary.pages.dev/d/jkp/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Open Source Asset Pricing",
+   "url": "https://finance-data-dictionary.pages.dev/d/osap/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Amit Goyal data (Welch-Goyal predictors)",
+   "url": "https://finance-data-dictionary.pages.dev/d/goyal/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Robert Shiller online data",
+   "url": "https://finance-data-dictionary.pages.dev/d/shiller/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "FRED / ALFRED (St. Louis Fed)",
+   "url": "https://finance-data-dictionary.pages.dev/d/fred/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "SEC EDGAR and DERA datasets",
+   "url": "https://finance-data-dictionary.pages.dev/d/edgar/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Robert Stambaugh data (liquidity, mispricing, China factors)",
+   "url": "https://finance-data-dictionary.pages.dev/d/stambaugh/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "AQR Datasets",
+   "url": "https://finance-data-dictionary.pages.dev/d/aqr/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Fed Gürkaynak-Sack-Wright Treasury yield curve",
+   "url": "https://finance-data-dictionary.pages.dev/d/gsw/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Gilchrist-Zakrajšek excess bond premium (EBP)",
+   "url": "https://finance-data-dictionary.pages.dev/d/ebp/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Loughran-McDonald dictionary and EDGAR text data (SRAF)",
+   "url": "https://finance-data-dictionary.pages.dev/d/lm/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Baker-Wurgler investor sentiment index",
+   "url": "https://finance-data-dictionary.pages.dev/d/bw/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Kogan-Papanikolaou-Seru-Stoffman patent values",
+   "url": "https://finance-data-dictionary.pages.dev/d/kpss/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Economic Policy Uncertainty (incl. China EPU)",
+   "url": "https://finance-data-dictionary.pages.dev/d/epu/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Hoberg-Phillips Data Library (TNIC etc.)",
+   "url": "https://finance-data-dictionary.pages.dev/d/hp/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Jay Ritter IPO data",
+   "url": "https://finance-data-dictionary.pages.dev/d/ritter/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Damodaran Online",
+   "url": "https://finance-data-dictionary.pages.dev/d/damodaran/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Jordà-Schularick-Taylor Macrohistory Database",
+   "url": "https://finance-data-dictionary.pages.dev/d/jst/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "BIS statistics",
+   "url": "https://finance-data-dictionary.pages.dev/d/bis/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "CNINFO (official A-share disclosure platform)",
+   "url": "https://finance-data-dictionary.pages.dev/d/cninfo/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Fed Survey of Consumer Finances (SCF)",
+   "url": "https://finance-data-dictionary.pages.dev/d/scf/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "IMF data (IFS, BOP, DOTS, COFER)",
+   "url": "https://finance-data-dictionary.pages.dev/d/imf/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "World Bank World Development Indicators (WDI)",
+   "url": "https://finance-data-dictionary.pages.dev/d/wdi/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Global Findex Database",
+   "url": "https://finance-data-dictionary.pages.dev/d/findex/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "World Inequality Database (WID)",
+   "url": "https://finance-data-dictionary.pages.dev/d/wid/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Maddison Historical Statistics",
+   "url": "https://finance-data-dictionary.pages.dev/d/maddison/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Treasury International Capital (TIC) System",
+   "url": "https://finance-data-dictionary.pages.dev/d/tic/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "SEC Form 13F data sets",
+   "url": "https://finance-data-dictionary.pages.dev/d/sec13f/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Fed H.15 selected interest rates",
+   "url": "https://finance-data-dictionary.pages.dev/d/h15/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "US Treasury daily interest rates",
+   "url": "https://finance-data-dictionary.pages.dev/d/ustyield/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "US Bureau of Economic Analysis (BEA)",
+   "url": "https://finance-data-dictionary.pages.dev/d/bea/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "US Bureau of Labor Statistics (BLS)",
+   "url": "https://finance-data-dictionary.pages.dev/d/bls/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "FRED-MD / FRED-QD",
+   "url": "https://finance-data-dictionary.pages.dev/d/fredmd/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Chicago Fed National Financial Conditions Index (NFCI)",
+   "url": "https://finance-data-dictionary.pages.dev/d/nfci/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Valerie Ramey data",
+   "url": "https://finance-data-dictionary.pages.dev/d/ramey/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Kent Daniel data",
+   "url": "https://finance-data-dictionary.pages.dev/d/kentdaniel/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Jarociński-Karadi ECB monetary policy and information shocks (updated)",
+   "url": "https://finance-data-dictionary.pages.dev/d/jkshocks/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Congressional Record, 43rd–114th Congresses",
+   "url": "https://finance-data-dictionary.pages.dev/d/congresstext/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "NY Fed Global Supply Chain Pressure Index (GSCPI)",
+   "url": "https://finance-data-dictionary.pages.dev/d/gscpi/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "NY Fed natural rate estimates (HLW r*)",
+   "url": "https://finance-data-dictionary.pages.dev/d/rstar/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Wu-Xia shadow federal funds rate",
+   "url": "https://finance-data-dictionary.pages.dev/d/wuxia/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Fed H.4.1 balance sheet",
+   "url": "https://finance-data-dictionary.pages.dev/d/h41/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "FFIEC National Information Center (NIC)",
+   "url": "https://finance-data-dictionary.pages.dev/d/npw/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Koijen-Yogo demand system code and data",
+   "url": "https://finance-data-dictionary.pages.dev/d/koijenyogo/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Daniel-Hirshleifer-Sun behavioral factors (FIN, PEAD)",
+   "url": "https://finance-data-dictionary.pages.dev/d/dhs/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Asaf Manela data (intermediary factor, NVIX, Chrono language models)",
+   "url": "https://finance-data-dictionary.pages.dev/d/hkm/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Open Source Bond Asset Pricing",
+   "url": "https://finance-data-dictionary.pages.dev/d/osbap/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Liu-Wu Treasury yield curve",
+   "url": "https://finance-data-dictionary.pages.dev/d/liuwu/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "NY Fed ACM term premia and other indicators",
+   "url": "https://finance-data-dictionary.pages.dev/d/acm/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Cboe VIX and volatility index history",
+   "url": "https://finance-data-dictionary.pages.dev/d/vix/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Geopolitical Risk Index (Caldara-Iacoviello)",
+   "url": "https://finance-data-dictionary.pages.dev/d/gpr/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Jurado-Ludvigson-Ng macro and financial uncertainty",
+   "url": "https://finance-data-dictionary.pages.dev/d/jln/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Bushee institutional investor classification",
+   "url": "https://finance-data-dictionary.pages.dev/d/bushee/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Matthew Ringgenberg data (short interest index etc.)",
+   "url": "https://finance-data-dictionary.pages.dev/d/ringgenberg/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Firm-level Climate Change Exposure (OSF fd6jq)",
+   "url": "https://finance-data-dictionary.pages.dev/d/ccexpo/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "FFIEC Call Reports and FR Y-9C",
+   "url": "https://finance-data-dictionary.pages.dev/d/ffiec/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "FDIC Summary of Deposits",
+   "url": "https://finance-data-dictionary.pages.dev/d/sod/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Reinhart-Rogoff financial crisis data",
+   "url": "https://finance-data-dictionary.pages.dev/d/rr/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Philadelphia Fed SPF, Livingston and real-time data",
+   "url": "https://finance-data-dictionary.pages.dev/d/phil/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "University of Michigan Surveys of Consumers",
+   "url": "https://finance-data-dictionary.pages.dev/d/umich/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "AKShare open-source financial data API",
+   "url": "https://finance-data-dictionary.pages.dev/d/akshare/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "PBoC and National Bureau of Statistics data",
+   "url": "https://finance-data-dictionary.pages.dev/d/pboc/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "ChinaBond yield curves",
+   "url": "https://finance-data-dictionary.pages.dev/d/chinabond/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "NY Fed Survey of Consumer Expectations (SCE)",
+   "url": "https://finance-data-dictionary.pages.dev/d/sce/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "HMDA mortgage data",
+   "url": "https://finance-data-dictionary.pages.dev/d/hmda/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Fed Financial Accounts (Z.1) and Distributional Financial Accounts",
+   "url": "https://finance-data-dictionary.pages.dev/d/z1/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Bauer-Swanson monetary policy surprises (SF Fed)",
+   "url": "https://finance-data-dictionary.pages.dev/d/bswanson/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Jarociński-Karadi monetary policy and information shocks",
+   "url": "https://finance-data-dictionary.pages.dev/d/jk/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "FOMC historical materials (statements, minutes, transcripts, Greenbook)",
+   "url": "https://finance-data-dictionary.pages.dev/d/fomc/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Penn World Table",
+   "url": "https://finance-data-dictionary.pages.dev/d/pwt/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Global Macro Database",
+   "url": "https://finance-data-dictionary.pages.dev/d/gmd/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Lane-Milesi-Ferretti External Wealth of Nations",
+   "url": "https://finance-data-dictionary.pages.dev/d/ewn/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Chinn-Ito capital account openness index (KAOPEN)",
+   "url": "https://finance-data-dictionary.pages.dev/d/kaopen/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Ilzetzki-Reinhart-Rogoff exchange rate regimes",
+   "url": "https://finance-data-dictionary.pages.dev/d/irr/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "CFTC Commitments of Traders (COT)",
+   "url": "https://finance-data-dictionary.pages.dev/d/cot/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "FinBERT sentiment models (open source)",
+   "url": "https://finance-data-dictionary.pages.dev/d/finbert/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Bank of Japan Time-Series Data Search",
+   "url": "https://finance-data-dictionary.pages.dev/d/boj/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "EDINET (Japan FSA electronic disclosure)",
+   "url": "https://finance-data-dictionary.pages.dev/d/edinet/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Bank of England Database",
+   "url": "https://finance-data-dictionary.pages.dev/d/boe/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "ECB Data Portal",
+   "url": "https://finance-data-dictionary.pages.dev/d/ecbdata/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "AI Occupational Exposure (AIOE, Felten-Raj-Seamans)",
+   "url": "https://finance-data-dictionary.pages.dev/d/aioe/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "GPTs are GPTs exposure data",
+   "url": "https://finance-data-dictionary.pages.dev/d/gptsgpts/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Anthropic Economic Index data",
+   "url": "https://finance-data-dictionary.pages.dev/d/anthropic_ei/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Financial PhraseBank",
+   "url": "https://finance-data-dictionary.pages.dev/d/phrasebank/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Currency factors and portfolios (Della Corte-Riddiough)",
+   "url": "https://finance-data-dictionary.pages.dev/d/currfactors/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "DIME: Database on Ideology, Money in Politics, and Elections (Bonica)",
+   "url": "https://finance-data-dictionary.pages.dev/d/dime/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "SEC Form ADV investment adviser data",
+   "url": "https://finance-data-dictionary.pages.dev/d/formadv/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "World Bank FinData (successor to GFDD)",
+   "url": "https://finance-data-dictionary.pages.dev/d/gfdd/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "e-Stat: Portal Site of Official Statistics of Japan",
+   "url": "https://finance-data-dictionary.pages.dev/d/estat/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "UK Office for National Statistics (ONS)",
+   "url": "https://finance-data-dictionary.pages.dev/d/ons/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Eurostat database",
+   "url": "https://finance-data-dictionary.pages.dev/d/eurostat/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Deutsche Bundesbank time series databases",
+   "url": "https://finance-data-dictionary.pages.dev/d/bundesbank/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Banque de France Webstat",
+   "url": "https://finance-data-dictionary.pages.dev/d/bdf/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Reserve Bank of India DBIE",
+   "url": "https://finance-data-dictionary.pages.dev/d/rbi/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Bank of Canada Valet API",
+   "url": "https://finance-data-dictionary.pages.dev/d/bocvalet/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Bank of Korea ECOS",
+   "url": "https://finance-data-dictionary.pages.dev/d/ecos/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Reserve Bank of Australia statistical tables",
+   "url": "https://finance-data-dictionary.pages.dev/d/rba/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Swiss National Bank data portal",
+   "url": "https://finance-data-dictionary.pages.dev/d/snb/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Banco Central do Brasil SGS",
+   "url": "https://finance-data-dictionary.pages.dev/d/bcb/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "OECD Data Explorer",
+   "url": "https://finance-data-dictionary.pages.dev/d/oecd/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "US Treasury Fiscal Data",
+   "url": "https://finance-data-dictionary.pages.dev/d/fiscaldata/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Japan Cabinet Office ESRI statistics",
+   "url": "https://finance-data-dictionary.pages.dev/d/esri/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Turan Bali data page",
+   "url": "https://finance-data-dictionary.pages.dev/d/bali/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Dacheng Xiu data page (GKX characteristics, high-frequency factors, image data)",
+   "url": "https://finance-data-dictionary.pages.dev/d/xiu/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Martin Lettau data (cay)",
+   "url": "https://finance-data-dictionary.pages.dev/d/lettau/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Bollerslev-Tauchen-Zhou variance risk premium (Hao Zhou)",
+   "url": "https://finance-data-dictionary.pages.dev/d/vrp/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Ian Martin option-implied expected returns",
+   "url": "https://finance-data-dictionary.pages.dev/d/martin/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Tony Cookson social media investor data",
+   "url": "https://finance-data-dictionary.pages.dev/d/cookson/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Firm-level Risk (Hassan-Hollander-van Lent-Tahoun)",
+   "url": "https://finance-data-dictionary.pages.dev/d/frl/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Google Trends",
+   "url": "https://finance-data-dictionary.pages.dev/d/gtrends/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Social Connectedness Index (Meta Data for Good)",
+   "url": "https://finance-data-dictionary.pages.dev/d/sci/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "World Uncertainty Index",
+   "url": "https://finance-data-dictionary.pages.dev/d/wui/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Bekaert-Engstrom-Xu risk aversion and uncertainty",
+   "url": "https://finance-data-dictionary.pages.dev/d/berisk/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "NYU V-Lab (SRISK etc.)",
+   "url": "https://finance-data-dictionary.pages.dev/d/vlab/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Duke/Richmond Fed CFO Survey",
+   "url": "https://finance-data-dictionary.pages.dev/d/cfo/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Chang-Chen-Waggoner-Zha China macro data (Atlanta Fed)",
+   "url": "https://finance-data-dictionary.pages.dev/d/atlchina/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "SSE and SZSE statistics",
+   "url": "https://finance-data-dictionary.pages.dev/d/sse/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "NY Fed Household Debt and Credit Report",
+   "url": "https://finance-data-dictionary.pages.dev/d/hhdc/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Freddie Mac Single-Family Loan-Level Dataset (and Fannie Mae equivalent)",
+   "url": "https://finance-data-dictionary.pages.dev/d/freddie/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Zillow Research housing data",
+   "url": "https://finance-data-dictionary.pages.dev/d/zillow/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "FHFA House Price Index",
+   "url": "https://finance-data-dictionary.pages.dev/d/fhfa/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Opportunity Insights data",
+   "url": "https://finance-data-dictionary.pages.dev/d/oi/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Fed Senior Loan Officer Opinion Survey (SLOOS)",
+   "url": "https://finance-data-dictionary.pages.dev/d/sloos/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "FINRA data (short sales, ATS/OTC transparency)",
+   "url": "https://finance-data-dictionary.pages.dev/d/finra/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "ICI fund statistics",
+   "url": "https://finance-data-dictionary.pages.dev/d/ici/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Coin Metrics community data (crypto)",
+   "url": "https://finance-data-dictionary.pages.dev/d/coinmetrics/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "USPTO Open Data Portal (incl. former PatentsView data)",
+   "url": "https://finance-data-dictionary.pages.dev/d/patentsview/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "EPA GHGRP and Toxics Release Inventory (TRI)",
+   "url": "https://finance-data-dictionary.pages.dev/d/ghgrp/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "NOAA Storm Events Database",
+   "url": "https://finance-data-dictionary.pages.dev/d/noaa/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "EDGAR-CORPUS (10-K by section)",
+   "url": "https://finance-data-dictionary.pages.dev/d/edgarcorpus/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "GDELT global news event database",
+   "url": "https://finance-data-dictionary.pages.dev/d/gdelt/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "FDIC failed bank list and BankFind",
+   "url": "https://finance-data-dictionary.pages.dev/d/fdicfail/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Huang-Luk China Economic Policy Uncertainty",
+   "url": "https://finance-data-dictionary.pages.dev/d/cepu_hl/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "China Household Finance Survey (CHFS)",
+   "url": "https://finance-data-dictionary.pages.dev/d/chfs/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "China Family Panel Studies (CFPS)",
+   "url": "https://finance-data-dictionary.pages.dev/d/cfps/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Japan Exchange Group (JPX) equity market statistics",
+   "url": "https://finance-data-dictionary.pages.dev/d/jpx/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Japan Ministry of Finance JGB interest rates",
+   "url": "https://finance-data-dictionary.pages.dev/d/mofjgb/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Bank of England research datasets",
+   "url": "https://finance-data-dictionary.pages.dev/d/boeresearch/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Companies House free company data product",
+   "url": "https://finance-data-dictionary.pages.dev/d/companieshouse/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "National Stock Exchange of India reports",
+   "url": "https://finance-data-dictionary.pages.dev/d/nse/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "HKMA data and statistics",
+   "url": "https://finance-data-dictionary.pages.dev/d/hkma/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "HKEXnews",
+   "url": "https://finance-data-dictionary.pages.dev/d/hkexnews/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "OPENDART (Korea FSS disclosure API)",
+   "url": "https://finance-data-dictionary.pages.dev/d/opendart/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Korea Exchange data system (KRX Data)",
+   "url": "https://finance-data-dictionary.pages.dev/d/krx/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "USPTO Artificial Intelligence Patent Dataset (AIPD)",
+   "url": "https://finance-data-dictionary.pages.dev/d/aipd/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Worldwide Governance Indicators (WGI)",
+   "url": "https://finance-data-dictionary.pages.dev/d/wgi/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "World Bank Enterprise Surveys",
+   "url": "https://finance-data-dictionary.pages.dev/d/enterprise/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "EM-DAT international disaster database",
+   "url": "https://finance-data-dictionary.pages.dev/d/emdat/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "ND-GAIN Country Index",
+   "url": "https://finance-data-dictionary.pages.dev/d/ndgain/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "GLEIF LEI Golden Copy",
+   "url": "https://finance-data-dictionary.pages.dev/d/gleif/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "OpenFIGI identifier mapping",
+   "url": "https://finance-data-dictionary.pages.dev/d/openfigi/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "UN Comtrade",
+   "url": "https://finance-data-dictionary.pages.dev/d/comtrade/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "UNCTADstat Data Hub",
+   "url": "https://finance-data-dictionary.pages.dev/d/unctad/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Our World in Data",
+   "url": "https://finance-data-dictionary.pages.dev/d/owid/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "V-Dem dataset",
+   "url": "https://finance-data-dictionary.pages.dev/d/vdem/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "OFR Financial Stress Index",
+   "url": "https://finance-data-dictionary.pages.dev/d/ofrfsi/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "OFR Short-term Funding Monitor",
+   "url": "https://finance-data-dictionary.pages.dev/d/ofrstfm/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "OFR Hedge Fund Monitor",
+   "url": "https://finance-data-dictionary.pages.dev/d/ofrhf/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "NY Fed reference rates",
+   "url": "https://finance-data-dictionary.pages.dev/d/nyfedrates/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "NY Fed primary dealer statistics",
+   "url": "https://finance-data-dictionary.pages.dev/d/primarydealer/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Atlanta Fed Survey of Business Uncertainty (SBU)",
+   "url": "https://finance-data-dictionary.pages.dev/d/atlsbu/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Cleveland Fed inflation expectations",
+   "url": "https://finance-data-dictionary.pages.dev/d/clevie/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "SEC Form D data sets",
+   "url": "https://finance-data-dictionary.pages.dev/d/formd/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "SEC Form N-PORT data sets",
+   "url": "https://finance-data-dictionary.pages.dev/d/nport/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "SEC fails-to-deliver data",
+   "url": "https://finance-data-dictionary.pages.dev/d/ftd/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "SEC EDGAR log file data sets",
+   "url": "https://finance-data-dictionary.pages.dev/d/edgarlogs/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "NCUA credit union call report data",
+   "url": "https://finance-data-dictionary.pages.dev/d/ncua/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "FDIC Quarterly Banking Profile",
+   "url": "https://finance-data-dictionary.pages.dev/d/fdicqbp/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Fed H.8 assets and liabilities of commercial banks",
+   "url": "https://finance-data-dictionary.pages.dev/d/h8/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "TreasuryDirect auction query",
+   "url": "https://finance-data-dictionary.pages.dev/d/tdauctions/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "IRS SOI individual income tax ZIP code data",
+   "url": "https://finance-data-dictionary.pages.dev/d/irssoi/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Census Business Formation Statistics (BFS)",
+   "url": "https://finance-data-dictionary.pages.dev/d/bfs/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Census Quarterly Financial Report (QFR)",
+   "url": "https://finance-data-dictionary.pages.dev/d/qfr/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Kansas City Fed Labor Market Conditions Indicators (LMCI)",
+   "url": "https://finance-data-dictionary.pages.dev/d/kclmci/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Fed G.19 consumer credit",
+   "url": "https://finance-data-dictionary.pages.dev/d/g19/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Fed Distributional Financial Accounts (DFA)",
+   "url": "https://finance-data-dictionary.pages.dev/d/dfa/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Fed Survey of Household Economics and Decisionmaking (SHED)",
+   "url": "https://finance-data-dictionary.pages.dev/d/shed/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "CFPB Consumer Complaint Database",
+   "url": "https://finance-data-dictionary.pages.dev/d/cfpb/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Fannie Mae Single-Family Loan Performance Data",
+   "url": "https://finance-data-dictionary.pages.dev/d/fanniemae/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Redfin housing market data center",
+   "url": "https://finance-data-dictionary.pages.dev/d/redfin/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Opportunity Insights Economic Tracker",
+   "url": "https://finance-data-dictionary.pages.dev/d/oitracker/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "DefiLlama",
+   "url": "https://finance-data-dictionary.pages.dev/d/defillama/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Wikipedia pageviews",
+   "url": "https://finance-data-dictionary.pages.dev/d/wikiviews/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Global Carbon Budget (Global Carbon Project)",
+   "url": "https://finance-data-dictionary.pages.dev/d/gcp/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Climate Watch (WRI)",
+   "url": "https://finance-data-dictionary.pages.dev/d/climatewatch/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "OpenFEMA data sets",
+   "url": "https://finance-data-dictionary.pages.dev/d/openfema/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "MIT Election Data and Science Lab",
+   "url": "https://finance-data-dictionary.pages.dev/d/medsl/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "OpenSanctions",
+   "url": "https://finance-data-dictionary.pages.dev/d/opensanctions/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "EBA EU-wide transparency exercise",
+   "url": "https://finance-data-dictionary.pages.dev/d/eba/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "ECB Survey of Professional Forecasters (ECB SPF)",
+   "url": "https://finance-data-dictionary.pages.dev/d/ecbspf/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "ESMA databases and registers",
+   "url": "https://finance-data-dictionary.pages.dev/d/esma/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Fed Senior Credit Officer Opinion Survey on Dealer Financing Terms (SCOOS)",
+   "url": "https://finance-data-dictionary.pages.dev/d/scoos/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Grigory Vilkov code and data",
+   "url": "https://finance-data-dictionary.pages.dev/d/vilkov/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Peking University Digital Financial Inclusion Index",
+   "url": "https://finance-data-dictionary.pages.dev/d/pkudfiic/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "China Health and Retirement Longitudinal Study (CHARLS)",
+   "url": "https://finance-data-dictionary.pages.dev/d/charls/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Chinese General Social Survey (CGSS)",
+   "url": "https://finance-data-dictionary.pages.dev/d/cgss/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "CEADs Carbon Emission Accounts and Datasets",
+   "url": "https://finance-data-dictionary.pages.dev/d/ceads/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "BaoStock",
+   "url": "https://finance-data-dictionary.pages.dev/d/baostock/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Shenzhen Stock Exchange market data",
+   "url": "https://finance-data-dictionary.pages.dev/d/szse/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "ChinaMoney (CFETS)",
+   "url": "https://finance-data-dictionary.pages.dev/d/chinamoney/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "World Management Survey",
+   "url": "https://finance-data-dictionary.pages.dev/d/wms/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Andrew Patton code page",
+   "url": "https://finance-data-dictionary.pages.dev/d/patton/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Trillion Dollar Words: FOMC hawkish-dovish dataset",
+   "url": "https://finance-data-dictionary.pages.dev/d/fomccomm/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "ConvFinQA conversational financial QA",
+   "url": "https://finance-data-dictionary.pages.dev/d/convfinqa/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "TAT-QA tabular and textual QA",
+   "url": "https://finance-data-dictionary.pages.dev/d/tatqa/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "FinanceBench",
+   "url": "https://finance-data-dictionary.pages.dev/d/financebench/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Twitter financial news sentiment",
+   "url": "https://finance-data-dictionary.pages.dev/d/twitterfin/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "FNSPID financial news and stock price dataset",
+   "url": "https://finance-data-dictionary.pages.dev/d/fnspid/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "FinGPT open-source financial LLMs",
+   "url": "https://finance-data-dictionary.pages.dev/d/fingpt/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "PIXIU / FinBen financial LLM evaluation",
+   "url": "https://finance-data-dictionary.pages.dev/d/pixiu/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "SF Fed Daily News Sentiment Index",
+   "url": "https://finance-data-dictionary.pages.dev/d/sfnews/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Dallas Fed International House Price Database",
+   "url": "https://finance-data-dictionary.pages.dev/d/dallashp/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Fed Beige Book",
+   "url": "https://finance-data-dictionary.pages.dev/d/beigebook/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Fed stress test results",
+   "url": "https://finance-data-dictionary.pages.dev/d/stresstest/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "County Business Patterns",
+   "url": "https://finance-data-dictionary.pages.dev/d/cbp/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "US Energy Information Administration Open Data (EIA)",
+   "url": "https://finance-data-dictionary.pages.dev/d/eia/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "FEC campaign finance data",
+   "url": "https://finance-data-dictionary.pages.dev/d/fec/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "CourtListener (Free Law Project)",
+   "url": "https://finance-data-dictionary.pages.dev/d/courtlistener/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "CFTC Weekly Swaps Report",
+   "url": "https://finance-data-dictionary.pages.dev/d/cftcswaps/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "SIFMA statistics",
+   "url": "https://finance-data-dictionary.pages.dev/d/sifma/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "EPA Toxics Release Inventory (TRI)",
+   "url": "https://finance-data-dictionary.pages.dev/d/tri/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Science Based Targets initiative (SBTi) target data",
+   "url": "https://finance-data-dictionary.pages.dev/d/sbti/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "ICAP allowance price explorer",
+   "url": "https://finance-data-dictionary.pages.dev/d/icap/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "World Bank Carbon Pricing Dashboard",
+   "url": "https://finance-data-dictionary.pages.dev/d/carbonpricing/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "NGFS Scenarios Portal",
+   "url": "https://finance-data-dictionary.pages.dev/d/ngfs/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "MeasuringWorth",
+   "url": "https://finance-data-dictionary.pages.dev/d/measuringworth/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "World Federation of Exchanges statistics (WFE)",
+   "url": "https://finance-data-dictionary.pages.dev/d/wfe/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "HM Land Registry Price Paid Data",
+   "url": "https://finance-data-dictionary.pages.dev/d/landregistry/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "UK Debt Management Office data (DMO)",
+   "url": "https://finance-data-dictionary.pages.dev/d/dmo/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "HKEX market statistics",
+   "url": "https://finance-data-dictionary.pages.dev/d/hkexstats/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Hong Kong SFC statistics",
+   "url": "https://finance-data-dictionary.pages.dev/d/sfc/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "CMHC housing data",
+   "url": "https://finance-data-dictionary.pages.dev/d/cmhc/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "SAFE statistics (China)",
+   "url": "https://finance-data-dictionary.pages.dev/d/safe/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "PBoC Survey and Statistics Department",
+   "url": "https://finance-data-dictionary.pages.dev/d/pbcstats/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Asset Management Association of China (AMAC)",
+   "url": "https://finance-data-dictionary.pages.dev/d/amac/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "SEC market structure metrics by security (MIDAS)",
+   "url": "https://finance-data-dictionary.pages.dev/d/midas/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Robintrack (Robinhood holder counts)",
+   "url": "https://finance-data-dictionary.pages.dev/d/robintrack/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Open-source CEO Dismissal Database 1992–2023 (Gentry et al.)",
+   "url": "https://finance-data-dictionary.pages.dev/d/ceodismissal/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Violation Tracker (corporate penalties)",
+   "url": "https://finance-data-dictionary.pages.dev/d/violation/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "OpenSecrets campaign finance and lobbying data",
+   "url": "https://finance-data-dictionary.pages.dev/d/opensecrets/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "India Ministry of Statistics (MoSPI)",
+   "url": "https://finance-data-dictionary.pages.dev/d/mospi/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Hong Kong Census and Statistics Department",
+   "url": "https://finance-data-dictionary.pages.dev/d/censtatd/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Korean Statistical Information Service (KOSIS)",
+   "url": "https://finance-data-dictionary.pages.dev/d/kosis/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Australian Bureau of Statistics (ABS)",
+   "url": "https://finance-data-dictionary.pages.dev/d/abs/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "APRA statistics",
+   "url": "https://finance-data-dictionary.pages.dev/d/apra/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Epoch AI data",
+   "url": "https://finance-data-dictionary.pages.dev/d/epoch/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "FinQA financial numerical reasoning",
+   "url": "https://finance-data-dictionary.pages.dev/d/finqa/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "OECD.AI Policy Observatory data",
+   "url": "https://finance-data-dictionary.pages.dev/d/oecdai/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "Stanford AI Index",
+   "url": "https://finance-data-dictionary.pages.dev/d/aiindex/"
+  },
+  {
+   "@type": "Dataset",
+   "name": "ChronoBERT / ChronoGPT (chronologically consistent LLMs)",
+   "url": "https://finance-data-dictionary.pages.dev/d/manelalab/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header><a class="site" href="/">Finance Research Data Dictionary · 金融研究数据索引</a><span class="sp"></span><a class="o" href="/d/">All datasets</a><a class="o" href="/r/">All reports</a><a class="o" href="/#about">About</a></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › Datasets</p>
+<h1>All 252 free finance research datasets</h1>
+<p class="meta">Every dataset in the dictionary, grouped by topic, best first. For search, filters and comments use the <a href="/">main site</a>. 本站全部数据条目，按主题分组。</p>
+<h2 id="factor">Factors and asset pricing · <span lang="zh-CN">因子与资产定价</span> <span class="meta">(10)</span></h2><ul class="list"><li><a href="/d/french/">Kenneth R. French Data Library</a> <span class="m">· Kenneth French (Dartmouth Tuck) · The standard source for Fama-French factors, sorted portfolios, industry portfolios and NYSE breakpoints…</span></li><li><a href="/d/globalq/">Global-q: q-factors and q5</a> <span class="m">· Kewei Hou, Chen Xue, Lu Zhang · The q-factor and q5 models, plus decile returns for 150+ replicated anomalies.</span></li><li><a href="/d/jkp/">JKP Global Factor Data</a> <span class="m">· Theis Jensen, Bryan Kelly, Lasse Pedersen · Returns for 153 characteristic factors and 13 themes in 93 countries. Factor returns are free; underlying…</span></li><li><a href="/d/stambaugh/">Robert Stambaugh data (liquidity, mispricing, China factors)</a> <span class="m">· Robert Stambaugh (Wharton) · Liquidity factor, the M-4 mispricing factor model, and the CH-3/CH-4 China factors.</span></li><li><a href="/d/aqr/">AQR Datasets</a> <span class="m">· AQR Capital Management · Industry-built factors from AQR: BAB, QMJ and HML Devil, US and international, daily and monthly.</span></li><li><a href="/d/kentdaniel/">Kent Daniel data</a> <span class="m">·  · Factor and portfolio returns posted by Columbia&#x27;s Kent Daniel.</span></li><li><a href="/d/dhs/">Daniel-Hirshleifer-Sun behavioral factors (FIN, PEAD)</a> <span class="m">· Kent Daniel, David Hirshleifer, Lin Sun · A short-horizon factor (PEAD) and a long-horizon factor (FIN) forming a three-factor behavioral model.</span></li><li><a href="/d/hkm/">Asaf Manela data (intermediary factor, NVIX, Chrono language models)</a> <span class="m">· Asaf Manela · Primary dealer capital ratio and intermediary risk factor, and NVIX, a news-implied volatility index built…</span></li><li><a href="/d/currfactors/">Currency factors and portfolios (Della Corte-Riddiough)</a> <span class="m">· Pasquale Della Corte &amp; Steven Riddiough · Monthly currency portfolios and long-short factors sorted on forward discount, real exchange rate, past…</span></li><li><a href="/d/bali/">Turan Bali data page</a> <span class="m">· Turan Bali (Georgetown) · Corporate bond factors, a systemic risk measure, several equity factors (left-tail momentum, MAX, regret), a…</span></li></ul><h2 id="anomaly">Anomalies and return prediction · <span lang="zh-CN">异象、特征与收益预测</span> <span class="meta">(3)</span></h2><ul class="list"><li><a href="/d/osap/">Open Source Asset Pricing</a> <span class="m">· Andrew Chen, Tom Zimmermann · Firm-level values and portfolio returns for 200+ cross-sectional return predictors, with full construction…</span></li><li><a href="/d/goyal/">Amit Goyal data (Welch-Goyal predictors)</a> <span class="m">· Amit Goyal (Lausanne) · The standard predictor dataset for equity premium prediction, updated to recent years.</span></li><li><a href="/d/xiu/">Dacheng Xiu data page (GKX characteristics, high-frequency factors, image data)</a> <span class="m">· Dacheng Xiu (Chicago Booth) · Empirical data for Gu-Kelly-Xiu machine-learning asset pricing, plus high-frequency Fama-French factors and…</span></li></ul><h2 id="bond">Bonds, rates and options · <span lang="zh-CN">债券、利率与期权</span> <span class="meta">(14)</span></h2><ul class="list"><li><a href="/d/gsw/">Fed Gürkaynak-Sack-Wright Treasury yield curve</a> <span class="m">· Federal Reserve Board · Daily fitted zero-coupon, forward and par Treasury yields (1–30 years).</span></li><li><a href="/d/ebp/">Gilchrist-Zakrajšek excess bond premium (EBP)</a> <span class="m">· Federal Reserve Board（FEDS Notes 更新） · The GZ credit spread and the excess bond premium net of default risk, updated by the Fed.</span></li><li><a href="/d/h15/">Fed H.15 selected interest rates</a> <span class="m">·  · Daily key interest rates from the Federal Reserve.</span></li><li><a href="/d/ustyield/">US Treasury daily interest rates</a> <span class="m">·  · Treasury&#x27;s daily par yield curve, real yields and bill rates.</span></li><li><a href="/d/osbap/">Open Source Bond Asset Pricing</a> <span class="m">· Alexander Dickerson, Philippe Mueller, Cesare Robotti 等 · Cleaned TRACE corporate bond returns, characteristics and factors, with cleaning code.</span></li><li><a href="/d/liuwu/">Liu-Wu Treasury yield curve</a> <span class="m">· Yan Liu, Jing Cynthia Wu · Nonparametric kernel-smoothed zero-coupon yields with smaller fitting errors at the short and long ends.</span></li><li><a href="/d/acm/">NY Fed ACM term premia and other indicators</a> <span class="m">· Federal Reserve Bank of New York · Adrian-Crump-Moench term premia and other NY Fed indicators.</span></li><li><a href="/d/vix/">Cboe VIX and volatility index history</a> <span class="m">· Cboe · Daily history of VIX and related volatility indices.</span></li><li><a href="/d/vrp/">Bollerslev-Tauchen-Zhou variance risk premium (Hao Zhou)</a> <span class="m">· Hao Zhou · Variance risk premium = implied minus realized variance.</span></li><li><a href="/d/martin/">Ian Martin option-implied expected returns</a> <span class="m">· Ian Martin (LSE) · Market and stock-level expected returns from option prices (SVIX method), 1996–2025.</span></li><li><a href="/d/mofjgb/">Japan Ministry of Finance JGB interest rates</a> <span class="m">·  · Daily benchmark JGB yields by maturity from the MOF.</span></li><li><a href="/d/tdauctions/">TreasuryDirect auction query</a> <span class="m">·  · Results of every US Treasury auction.</span></li><li><a href="/d/vilkov/">Grigory Vilkov code and data</a> <span class="m">·  · Public code and data from an option-implied information researcher, incl. the qmoms Python package.</span></li><li><a href="/d/dmo/">UK Debt Management Office data (DMO)</a> <span class="m">·  · Gilt issuance, outstanding and market data.</span></li></ul><h2 id="text">Text, sentiment and news · <span lang="zh-CN">文本、情绪与新闻</span> <span class="meta">(13)</span></h2><ul class="list"><li><a href="/d/lm/">Loughran-McDonald dictionary and EDGAR text data (SRAF)</a> <span class="m">· Tim Loughran, Bill McDonald (Notre Dame) · The finance-specific sentiment dictionary, cleaned 10-K/10-Q texts and summary statistics.</span></li><li><a href="/d/bw/">Baker-Wurgler investor sentiment index</a> <span class="m">· Jeffrey Wurgler (NYU Stern) · The Baker-Wurgler sentiment index kept up to date on Jeffrey Wurgler&#x27;s homepage (SENTIMENT.xlsx), the first…</span></li><li><a href="/d/congresstext/">Congressional Record, 43rd–114th Congresses</a> <span class="m">·  · Gentzkow-Shapiro-Taddy parsed speeches and phrase counts (Stanford Libraries).</span></li><li><a href="/d/finbert/">FinBERT sentiment models (open source)</a> <span class="m">·  · BERT models fine-tuned on finance text, giving positive/negative/neutral probabilities; also…</span></li><li><a href="/d/cookson/">Tony Cookson social media investor data</a> <span class="m">· J. Anthony Cookson (Colorado) · Firm-day attention, sentiment and disagreement from social media, echo-chamber and partisan belief measures…</span></li><li><a href="/d/frl/">Firm-level Risk (Hassan-Hollander-van Lent-Tahoun)</a> <span class="m">· Tarek Hassan, Stephan Hollander, Laurence van Lent, Ahmed Tahoun 等 · Firm-quarter political risk, sentiment and topic exposures from earnings call transcripts.</span></li><li><a href="/d/gtrends/">Google Trends</a> <span class="m">· Google · Search volume index by keyword, region and time.</span></li><li><a href="/d/sci/">Social Connectedness Index (Meta Data for Good)</a> <span class="m">· Meta / Bailey, Cao, Kuchler, Stroebel, Wong · Strength of Facebook friendship links between regions.</span></li><li><a href="/d/edgarcorpus/">EDGAR-CORPUS (10-K by section)</a> <span class="m">·  · All 10-K filings 1993–2020 split by Item, ready for NLP.</span></li><li><a href="/d/gdelt/">GDELT global news event database</a> <span class="m">·  · Events, people, organizations, themes and tone extracted from multilingual global news, updated every 15…</span></li><li><a href="/d/edgarlogs/">SEC EDGAR log file data sets</a> <span class="m">·  · EDGAR server logs (partly anonymised IP) showing which filings were downloaded when.</span></li><li><a href="/d/sfnews/">SF Fed Daily News Sentiment Index</a> <span class="m">·  · Daily economic sentiment from economics articles in 16 major newspapers.</span></li><li><a href="/d/beigebook/">Fed Beige Book</a> <span class="m">·  · Qualitative reports on economic conditions in the 12 Fed districts, eight times a year.</span></li></ul><h2 id="alt">Alternative data and crypto · <span lang="zh-CN">另类数据与加密资产</span> <span class="meta">(5)</span></h2><ul class="list"><li><a href="/d/coinmetrics/">Coin Metrics community data (crypto)</a> <span class="m">·  · Daily prices, market caps and on-chain metrics for major crypto assets; community edition is free on GitHub.</span></li><li><a href="/d/oitracker/">Opportunity Insights Economic Tracker</a> <span class="m">·  · High-frequency US indicators from private data at state/county level.</span></li><li><a href="/d/defillama/">DefiLlama</a> <span class="m">·  · Free DeFi data aggregator.</span></li><li><a href="/d/wikiviews/">Wikipedia pageviews</a> <span class="m">·  · Complete hourly pageview dumps from Wikimedia, also via API.</span></li><li><a href="/d/robintrack/">Robintrack (Robinhood holder counts)</a> <span class="m">·  · Hourly snapshots of the number of Robinhood users holding each stock, May 2018–Aug 2020; discontinued but…</span></li></ul><h2 id="risk">Uncertainty and risk indices · <span lang="zh-CN">不确定性与风险指数</span> <span class="meta">(10)</span></h2><ul class="list"><li><a href="/d/epu/">Economic Policy Uncertainty (incl. China EPU)</a> <span class="m">· Scott Baker, Nicholas Bloom, Steven Davis 等 · Newspaper-based policy uncertainty indices for the US, China and 20+ countries, with category, trade and…</span></li><li><a href="/d/nfci/">Chicago Fed National Financial Conditions Index (NFCI)</a> <span class="m">·  · Weekly financial conditions index built from 105 indicators.</span></li><li><a href="/d/gpr/">Geopolitical Risk Index (Caldara-Iacoviello)</a> <span class="m">· Dario Caldara, Matteo Iacoviello · Newspaper-based geopolitical risk indices, with threats/acts components and country indices.</span></li><li><a href="/d/jln/">Jurado-Ludvigson-Ng macro and financial uncertainty</a> <span class="m">· Sydney Ludvigson (NYU) · Model-based macro, financial and real uncertainty indices at 1, 3 and 12-month horizons.</span></li><li><a href="/d/wui/">World Uncertainty Index</a> <span class="m">· Hites Ahir, Nicholas Bloom, Davide Furceri · Country uncertainty indices from EIU country reports, with trade and pandemic components.</span></li><li><a href="/d/berisk/">Bekaert-Engstrom-Xu risk aversion and uncertainty</a> <span class="m">· Geert Bekaert, Eric Engstrom, Nancy Xu · Time-varying risk aversion and economic uncertainty indices.</span></li><li><a href="/d/vlab/">NYU V-Lab (SRISK etc.)</a> <span class="m">· Robert Engle (NYU Stern Volatility Institute) · Systemic risk (SRISK), volatility forecasts, correlations and climate risk for financial institutions…</span></li><li><a href="/d/ofrfsi/">OFR Financial Stress Index</a> <span class="m">·  · Daily global financial stress index from the Treasury&#x27;s Office of Financial Research.</span></li><li><a href="/d/atlsbu/">Atlanta Fed Survey of Business Uncertainty (SBU)</a> <span class="m">·  · Monthly survey of US firms, with Bloom and Davis, eliciting subjective distributions for sales, hiring and…</span></li><li><a href="/d/patton/">Andrew Patton code page</a> <span class="m">·  · Financial econometrics Matlab code from Duke&#x27;s Andrew Patton.</span></li></ul><h2 id="corp">Corporate finance, governance, innovation · <span lang="zh-CN">公司金融、治理与创新</span> <span class="meta">(26)</span></h2><ul class="list"><li><a href="/d/kpss/">Kogan-Papanikolaou-Seru-Stoffman patent values</a> <span class="m">· Noah Stoffman 等 · Economic value of patents from stock reactions on grant dates, linked to CRSP.</span></li><li><a href="/d/hp/">Hoberg-Phillips Data Library (TNIC etc.)</a> <span class="m">· Gerard Hoberg, Gordon Phillips · Text-based industry classifications and firm-pair similarity from 10-K product descriptions, plus fluidity…</span></li><li><a href="/d/ritter/">Jay Ritter IPO data</a> <span class="m">· Jay Ritter (Florida) · IPO counts, first-day returns, founding dates, underwriter rankings and international underpricing.</span></li><li><a href="/d/damodaran/">Damodaran Online</a> <span class="m">· Aswath Damodaran (NYU Stern) · Industry cost of capital, betas, multiples and margins by region; implied equity risk premium history…</span></li><li><a href="/d/edinet/">EDINET (Japan FSA electronic disclosure)</a> <span class="m">·  · Statutory filings of Japanese listed companies: Japan&#x27;s EDGAR.</span></li><li><a href="/d/dime/">DIME: Database on Ideology, Money in Politics, and Elections (Bonica)</a> <span class="m">· Adam Bonica (Stanford) · Over 850 million itemised contributions by individuals and organisations to US local, state and federal…</span></li><li><a href="/d/cfo/">Duke/Richmond Fed CFO Survey</a> <span class="m">· Duke Fuqua, Richmond Fed, Atlanta Fed · Quarterly survey of CFOs on optimism, investment, hiring, prices and expected returns.</span></li><li><a href="/d/patentsview/">USPTO Open Data Portal (incl. former PatentsView data)</a> <span class="m">·  · PatentsView bulk data moved into the USPTO Open Data Portal; since June 2026 a free USPTO.gov account with…</span></li><li><a href="/d/companieshouse/">Companies House free company data product</a> <span class="m">·  · Bulk download of basic information on all UK registered companies, including private firms.</span></li><li><a href="/d/hkexnews/">HKEXnews</a> <span class="m">·  · HKEX platform for listed company announcements and disclosure of interests.</span></li><li><a href="/d/opendart/">OPENDART (Korea FSS disclosure API)</a> <span class="m">·  · Official API for Korean company filings and financials.</span></li><li><a href="/d/enterprise/">World Bank Enterprise Surveys</a> <span class="m">·  · Firm-level surveys in 150+ countries on finance, corruption, infrastructure and the business environment.</span></li><li><a href="/d/gleif/">GLEIF LEI Golden Copy</a> <span class="m">·  · Free full download of the global LEI registry, including parent relationships.</span></li><li><a href="/d/openfigi/">OpenFIGI identifier mapping</a> <span class="m">·  · Free API mapping ISIN, CUSIP, SEDOL and tickers to FIGIs.</span></li><li><a href="/d/formd/">SEC Form D data sets</a> <span class="m">·  · Structured data from exempt private offering notices (Reg D).</span></li><li><a href="/d/bfs/">Census Business Formation Statistics (BFS)</a> <span class="m">·  · High-frequency new business applications from EIN filings.</span></li><li><a href="/d/qfr/">Census Quarterly Financial Report (QFR)</a> <span class="m">·  · Aggregate quarterly income statements and balance sheets of US corporations by industry and size.</span></li><li><a href="/d/medsl/">MIT Election Data and Science Lab</a> <span class="m">·  · US presidential, congressional, state and county election returns (hosted on Harvard Dataverse).</span></li><li><a href="/d/opensanctions/">OpenSanctions</a> <span class="m">·  · Consolidated database of global sanctions lists, PEPs and crime-linked entities.</span></li><li><a href="/d/wms/">World Management Survey</a> <span class="m">·  · First cross-country, cross-industry dataset on the quality of management practices (LSE CEP).</span></li><li><a href="/d/cbp/">County Business Patterns</a> <span class="m">·  · US establishments, employment and payroll by industry at county and ZIP level.</span></li><li><a href="/d/fec/">FEC campaign finance data</a> <span class="m">·  · Raw individual and PAC contributions and spending in US federal elections.</span></li><li><a href="/d/courtlistener/">CourtListener (Free Law Project)</a> <span class="m">·  · Free US case law and federal dockets (incl. the RECAP PACER archive).</span></li><li><a href="/d/ceodismissal/">Open-source CEO Dismissal Database 1992–2023 (Gentry et al.)</a> <span class="m">·  · Open database of CEO departures in S&amp;P 1500 firms, hand-coded as forced or voluntary.</span></li><li><a href="/d/violation/">Violation Tracker (corporate penalties)</a> <span class="m">·  · Database of corporate misconduct cases: banking, consumer protection, contracting, environment, wage and…</span></li><li><a href="/d/opensecrets/">OpenSecrets campaign finance and lobbying data</a> <span class="m">·  · Bulk data on US federal political contributions and lobbying.</span></li></ul><h2 id="inst">Institutions and market structure · <span lang="zh-CN">机构投资者与市场结构</span> <span class="meta">(22)</span></h2><ul class="list"><li><a href="/d/sec13f/">SEC Form 13F data sets</a> <span class="m">·  · Structured quarterly institutional holdings extracted by the SEC from 13F filings.</span></li><li><a href="/d/koijenyogo/">Koijen-Yogo demand system code and data</a> <span class="m">· Ralph Koijen (Chicago Booth) &amp; Motohiro Yogo (Princeton) · Authors&#x27; code and derived data for demand system asset pricing: estimate institutions&#x27; demand for stock…</span></li><li><a href="/d/bushee/">Bushee institutional investor classification</a> <span class="m">· Brian Bushee (Wharton) · Classifies 13F institutions by trading behaviour (transient, quasi-indexer, dedicated; also investment style…</span></li><li><a href="/d/ringgenberg/">Matthew Ringgenberg data (short interest index etc.)</a> <span class="m">· Matthew Ringgenberg (Utah) · Aggregate short interest index and replication packages for index fund papers.</span></li><li><a href="/d/cot/">CFTC Commitments of Traders (COT)</a> <span class="m">·  · Weekly futures and options positions by trader type.</span></li><li><a href="/d/formadv/">SEC Form ADV investment adviser data</a> <span class="m">· U.S. SEC · Form ADV filings of SEC-registered investment advisers and exempt reporting advisers (including hedge fund…</span></li><li><a href="/d/finra/">FINRA data (short sales, ATS/OTC transparency)</a> <span class="m">·  · Free daily short sale volume, semi-monthly short interest and weekly ATS (dark pool) volumes.</span></li><li><a href="/d/ici/">ICI fund statistics</a> <span class="m">·  · Weekly/monthly aggregate flows and assets for US mutual funds, ETFs and money market funds.</span></li><li><a href="/d/jpx/">Japan Exchange Group (JPX) equity market statistics</a> <span class="m">·  · Official market statistics of the Tokyo Stock Exchange.</span></li><li><a href="/d/nse/">National Stock Exchange of India reports</a> <span class="m">·  · Archive of NSE daily market reports.</span></li><li><a href="/d/krx/">Korea Exchange data system (KRX Data)</a> <span class="m">·  · KRX official market data platform.</span></li><li><a href="/d/ofrhf/">OFR Hedge Fund Monitor</a> <span class="m">·  · Aggregated US hedge fund statistics from regulatory data such as SEC Form PF.</span></li><li><a href="/d/primarydealer/">NY Fed primary dealer statistics</a> <span class="m">·  · Weekly positions, transactions and financing of primary dealers (FR 2004).</span></li><li><a href="/d/nport/">SEC Form N-PORT data sets</a> <span class="m">·  · Structured monthly portfolio holdings of registered funds (mutual funds, ETFs).</span></li><li><a href="/d/ftd/">SEC fails-to-deliver data</a> <span class="m">·  · Daily fails-to-deliver balances by security.</span></li><li><a href="/d/esma/">ESMA databases and registers</a> <span class="m">·  · Regulatory registers and data from the European Securities and Markets Authority.</span></li><li><a href="/d/cftcswaps/">CFTC Weekly Swaps Report</a> <span class="m">·  · Weekly aggregates of US swaps notional and volumes.</span></li><li><a href="/d/sifma/">SIFMA statistics</a> <span class="m">·  · US securities industry statistics on bond and equity issuance, trading and outstanding.</span></li><li><a href="/d/wfe/">World Federation of Exchanges statistics (WFE)</a> <span class="m">·  · Market cap, turnover and listings of exchanges worldwide.</span></li><li><a href="/d/hkexstats/">HKEX market statistics</a> <span class="m">·  · HKEX monthly market highlights and statistics reports.</span></li><li><a href="/d/sfc/">Hong Kong SFC statistics</a> <span class="m">·  · Statistics on Hong Kong&#x27;s securities and futures industry and markets.</span></li><li><a href="/d/midas/">SEC market structure metrics by security (MIDAS)</a> <span class="m">·  · Daily market structure metrics per security and exchange, Jan 2012–Sep 2026, in quarterly files.</span></li></ul><h2 id="household">Household finance and real estate · <span lang="zh-CN">家庭金融与房地产</span> <span class="meta">(20)</span></h2><ul class="list"><li><a href="/d/scf/">Fed Survey of Consumer Finances (SCF)</a> <span class="m">·  · Triennial survey of US household balance sheets, the standard microdata for household finance.</span></li><li><a href="/d/findex/">Global Findex Database</a> <span class="m">·  · World Bank survey of how adults save, borrow, pay and manage risk; latest edition 2025.</span></li><li><a href="/d/sce/">NY Fed Survey of Consumer Expectations (SCE)</a> <span class="m">·  · Monthly rotating panel on household expectations of inflation, income, house prices and credit, with public…</span></li><li><a href="/d/hmda/">HMDA mortgage data</a> <span class="m">·  · Loan-level data on nearly all US mortgage applications, free.</span></li><li><a href="/d/z1/">Fed Financial Accounts (Z.1) and Distributional Financial Accounts</a> <span class="m">·  · Flow of funds and balance sheets by sector; DFA splits households by wealth percentile.</span></li><li><a href="/d/hhdc/">NY Fed Household Debt and Credit Report</a> <span class="m">·  · Aggregate household debt statistics from the Equifax Consumer Credit Panel.</span></li><li><a href="/d/freddie/">Freddie Mac Single-Family Loan-Level Dataset (and Fannie Mae equivalent)</a> <span class="m">·  · Origination and monthly performance for GSE fixed-rate mortgages; free registration.</span></li><li><a href="/d/zillow/">Zillow Research housing data</a> <span class="m">·  · Home value (ZHVI) and rent (ZORI) indices plus inventory and sales by ZIP, county, city and metro.</span></li><li><a href="/d/fhfa/">FHFA House Price Index</a> <span class="m">·  · Repeat-sales house price indices from GSE loans, at national to census-tract level.</span></li><li><a href="/d/oi/">Opportunity Insights data</a> <span class="m">·  · County, ZIP and school-level mobility, social capital and real-time economic tracker data.</span></li><li><a href="/d/irssoi/">IRS SOI individual income tax ZIP code data</a> <span class="m">·  · Individual income tax returns aggregated by ZIP code.</span></li><li><a href="/d/g19/">Fed G.19 consumer credit</a> <span class="m">·  · Monthly US consumer credit outstanding (revolving and non-revolving).</span></li><li><a href="/d/dfa/">Fed Distributional Financial Accounts (DFA)</a> <span class="m">·  · Quarterly Z.1 household balance sheet split by income, wealth, age, race and more.</span></li><li><a href="/d/shed/">Fed Survey of Household Economics and Decisionmaking (SHED)</a> <span class="m">·  · Annual survey of US adults&#x27; financial well-being and risks.</span></li><li><a href="/d/cfpb/">CFPB Consumer Complaint Database</a> <span class="m">·  · Consumer complaints about US financial products and companies.</span></li><li><a href="/d/fanniemae/">Fannie Mae Single-Family Loan Performance Data</a> <span class="m">·  · Origination and monthly performance of fixed-rate mortgages acquired by Fannie Mae.</span></li><li><a href="/d/redfin/">Redfin housing market data center</a> <span class="m">·  · Free US housing market data from Redfin.</span></li><li><a href="/d/dallashp/">Dallas Fed International House Price Database</a> <span class="m">·  · Comparable quarterly house prices, rents and income across countries.</span></li><li><a href="/d/landregistry/">HM Land Registry Price Paid Data</a> <span class="m">·  · Every residential property sale in England and Wales.</span></li><li><a href="/d/cmhc/">CMHC housing data</a> <span class="m">·  · Canadian housing starts, rents, mortgages and housing finance data.</span></li></ul><h2 id="bank">Banks and intermediaries · <span lang="zh-CN">银行与金融中介</span> <span class="meta">(12)</span></h2><ul class="list"><li><a href="/d/npw/">FFIEC National Information Center (NIC)</a> <span class="m">·  · Structure, relationships and history of US banks and holding companies.</span></li><li><a href="/d/ffiec/">FFIEC Call Reports and FR Y-9C</a> <span class="m">· FFIEC / Federal Reserve · Quarterly balance sheets and income statements for all US commercial banks and bank holding companies.</span></li><li><a href="/d/sod/">FDIC Summary of Deposits</a> <span class="m">· FDIC · Branch-level deposits and locations for all FDIC-insured institutions as of June 30 each year.</span></li><li><a href="/d/fdicfail/">FDIC failed bank list and BankFind</a> <span class="m">·  · Failed banks since 1934 with dates and acquirers, plus history and financials for all insured institutions.</span></li><li><a href="/d/ofrstfm/">OFR Short-term Funding Monitor</a> <span class="m">·  · Data on US repo, money market funds, commercial paper and other short-term funding.</span></li><li><a href="/d/ncua/">NCUA credit union call report data</a> <span class="m">·  · Quarterly financial statements of all federally insured US credit unions.</span></li><li><a href="/d/fdicqbp/">FDIC Quarterly Banking Profile</a> <span class="m">·  · FDIC quarterly aggregate statistics on insured institutions.</span></li><li><a href="/d/h8/">Fed H.8 assets and liabilities of commercial banks</a> <span class="m">·  · Weekly estimates of aggregate US commercial bank balance sheets.</span></li><li><a href="/d/eba/">EBA EU-wide transparency exercise</a> <span class="m">·  · Bank-level capital, exposure and asset quality data for large EU banks.</span></li><li><a href="/d/scoos/">Fed Senior Credit Officer Opinion Survey on Dealer Financing Terms (SCOOS)</a> <span class="m">·  · Quarterly survey of dealers on securities financing and OTC derivatives terms for clients.</span></li><li><a href="/d/stresstest/">Fed stress test results</a> <span class="m">·  · Scenarios and bank-level results of annual supervisory stress tests.</span></li><li><a href="/d/apra/">APRA statistics</a> <span class="m">·  · Prudential statistics on Australian banks, insurers and superannuation.</span></li></ul><h2 id="mp">Monetary policy and central banks · <span lang="zh-CN">货币政策与央行</span> <span class="meta">(14)</span></h2><ul class="list"><li><a href="/d/ramey/">Valerie Ramey data</a> <span class="m">·  · Macro shock and historical data with replication programs from Ramey&#x27;s page.</span></li><li><a href="/d/jkshocks/">Jarociński-Karadi ECB monetary policy and information shocks (updated)</a> <span class="m">·  · Splits high-frequency rate and stock surprises around ECB meetings into policy and central bank information…</span></li><li><a href="/d/rstar/">NY Fed natural rate estimates (HLW r*)</a> <span class="m">·  · Natural rate of interest estimates from the Holston-Laubach-Williams model.</span></li><li><a href="/d/wuxia/">Wu-Xia shadow federal funds rate</a> <span class="m">·  · Shadow rate measuring US monetary policy stance at the zero lower bound.</span></li><li><a href="/d/h41/">Fed H.4.1 balance sheet</a> <span class="m">·  · Weekly Federal Reserve balance sheet and factors affecting reserves.</span></li><li><a href="/d/bswanson/">Bauer-Swanson monetary policy surprises (SF Fed)</a> <span class="m">·  · High-frequency monetary policy shocks from rate futures around FOMC announcements and Chair speeches…</span></li><li><a href="/d/jk/">Jarociński-Karadi monetary policy and information shocks</a> <span class="m">·  · Splits FOMC/ECB surprises into pure policy shocks and central bank information shocks using co-movement of…</span></li><li><a href="/d/fomc/">FOMC historical materials (statements, minutes, transcripts, Greenbook)</a> <span class="m">·  · All public FOMC texts and materials, the corpus for central bank communication research.</span></li><li><a href="/d/ecbdata/">ECB Data Portal</a> <span class="m">·  · Euro area money, banking, markets and balance of payments statistics (formerly SDW).</span></li><li><a href="/d/sloos/">Fed Senior Loan Officer Opinion Survey (SLOOS)</a> <span class="m">·  · Quarterly survey of banks on lending standards, terms and loan demand.</span></li><li><a href="/d/hkma/">HKMA data and statistics</a> <span class="m">·  · Hong Kong monetary, banking and market statistics.</span></li><li><a href="/d/nyfedrates/">NY Fed reference rates</a> <span class="m">·  · Official overnight reference rates published by the New York Fed.</span></li><li><a href="/d/clevie/">Cleveland Fed inflation expectations</a> <span class="m">·  · Model-based inflation expectations and real rates from Treasury yields, inflation data, swaps and surveys.</span></li><li><a href="/d/ecbspf/">ECB Survey of Professional Forecasters (ECB SPF)</a> <span class="m">·  · Quarterly professional forecasts of euro area inflation, growth and unemployment, with individual responses…</span></li></ul><h2 id="esg">Climate and ESG · <span lang="zh-CN">气候与 ESG</span> <span class="meta">(15)</span></h2><ul class="list"><li><a href="/d/ccexpo/">Firm-level Climate Change Exposure (OSF fd6jq)</a> <span class="m">· Zacharias Sautner, Laurence van Lent, Grigory Vilkov, Ruishen Zhang · Firm-level climate exposure, risk and sentiment from earnings calls, split into opportunity, physical and…</span></li><li><a href="/d/ghgrp/">EPA GHGRP and Toxics Release Inventory (TRI)</a> <span class="m">·  · Facility-level greenhouse gas and toxic chemical emissions in the US, public.</span></li><li><a href="/d/noaa/">NOAA Storm Events Database</a> <span class="m">·  · County-level records of extreme weather events, casualties and property damage.</span></li><li><a href="/d/emdat/">EM-DAT international disaster database</a> <span class="m">·  · Global disaster event database maintained by CRED (UCLouvain).</span></li><li><a href="/d/ndgain/">ND-GAIN Country Index</a> <span class="m">·  · Notre Dame index of climate vulnerability and adaptation readiness.</span></li><li><a href="/d/gcp/">Global Carbon Budget (Global Carbon Project)</a> <span class="m">·  · Annual global and national CO2 emissions and sinks.</span></li><li><a href="/d/climatewatch/">Climate Watch (WRI)</a> <span class="m">·  · Country GHG emissions and climate commitments.</span></li><li><a href="/d/openfema/">OpenFEMA data sets</a> <span class="m">·  · Open data from the US Federal Emergency Management Agency.</span></li><li><a href="/d/ceads/">CEADs Carbon Emission Accounts and Datasets</a> <span class="m">·  · Chinese national, provincial and city carbon inventories and input-output tables.</span></li><li><a href="/d/eia/">US Energy Information Administration Open Data (EIA)</a> <span class="m">·  · API for US energy production, consumption, prices and emissions.</span></li><li><a href="/d/tri/">EPA Toxics Release Inventory (TRI)</a> <span class="m">·  · Plant-level US toxic chemical releases and waste management.</span></li><li><a href="/d/sbti/">Science Based Targets initiative (SBTi) target data</a> <span class="m">·  · Public list of companies&#x27; science-based targets and net-zero commitments.</span></li><li><a href="/d/icap/">ICAP allowance price explorer</a> <span class="m">·  · Allowance prices in the world&#x27;s main emissions trading systems.</span></li><li><a href="/d/carbonpricing/">World Bank Carbon Pricing Dashboard</a> <span class="m">·  · Coverage, prices and revenues of carbon taxes and ETSs worldwide.</span></li><li><a href="/d/ngfs/">NGFS Scenarios Portal</a> <span class="m">·  · Climate transition and physical risk scenarios from the Network for Greening the Financial System.</span></li></ul><h2 id="macro">Macro and international finance · <span lang="zh-CN">宏观金融与国际金融</span> <span class="meta">(24)</span></h2><ul class="list"><li><a href="/d/shiller/">Robert Shiller online data</a> <span class="m">· Robert Shiller (Yale) · Long-run US stock prices, dividends, earnings, CPI, interest rates and CAPE.</span></li><li><a href="/d/jst/">Jordà-Schularick-Taylor Macrohistory Database</a> <span class="m">· Òscar Jordà, Moritz Schularick, Alan Taylor · 50+ macro-financial variables for 18 advanced economies since 1870.</span></li><li><a href="/d/imf/">IMF data (IFS, BOP, DOTS, COFER)</a> <span class="m">·  · All IMF statistics are free: international financial statistics, balance of payments, trade, reserve…</span></li><li><a href="/d/wdi/">World Bank World Development Indicators (WDI)</a> <span class="m">·  · The World Bank&#x27;s flagship cross-country database: ~1,400 indicators for 200+ economies.</span></li><li><a href="/d/wid/">World Inequality Database (WID)</a> <span class="m">·  · Long-run income and wealth distribution series by country.</span></li><li><a href="/d/maddison/">Maddison Historical Statistics</a> <span class="m">·  · Very long-run GDP per capita and population from Groningen.</span></li><li><a href="/d/tic/">Treasury International Capital (TIC) System</a> <span class="m">·  · Official data on cross-border securities transactions and holdings between the US and abroad.</span></li><li><a href="/d/fredmd/">FRED-MD / FRED-QD</a> <span class="m">·  · McCracken-Ng monthly (~130 series) and quarterly (~250 series) macro panels with monthly vintages.</span></li><li><a href="/d/gscpi/">NY Fed Global Supply Chain Pressure Index (GSCPI)</a> <span class="m">·  · Monthly global supply chain pressure index built from 27 variables incl. freight costs and PMI delivery times.</span></li><li><a href="/d/rr/">Reinhart-Rogoff financial crisis data</a> <span class="m">· Carmen Reinhart · Dates of banking, currency, inflation and sovereign debt crises, and long public debt series.</span></li><li><a href="/d/pwt/">Penn World Table</a> <span class="m">·  · Cross-country comparable real output, capital, TFP and price levels.</span></li><li><a href="/d/gmd/">Global Macro Database</a> <span class="m">·  · Open long-run macro database combining 100+ sources for 240+ economies.</span></li><li><a href="/d/ewn/">Lane-Milesi-Ferretti External Wealth of Nations</a> <span class="m">·  · Long-run estimates of countries&#x27; external assets and liabilities by type.</span></li><li><a href="/d/kaopen/">Chinn-Ito capital account openness index (KAOPEN)</a> <span class="m">·  · De jure capital account openness from the IMF AREAER.</span></li><li><a href="/d/irr/">Ilzetzki-Reinhart-Rogoff exchange rate regimes</a> <span class="m">·  · De facto exchange rate regime classification and anchor currencies.</span></li><li><a href="/d/lettau/">Martin Lettau data (cay)</a> <span class="m">· Martin Lettau (Berkeley) · The consumption-wealth ratio cay and its updates.</span></li><li><a href="/d/boeresearch/">Bank of England research datasets</a> <span class="m">·  · Topic datasets assembled by BoE researchers, including the famous millennium of UK macro data.</span></li><li><a href="/d/wgi/">Worldwide Governance Indicators (WGI)</a> <span class="m">·  · Country governance quality on six dimensions.</span></li><li><a href="/d/comtrade/">UN Comtrade</a> <span class="m">·  · Official country-to-country trade by commodity.</span></li><li><a href="/d/unctad/">UNCTADstat Data Hub</a> <span class="m">·  · UNCTAD statistics on trade, investment and development.</span></li><li><a href="/d/owid/">Our World in Data</a> <span class="m">·  · Cross-country data and charts from an Oxford-based team; everything downloadable.</span></li><li><a href="/d/vdem/">V-Dem dataset</a> <span class="m">·  · One of the most detailed datasets on political institutions worldwide.</span></li><li><a href="/d/kclmci/">Kansas City Fed Labor Market Conditions Indicators (LMCI)</a> <span class="m">·  · Two indicators distilled from 24 labour market variables.</span></li><li><a href="/d/measuringworth/">MeasuringWorth</a> <span class="m">·  · Long-run GDP, prices, wages, interest rates and stock indices for the US, UK and others.</span></li></ul><h2 id="china">China · <span lang="zh-CN">中国市场</span> <span class="meta">(18)</span></h2><ul class="list"><li><a href="/d/cninfo/">CNINFO (official A-share disclosure platform)</a> <span class="m">· 深圳证券信息有限公司 · Full texts of all A-share listed company announcements.</span></li><li><a href="/d/akshare/">AKShare open-source financial data API</a> <span class="m">· AKShare 开源社区 · Open-source Python library with about 1,000 interfaces for stocks, futures, options, funds, bonds, FX and…</span></li><li><a href="/d/pboc/">PBoC and National Bureau of Statistics data</a> <span class="m">· 中国人民银行、国家统计局 · Official Chinese macro, price, regional and monetary statistics.</span></li><li><a href="/d/chinabond/">ChinaBond yield curves</a> <span class="m">· 中央国债登记结算公司 · Public yield curves for Chinese government, policy bank, corporate and LGFV bonds.</span></li><li><a href="/d/atlchina/">Chang-Chen-Waggoner-Zha China macro data (Atlanta Fed)</a> <span class="m">· Federal Reserve Bank of Atlanta (CQER) · Quarterly Chinese macro series rebuilt to standard definitions and kept up to date.</span></li><li><a href="/d/sse/">SSE and SZSE statistics</a> <span class="m">· 上海证券交易所、深圳证券交易所 · Exchange statistics on trading, margin financing and indices.</span></li><li><a href="/d/cepu_hl/">Huang-Luk China Economic Policy Uncertainty</a> <span class="m">·  · China EPU and category indices from 10 mainland newspapers.</span></li><li><a href="/d/chfs/">China Household Finance Survey (CHFS)</a> <span class="m">·  · National household finance microdata from SWUFE; free for academics on application.</span></li><li><a href="/d/cfps/">China Family Panel Studies (CFPS)</a> <span class="m">·  · Peking University national panel: 25 provinces, target 16,000 households, at individual, household and…</span></li><li><a href="/d/pkudfiic/">Peking University Digital Financial Inclusion Index</a> <span class="m">·  · Province, city and county index compiled by PKU&#x27;s Institute of Digital Finance with Ant Group.</span></li><li><a href="/d/charls/">China Health and Retirement Longitudinal Study (CHARLS)</a> <span class="m">·  · National panel of Chinese adults aged 45+, run by PKU&#x27;s National School of Development.</span></li><li><a href="/d/cgss/">Chinese General Social Survey (CGSS)</a> <span class="m">·  · National repeated cross-section survey run by Renmin University.</span></li><li><a href="/d/baostock/">BaoStock</a> <span class="m">·  · Free, no-registration Python API for historical A-share data.</span></li><li><a href="/d/szse/">Shenzhen Stock Exchange market data</a> <span class="m">·  · Official SZSE market statistics.</span></li><li><a href="/d/chinamoney/">ChinaMoney (CFETS)</a> <span class="m">·  · Official site of the China Foreign Exchange Trade System.</span></li><li><a href="/d/safe/">SAFE statistics (China)</a> <span class="m">·  · Official Chinese balance of payments, reserves, external debt and bank FX settlement.</span></li><li><a href="/d/pbcstats/">PBoC Survey and Statistics Department</a> <span class="m">·  · Official financial statistics releases of the People&#x27;s Bank of China.</span></li><li><a href="/d/amac/">Asset Management Association of China (AMAC)</a> <span class="m">·  · Registration and statistics for China&#x27;s mutual and private fund industry.</span></li></ul><h2 id="official">Official data platforms · <span lang="zh-CN">官方数据平台</span> <span class="meta">(28)</span></h2><ul class="list"><li><a href="/d/fred/">FRED / ALFRED (St. Louis Fed)</a> <span class="m">· Federal Reserve Bank of St. Louis · 800k+ macro and financial time series; ALFRED keeps real-time vintages.</span></li><li><a href="/d/edgar/">SEC EDGAR and DERA datasets</a> <span class="m">· U.S. SEC · Full filing texts plus structured XBRL financials, 13F holdings, insider transactions and fails-to-deliver.</span></li><li><a href="/d/bis/">BIS statistics</a> <span class="m">· Bank for International Settlements · Cross-border banking, credit gaps, property prices, exchange rates and policy rates.</span></li><li><a href="/d/bea/">US Bureau of Economic Analysis (BEA)</a> <span class="m">·  · US national, industry and regional accounts.</span></li><li><a href="/d/bls/">US Bureau of Labor Statistics (BLS)</a> <span class="m">·  · Data on jobs, prices, wages and productivity.</span></li><li><a href="/d/phil/">Philadelphia Fed SPF, Livingston and real-time data</a> <span class="m">· Federal Reserve Bank of Philadelphia · Professional forecaster surveys, real-time macro data and the ADS business conditions index.</span></li><li><a href="/d/umich/">University of Michigan Surveys of Consumers</a> <span class="m">· University of Michigan · Consumer sentiment, inflation expectations and respondent-level microdata.</span></li><li><a href="/d/boj/">Bank of Japan Time-Series Data Search</a> <span class="m">·  · Official BOJ statistics database; search by topic and download series.</span></li><li><a href="/d/boe/">Bank of England Database</a> <span class="m">·  · BoE time series on rates, money, credit and exchange rates.</span></li><li><a href="/d/gfdd/">World Bank FinData (successor to GFDD)</a> <span class="m">· World Bank · New World Bank financial development dataset: 218 economies, 67 indicators, updated yearly.</span></li><li><a href="/d/estat/">e-Stat: Portal Site of Official Statistics of Japan</a> <span class="m">·  · Single gateway to Japanese government statistics, with an API.</span></li><li><a href="/d/ons/">UK Office for National Statistics (ONS)</a> <span class="m">·  · Official UK economic and social statistics.</span></li><li><a href="/d/eurostat/">Eurostat database</a> <span class="m">·  · Official EU statistics for member states and regions.</span></li><li><a href="/d/bundesbank/">Deutsche Bundesbank time series databases</a> <span class="m">·  · German central bank series on rates, banking, capital markets and macro.</span></li><li><a href="/d/bdf/">Banque de France Webstat</a> <span class="m">·  · Statistics portal of the French central bank.</span></li><li><a href="/d/rbi/">Reserve Bank of India DBIE</a> <span class="m">·  · RBI&#x27;s official database on the Indian economy.</span></li><li><a href="/d/bocvalet/">Bank of Canada Valet API</a> <span class="m">·  · Open data API of the Bank of Canada.</span></li><li><a href="/d/ecos/">Bank of Korea ECOS</a> <span class="m">·  · BOK&#x27;s official statistics database with an English interface and Open API.</span></li><li><a href="/d/rba/">Reserve Bank of Australia statistical tables</a> <span class="m">·  · Official RBA statistics.</span></li><li><a href="/d/snb/">Swiss National Bank data portal</a> <span class="m">·  · Official SNB statistics.</span></li><li><a href="/d/bcb/">Banco Central do Brasil SGS</a> <span class="m">·  · Tens of thousands of Brazilian macro-financial series.</span></li><li><a href="/d/oecd/">OECD Data Explorer</a> <span class="m">·  · New gateway to all OECD statistics.</span></li><li><a href="/d/fiscaldata/">US Treasury Fiscal Data</a> <span class="m">·  · Single portal and API for federal fiscal data.</span></li><li><a href="/d/esri/">Japan Cabinet Office ESRI statistics</a> <span class="m">·  · Japan&#x27;s national accounts, business cycle indices and consumer confidence.</span></li><li><a href="/d/mospi/">India Ministry of Statistics (MoSPI)</a> <span class="m">·  · India&#x27;s official statistics agency.</span></li><li><a href="/d/censtatd/">Hong Kong Census and Statistics Department</a> <span class="m">·  · Official Hong Kong statistics.</span></li><li><a href="/d/kosis/">Korean Statistical Information Service (KOSIS)</a> <span class="m">·  · Korea&#x27;s national statistics portal.</span></li><li><a href="/d/abs/">Australian Bureau of Statistics (ABS)</a> <span class="m">·  · Official Australian statistics.</span></li></ul><h2 id="ai">Artificial intelligence · <span lang="zh-CN">人工智能</span> <span class="meta">(18)</span></h2><ul class="list"><li><a href="/d/aioe/">AI Occupational Exposure (AIOE, Felten-Raj-Seamans)</a> <span class="m">·  · Exposure of occupations, industries and regions to advances in AI capabilities.</span></li><li><a href="/d/gptsgpts/">GPTs are GPTs exposure data</a> <span class="m">·  · Task- and occupation-level LLM exposure from Eloundou, Manning, Mishkin and Rock.</span></li><li><a href="/d/anthropic_ei/">Anthropic Economic Index data</a> <span class="m">·  · Privacy-preserving statistics of Claude usage across O*NET tasks and occupations, released several times.</span></li><li><a href="/d/phrasebank/">Financial PhraseBank</a> <span class="m">·  · Human-labelled sentiment of financial news sentences; the standard financial NLP benchmark.</span></li><li><a href="/d/aipd/">USPTO Artificial Intelligence Patent Dataset (AIPD)</a> <span class="m">·  · AI-related US patents and applications identified by machine learning, tagged by AI technology.</span></li><li><a href="/d/fomccomm/">Trillion Dollar Words: FOMC hawkish-dovish dataset</a> <span class="m">·  · Human hawkish/dovish/neutral labels on sentences from FOMC statements, minutes and speeches.</span></li><li><a href="/d/convfinqa/">ConvFinQA conversational financial QA</a> <span class="m">·  · Multi-turn numerical reasoning over earnings reports, built on FinQA.</span></li><li><a href="/d/tatqa/">TAT-QA tabular and textual QA</a> <span class="m">·  · 16,552 questions over 2,757 hybrid table-text contexts from real financial reports.</span></li><li><a href="/d/financebench/">FinanceBench</a> <span class="m">·  · Open-sample benchmark of open-book financial QA over public filings (10-K, 10-Q, 8-K, earnings calls).</span></li><li><a href="/d/twitterfin/">Twitter financial news sentiment</a> <span class="m">·  · Bullish/bearish/neutral labels on finance-related English tweets.</span></li><li><a href="/d/fnspid/">FNSPID financial news and stock price dataset</a> <span class="m">·  · Large-scale dataset aligning financial news with S&amp;P 500 stock prices.</span></li><li><a href="/d/fingpt/">FinGPT open-source financial LLMs</a> <span class="m">·  · Open-source financial LLM framework, fine-tuning data and model weights (Hugging Face).</span></li><li><a href="/d/pixiu/">PIXIU / FinBen financial LLM evaluation</a> <span class="m">·  · Open financial LLM, instruction data and multi-task benchmark.</span></li><li><a href="/d/epoch/">Epoch AI data</a> <span class="m">·  · Training compute, parameters, data and cost of notable AI models.</span></li><li><a href="/d/finqa/">FinQA financial numerical reasoning</a> <span class="m">·  · Question answering with reasoning programs over S&amp;P 500 earnings reports.</span></li><li><a href="/d/oecdai/">OECD.AI Policy Observatory data</a> <span class="m">·  · Cross-country indicators on AI R&amp;D, investment, talent, patents and policy.</span></li><li><a href="/d/aiindex/">Stanford AI Index</a> <span class="m">·  · Stanford HAI&#x27;s annual AI Index with public underlying data.</span></li><li><a href="/d/manelalab/">ChronoBERT / ChronoGPT (chronologically consistent LLMs)</a> <span class="m">·  · Language models trained with time cut-offs, avoiding look-ahead bias in return prediction.</span></li></ul>
+</main>
+<footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
+本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
+Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+</body>
+</html>

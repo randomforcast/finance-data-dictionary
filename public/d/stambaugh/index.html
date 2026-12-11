@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robert Stambaugh data (liquidity, mispricing, China factors) · free data guide | Finance Research Data Dictionary</title>
+<meta name="description" content="Robert Stambaugh data (liquidity, mispricing, China factors): Liquidity factor, the M-4 mispricing factor model, and the CH-3/CH-4 China factors.">
+<link rel="canonical" href="https://finance-data-dictionary.pages.dev/d/stambaugh/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Research Data Dictionary">
+<meta property="og:title" content="Robert Stambaugh data (liquidity, mispricing, China factors) · free data guide | Finance Research Data Dictionary">
+<meta property="og:description" content="Robert Stambaugh data (liquidity, mispricing, China factors): Liquidity factor, the M-4 mispricing factor model, and the CH-3/CH-4 China factors.">
+<meta property="og:url" content="https://finance-data-dictionary.pages.dev/d/stambaugh/">
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#e7e9ee);--mute:light-dark(#5b6170,#a0a6b4);--line:light-dark(#e3e5ea,#2a2e36);--soft:light-dark(#f5f6f8,#1a1d22);--blue:light-dark(#1f56c4,#7aa7ff);--ok:light-dark(#1d7a3a,#6fcf8f)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}
+header,main,footer{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+header .site{font-weight:600;font-size:17px;color:var(--ink)}header .sp{flex:1}header a.o{font-size:13.5px}
+main{padding-top:14px;padding-bottom:40px}
+.crumb{font-size:13px;color:var(--mute);margin:0 0 6px}
+h1{font-size:23px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:17px;margin:26px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:14px;margin:16px 0 4px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.meta{color:var(--mute);font-size:13.5px;margin:0 0 10px}
+.ok{color:var(--ok)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:14px;background:var(--bg)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c0e12)}
+dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;margin:8px 0}dt{color:var(--mute);font-size:14px}dd{margin:0}
+@media (max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:6px}}
+ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
+.list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "@id": "https://finance-data-dictionary.pages.dev/d/stambaugh/",
+ "name": "Robert Stambaugh data (liquidity, mispricing, China factors)",
+ "alternateName": "Robert Stambaugh 数据页（流动性、错误定价、中国因子）",
+ "description": "Liquidity factor, the M-4 mispricing factor model, and the CH-3/CH-4 China factors. Files: liq_data_1962_2025.txt: Pástor-Stambaugh liquidity (level, innovations, traded factor); M4.csv / M4d.csv: Stambaugh-Yuan M-4 factors (monthly/daily); Misp_Score.zip: Stambaugh-Yu-Yuan stock-level mispricing scores with documentation; CH-3 China factors: monthly (updated version via mingshiim database), daily to 2021; CH-4 monthly/daily to 2021; Size and Value in China appendix: data items and WIND mappings. Uses: Measure liquidity risk exposure of hedge funds and mutual funds; Use M-4 instead of FF5 as a benchmark for new anomalies; Compute A-share alphas with CH-3, which excludes shell-value small caps",
+ "url": "https://finance-data-dictionary.pages.dev/d/stambaugh/",
+ "sameAs": "https://fnce.wharton.upenn.edu/profile/stambaug/",
+ "isAccessibleForFree": true,
+ "keywords": [
+  "Liquidity factor",
+  "Mispricing factors MGMT PERF",
+  "China factors CH-3",
+  "Factors and asset pricing",
+  "finance research data"
+ ],
+ "creator": {
+  "@type": "Organization",
+  "name": "Robert Stambaugh (Wharton)"
+ },
+ "spatialCoverage": "United States, China",
+ "temporalCoverage": "1962/..",
+ "citation": "Pástor & Stambaugh (2003 JPE)；Stambaugh & Yuan (2017 RFS)；Liu, Stambaugh & Yuan (2019 JFE)",
+ "includedInDataCatalog": {
+  "@type": "DataCatalog",
+  "name": "Finance Research Data Dictionary",
+  "url": "https://finance-data-dictionary.pages.dev/"
+ },
+ "dateModified": "2026-12-10"
+}
+</script>
+</head>
+<body>
+<header><a class="site" href="/">Finance Research Data Dictionary · 金融研究数据索引</a><span class="sp"></span><a class="o" href="/d/">All datasets</a><a class="o" href="/r/">All reports</a><a class="o" href="/#about">About</a></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/d/">Datasets</a> › <a href="/d/#factor">Factors and asset pricing</a></p>
+<h1>Robert Stambaugh data (liquidity, mispricing, China factors)</h1>
+<p class="meta">Robert Stambaugh (Wharton) · Factors and asset pricing · United States, China · Monthly · Free</p>
+<p class="meta">Link checked 2026-12-10</p>
+<div class="acts"><a class="btn p" href="https://fnce.wharton.upenn.edu/profile/stambaug/" rel="noopener">Open the source ↗</a><a class="btn" href="/#d/stambaugh">Open in the dictionary (comments, watch)</a><a class="btn" href="#zh" lang="zh-CN">中文说明</a></div>
+<p>Liquidity factor, the M-4 mispricing factor model, and the CH-3/CH-4 China factors.</p>
+<h3>Files and series</h3><ul><li>liq_data_1962_2025.txt: Pástor-Stambaugh liquidity (level, innovations, traded factor)</li><li>M4.csv / M4d.csv: Stambaugh-Yuan M-4 factors (monthly/daily)</li><li>Misp_Score.zip: Stambaugh-Yu-Yuan stock-level mispricing scores with documentation</li><li>CH-3 China factors: monthly (updated version via mingshiim database), daily to 2021; CH-4 monthly/daily to 2021</li><li>Size and Value in China appendix: data items and WIND mappings</li></ul>
+<h3>Key variables</h3><p class="tags"><span>Liquidity factor</span><span>Mispricing factors MGMT PERF</span><span>China factors CH-3</span></p>
+<h3>Research uses</h3><ul><li>Measure liquidity risk exposure of hedge funds and mutual funds</li><li>Use M-4 instead of FF5 as a benchmark for new anomalies</li><li>Compute A-share alphas with CH-3, which excludes shell-value small caps</li></ul>
+<dl><dt>Coverage</dt><dd>Liquidity 1962–2025; China from 2000</dd><dt>Frequency</dt><dd>Monthly</dd><dt>Format</dt><dd>XLS/TXT</dd><dt>Identifiers and merging</dt><dd>Factor level; merge on month.</dd><dt>Versions</dt><dd>The liquidity factor is re-estimated as the sample grows; old values change.</dd><dt>How to cite</dt><dd>Files are under the Data tab of the profile page.</dd></dl>
+<h3>Pitfalls</h3><ul><li><b>Revisions</b>: The provider revises history (macro revisions, factor recomputation); results depend on download date. Save the date or use vintages.</li></ul>
+<h3>Source papers</h3><p>Pástor &amp; Stambaugh (2003 JPE)；Stambaugh &amp; Yuan (2017 RFS)；Liu, Stambaugh &amp; Yuan (2019 JFE)</p>
+
+<section id="zh" lang="zh-CN">
+<h2>中文说明：Robert Stambaugh 数据页（流动性、错误定价、中国因子）</h2>
+<p class="meta">Robert Stambaugh (Wharton) · 因子与资产定价 · 美国、中国 · 免费</p>
+<p>Pástor-Stambaugh 流动性因子（总流动性水平、创新、可交易因子）；Stambaugh-Yuan 错误定价因子 MGMT/PERF（M-4 模型）；Liu-Stambaugh-Yuan 中国 CH-3/CH-4 因子；投资者情绪相关数据（推测，需在页面核对具体文件）。</p>
+<h3>文件与序列</h3><ul><li>liq_data_1962_2025.txt：Pástor-Stambaugh 流动性（总水平、创新、可交易因子）</li><li>M4.csv / M4d.csv：Stambaugh-Yuan M-4 因子（月/日）</li><li>Misp_Score.zip：Stambaugh-Yu-Yuan 个股错误定价得分（附说明文档）</li><li>CH-3 中国因子：月度（更新版链接至 mingshiim 数据库）、日度至 2021；CH-4 月/日至 2021</li><li>Size and Value in China 附录：数据项与 WIND 映射</li></ul>
+<h3>主要变量</h3><p class="tags"><span>流动性因子</span><span>错误定价因子 MGMT PERF</span><span>中国因子 CH-3</span></p>
+<h3>研究用途</h3><ul><li>检验对冲基金、共同基金收益中的流动性风险暴露</li><li>用 M-4 替代 FF5 作基准，检验新异象是否只是错误定价</li><li>研究 A 股时用 CH-3 计算 alpha，避开壳价值污染的小盘股</li></ul>
+<dl><dt>覆盖范围</dt><dd>流动性 1962–2025；中国因子 2000 年起</dd><dt>频率</dt><dd>月</dd><dt>格式</dt><dd>XLS/TXT</dd><dt>标识符与合并</dt><dd>因子层面，按月合并；CH-3 用于 A 股组合。</dd><dt>版本说明</dt><dd>流动性因子会随样本期延长重新估计，旧版本数值会变。</dd><dt>引用方式</dt><dd>数据在个人主页的 Data 标签下。</dd></dl>
+<h3>常见陷阱</h3><ul><li><b>数据修订</b>: 发布方会修订历史数值（宏观修订、因子重新计算），不同下载日期结果不同；保存下载日期或用 vintage 数据。</li></ul>
+</section>
+<h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/french/">Kenneth R. French Data Library</a> <span class="m">· Kenneth French (Dartmouth Tuck)</span></li><li><a href="/d/globalq/">Global-q: q-factors and q5</a> <span class="m">· Kewei Hou, Chen Xue, Lu Zhang</span></li><li><a href="/d/jkp/">JKP Global Factor Data</a> <span class="m">· Theis Jensen, Bryan Kelly, Lasse Pedersen</span></li><li><a href="/d/aqr/">AQR Datasets</a> <span class="m">· AQR Capital Management</span></li><li><a href="/d/kentdaniel/">Kent Daniel data</a> <span class="m">· </span></li><li><a href="/d/dhs/">Daniel-Hirshleifer-Sun behavioral factors (FIN, PEAD)</a> <span class="m">· Kent Daniel, David Hirshleifer, Lin Sun</span></li></ul>
+</main>
+<footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
+本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
+Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+</body>
+</html>

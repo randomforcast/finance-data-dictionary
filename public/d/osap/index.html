@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Source Asset Pricing · free data guide | Finance Research Data Dictionary</title>
+<meta name="description" content="Open Source Asset Pricing: Firm-level values and portfolio returns for 200+ cross-sectional return predictors, with full construction code.">
+<link rel="canonical" href="https://finance-data-dictionary.pages.dev/d/osap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Research Data Dictionary">
+<meta property="og:title" content="Open Source Asset Pricing · free data guide | Finance Research Data Dictionary">
+<meta property="og:description" content="Open Source Asset Pricing: Firm-level values and portfolio returns for 200+ cross-sectional return predictors, with full construction code.">
+<meta property="og:url" content="https://finance-data-dictionary.pages.dev/d/osap/">
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#e7e9ee);--mute:light-dark(#5b6170,#a0a6b4);--line:light-dark(#e3e5ea,#2a2e36);--soft:light-dark(#f5f6f8,#1a1d22);--blue:light-dark(#1f56c4,#7aa7ff);--ok:light-dark(#1d7a3a,#6fcf8f)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}
+header,main,footer{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+header .site{font-weight:600;font-size:17px;color:var(--ink)}header .sp{flex:1}header a.o{font-size:13.5px}
+main{padding-top:14px;padding-bottom:40px}
+.crumb{font-size:13px;color:var(--mute);margin:0 0 6px}
+h1{font-size:23px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:17px;margin:26px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:14px;margin:16px 0 4px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.meta{color:var(--mute);font-size:13.5px;margin:0 0 10px}
+.ok{color:var(--ok)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:14px;background:var(--bg)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c0e12)}
+dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;margin:8px 0}dt{color:var(--mute);font-size:14px}dd{margin:0}
+@media (max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:6px}}
+ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
+.list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "@id": "https://finance-data-dictionary.pages.dev/d/osap/",
+ "name": "Open Source Asset Pricing",
+ "description": "Firm-level values and portfolio returns for 200+ cross-sectional return predictors, with full construction code. Files: signed_predictors_dl_wide: firm-month signals (PERMNO x yyyymm x 200+ columns); PredictorPortsFull: long-short and quantile returns per signal; SignalDoc: source paper, sample and construction notes per signal; All SAS/Stata/Python construction code (GitHub). Uses: Use anomaly portfolios as test assets or controls; Use firm signals as ML features; Port the code to other markets such as China",
+ "url": "https://finance-data-dictionary.pages.dev/d/osap/",
+ "sameAs": "https://www.openassetpricing.com/",
+ "isAccessibleForFree": true,
+ "keywords": [
+  "Anomaly signals",
+  "Momentum",
+  "Accruals",
+  "Asset growth",
+  "Earnings surprise",
+  "200+ return predictors",
+  "Anomalies and return prediction",
+  "finance research data"
+ ],
+ "creator": {
+  "@type": "Organization",
+  "name": "Andrew Chen, Tom Zimmermann"
+ },
+ "spatialCoverage": "United States",
+ "temporalCoverage": "1926/..",
+ "citation": "Chen & Zimmermann (2022 Critical Finance Review), Open Source Cross-Sectional Asset Pricing",
+ "includedInDataCatalog": {
+  "@type": "DataCatalog",
+  "name": "Finance Research Data Dictionary",
+  "url": "https://finance-data-dictionary.pages.dev/"
+ },
+ "dateModified": "2026-12-10"
+}
+</script>
+</head>
+<body>
+<header><a class="site" href="/">Finance Research Data Dictionary · 金融研究数据索引</a><span class="sp"></span><a class="o" href="/d/">All datasets</a><a class="o" href="/r/">All reports</a><a class="o" href="/#about">About</a></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/d/">Datasets</a> › <a href="/d/#anomaly">Anomalies and return prediction</a></p>
+<h1>Open Source Asset Pricing</h1>
+<p class="meta">Andrew Chen, Tom Zimmermann · Anomalies and return prediction · United States · Monthly · Free</p>
+<p class="meta">Link checked 2026-12-10</p>
+<div class="acts"><a class="btn p" href="https://www.openassetpricing.com/" rel="noopener">Open the source ↗</a><a class="btn" href="/#d/osap">Open in the dictionary (comments, watch)</a><a class="btn" href="#zh" lang="zh-CN">中文说明</a></div>
+<p>Firm-level values and portfolio returns for 200+ cross-sectional return predictors, with full construction code.</p>
+<h3>Files and series</h3><ul><li>signed_predictors_dl_wide: firm-month signals (PERMNO x yyyymm x 200+ columns)</li><li>PredictorPortsFull: long-short and quantile returns per signal</li><li>SignalDoc: source paper, sample and construction notes per signal</li><li>All SAS/Stata/Python construction code (GitHub)</li></ul>
+<h3>Key variables</h3><p class="tags"><span>Anomaly signals</span><span>Momentum</span><span>Accruals</span><span>Asset growth</span><span>Earnings surprise</span><span>200+ return predictors</span></p>
+<h3>Research uses</h3><ul><li>Use anomaly portfolios as test assets or controls</li><li>Use firm signals as ML features</li><li>Port the code to other markets such as China</li></ul>
+<dl><dt>Coverage</dt><dd>1926–present (varies by signal)</dd><dt>Frequency</dt><dd>Monthly</dd><dt>Format</dt><dd>CSV, Parquet; Python package</dd><dt>Identifiers and merging</dt><dd>Signals keyed by PERMNO + yyyymm; merge with Compustat through the CCM link table.</dd><dt>Versions</dt><dd>Released by version (e.g. 2024); record it.</dd><dt>How to cite</dt><dd>Cite Chen &amp; Zimmermann (2022). Signals that need CRSP are provided as code; some firm-level files need a WRDS account.</dd></dl>
+<h3>Pitfalls</h3><ul><li><b>Definition changes</b>: Variable definitions, samples or methods change at some point (e.g. HMDA fields in 2018, dictionary updates).</li></ul>
+<h3>Free alternative to</h3><p>CRSP/Compustat-built anomalies</p>
+<h3>Source papers</h3><p>Chen &amp; Zimmermann (2022 Critical Finance Review), Open Source Cross-Sectional Asset Pricing</p>
+<h3>Code to load it</h3><pre>Python: pip install openassetpricing
+from openassetpricing import OpenAP
+openap = OpenAP()
+df = openap.dl_port(&#x27;op&#x27;, &#x27;pandas&#x27;)  # 原论文组合收益</pre>
+<section id="zh" lang="zh-CN">
+<h2>中文说明：Open Source Asset Pricing</h2>
+<p class="meta">Andrew Chen, Tom Zimmermann · 异象、特征与收益预测 · 美国 · 免费</p>
+<p>200+ 个横截面收益预测信号（异象）的公司-月度信号值与多空组合收益，附全部 SAS/Stata/Python 构建代码；区分已发表显著、不显著等类别。</p>
+<h3>文件与序列</h3><ul><li>signed_predictors_dl_wide：公司-月度信号值（PERMNO × yyyymm × 200+ 列）</li><li>PredictorPortsFull：每个信号的多空组合与分位组合收益（原论文方法）</li><li>SignalDoc：每个信号的原始论文、样本期、构建说明</li><li>全部 SAS/Stata/Python 构建代码（GitHub）</li></ul>
+<h3>主要变量</h3><p class="tags"><span>异象信号</span><span>动量</span><span>应计</span><span>资产增长</span><span>盈余意外</span><span>200+ 预测变量</span></p>
+<h3>研究用途</h3><ul><li>直接取异象组合做测试资产或控制变量</li><li>把公司信号作为机器学习收益预测的特征</li><li>把代码迁移到 A 股或其他市场复制异象</li></ul>
+<dl><dt>覆盖范围</dt><dd>1926 年至今（因信号而异）</dd><dt>频率</dt><dd>月</dd><dt>格式</dt><dd>CSV、Parquet；Python 包</dd><dt>标识符与合并</dt><dd>公司信号以 PERMNO + yyyymm 为键，与 CRSP 直接合并；与 Compustat 需经 CCM 链接表。</dd><dt>版本说明</dt><dd>按 release 版本发布（如 2024 版），请记录版本号。</dd><dt>引用方式</dt><dd>引用 Chen &amp; Zimmermann (2022)；需要 CRSP 的变量以代码形式提供，部分公司层面数据需 WRDS 账户。</dd></dl>
+<h3>常见陷阱</h3><ul><li><b>定义变化</b>: 变量定义、样本或方法在某个时点改变（如 HMDA 2018 年字段变化、词典更新）。</li></ul>
+<h3>可替代的付费数据</h3><p>CRSP/Compustat 自建异象</p>
+</section>
+<h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/goyal/">Amit Goyal data (Welch-Goyal predictors)</a> <span class="m">· Amit Goyal (Lausanne)</span></li><li><a href="/d/xiu/">Dacheng Xiu data page (GKX characteristics, high-frequency factors, image data)</a> <span class="m">· Dacheng Xiu (Chicago Booth)</span></li></ul>
+</main>
+<footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
+本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
+Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+</body>
+</html>

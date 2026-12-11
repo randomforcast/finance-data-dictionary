@@ -146,7 +146,7 @@ function applyLang(){
  document.documentElement.lang=zh()?"zh-CN":"en";$("#h1").textContent=T("金融研究数据索引","Finance Research Data Dictionary");document.title=T("金融研究数据索引","Finance Research Data Dictionary");$("#lang").textContent=zh()?"English":"中文";
  $("#tag").textContent=u("tag");$("#q").placeholder=u("q");$("#q").setAttribute("aria-label",u("q"));
  $("#tickL").textContent=u("deadlines");$("#tickAll").textContent=T("全部 →","All →");
- $("#foot").innerHTML=esc(T("本站是学术索引，只提供外部链接与说明，不存储、不转载任何数据，也不对链接内容负责。数据版权与使用条款以原始来源为准。","This site is an academic index. It only links to and describes external sources; it stores no data and is not responsible for linked content. Copyright and terms belong to the original sources."))+` · ${esc(T("更新于","Updated"))} ${esc(D.updated)} · <a href="#about">${esc(u("about"))}</a>`;
+ $("#foot").innerHTML=esc(T("本站是学术索引，只提供外部链接与说明，不存储、不转载任何数据，也不对链接内容负责。数据版权与使用条款以原始来源为准。","This site is an academic index. It only links to and describes external sources; it stores no data and is not responsible for linked content. Copyright and terms belong to the original sources."))+` · ${esc(T("更新于","Updated"))} ${esc(D.updated)} · <a href="#about">${esc(u("about"))}</a> · <a href="/d/">${esc(T("全部数据（简明列表）","All datasets (plain list)"))}</a> · <a href="/r/">${esc(T("全部报告（简明列表）","All reports (plain list)"))}</a>`;
  ticker();route();
 }
 $("#lang").onclick=()=>{L=zh()?"en":"zh";localStorage.setItem("sfdh-lang",L);applyLang()};

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Currency factors and portfolios (Della Corte-Riddiough) · free data guide | Finance Research Data Dictionary</title>
+<meta name="description" content="Currency factors and portfolios (Della Corte-Riddiough): Monthly currency portfolios and long-short factors sorted on forward discount, real exchange rate…">
+<link rel="canonical" href="https://finance-data-dictionary.pages.dev/d/currfactors/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Research Data Dictionary">
+<meta property="og:title" content="Currency factors and portfolios (Della Corte-Riddiough) · free data guide | Finance Research Data Dictionary">
+<meta property="og:description" content="Currency factors and portfolios (Della Corte-Riddiough): Monthly currency portfolios and long-short factors sorted on forward discount, real exchange rate…">
+<meta property="og:url" content="https://finance-data-dictionary.pages.dev/d/currfactors/">
+<style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#e7e9ee);--mute:light-dark(#5b6170,#a0a6b4);--line:light-dark(#e3e5ea,#2a2e36);--soft:light-dark(#f5f6f8,#1a1d22);--blue:light-dark(#1f56c4,#7aa7ff);--ok:light-dark(#1d7a3a,#6fcf8f)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}
+header,main,footer{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+header .site{font-weight:600;font-size:17px;color:var(--ink)}header .sp{flex:1}header a.o{font-size:13.5px}
+main{padding-top:14px;padding-bottom:40px}
+.crumb{font-size:13px;color:var(--mute);margin:0 0 6px}
+h1{font-size:23px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:17px;margin:26px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:14px;margin:16px 0 4px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.meta{color:var(--mute);font-size:13.5px;margin:0 0 10px}
+.ok{color:var(--ok)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:14px;background:var(--bg)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c0e12)}
+dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;margin:8px 0}dt{color:var(--mute);font-size:14px}dd{margin:0}
+@media (max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:6px}}
+ul{padding-left:20px;margin:6px 0}li{margin:2px 0}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
+.list li{margin:4px 0}.list .m{color:var(--mute);font-size:13px}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px;padding-bottom:40px}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "@id": "https://finance-data-dictionary.pages.dev/d/currfactors/",
+ "name": "Currency factors and portfolios (Della Corte-Riddiough)",
+ "alternateName": "货币因子与货币组合（Della Corte-Riddiough）",
+ "description": "Monthly currency portfolios and long-short factors sorted on forward discount, real exchange rate, past returns, volatility, skewness and kurtosis, before and after transaction costs; ready for FX asset pricing tests. Files: 13 strategies: Dollar, Dollar Carry, Carry, Value, 1/3/6/12-month Momentum, Volatility, Skewness, Kurtosis, plus Factors and Combined; Each with sorted portfolios and a long-short factor; Two versions: gross (mid quotes) and net of costs (25% of the quoted bid-ask spread); Six currency samples: All, Open capital account, Floating regime, High turnover, G20, G10. Uses: Test carry, momentum and value anomalies in FX and their risk explanations; Use FX factors to price international asset returns; Teaching: replicate the Lustig-Roussanov-Verdelhan dollar and carry factors",
+ "url": "https://finance-data-dictionary.pages.dev/d/currfactors/",
+ "sameAs": "https://www.currencyfactors.com/currency-data",
+ "isAccessibleForFree": true,
+ "keywords": [
+  "Dollar factor",
+  "Carry trade returns",
+  "Currency momentum",
+  "Currency value",
+  "FX volatility factor",
+  "Factors and asset pricing",
+  "finance research data"
+ ],
+ "creator": {
+  "@type": "Organization",
+  "name": "Pasquale Della Corte & Steven Riddiough"
+ },
+ "spatialCoverage": "Global / multi-country",
+ "temporalCoverage": "1976/..",
+ "citation": "Della Corte & Riddiough (2026 ARFE, “Currency Speculation”); Lustig, Roussanov & Verdelhan (2011 RFS); Menkhoff, Sarno, Schmeling & Schrimpf (2012 JF, 2017 RFS)",
+ "includedInDataCatalog": {
+  "@type": "DataCatalog",
+  "name": "Finance Research Data Dictionary",
+  "url": "https://finance-data-dictionary.pages.dev/"
+ },
+ "dateModified": "2026-12-11"
+}
+</script>
+</head>
+<body>
+<header><a class="site" href="/">Finance Research Data Dictionary · 金融研究数据索引</a><span class="sp"></span><a class="o" href="/d/">All datasets</a><a class="o" href="/r/">All reports</a><a class="o" href="/#about">About</a></header>
+<main>
+<p class="crumb"><a href="/">Home</a> › <a href="/d/">Datasets</a> › <a href="/d/#factor">Factors and asset pricing</a></p>
+<h1>Currency factors and portfolios (Della Corte-Riddiough)</h1>
+<p class="meta">Pasquale Della Corte &amp; Steven Riddiough · Factors and asset pricing · Global / multi-country · Monthly · Free</p>
+<p class="meta">Link checked 2026-12-11 · <span class="ok">Hand-checked against source 2026-12-11</span></p>
+<div class="acts"><a class="btn p" href="https://www.currencyfactors.com/currency-data" rel="noopener">Open the source ↗</a><a class="btn" href="/#d/currfactors">Open in the dictionary (comments, watch)</a><a class="btn" href="#zh" lang="zh-CN">中文说明</a></div>
+<p>Monthly currency portfolios and long-short factors sorted on forward discount, real exchange rate, past returns, volatility, skewness and kurtosis, before and after transaction costs; ready for FX asset pricing tests.</p>
+<h3>Files and series</h3><ul><li>13 strategies: Dollar, Dollar Carry, Carry, Value, 1/3/6/12-month Momentum, Volatility, Skewness, Kurtosis, plus Factors and Combined</li><li>Each with sorted portfolios and a long-short factor</li><li>Two versions: gross (mid quotes) and net of costs (25% of the quoted bid-ask spread)</li><li>Six currency samples: All, Open capital account, Floating regime, High turnover, G20, G10</li></ul>
+<h3>Key variables</h3><p class="tags"><span>Dollar factor</span><span>Carry trade returns</span><span>Currency momentum</span><span>Currency value</span><span>FX volatility factor</span></p>
+<h3>Research uses</h3><ul><li>Test carry, momentum and value anomalies in FX and their risk explanations</li><li>Use FX factors to price international asset returns</li><li>Teaching: replicate the Lustig-Roussanov-Verdelhan dollar and carry factors</li></ul>
+<dl><dt>Coverage</dt><dd>Jan 1976–Sep 2026</dd><dt>Frequency</dt><dd>Monthly</dd><dt>Format</dt><dd>XLSX (Google Sheets export)</dd><dt>Identifiers and merging</dt><dd>Monthly time series, merge on month-end date. Portfolios formed at month-end t on signals lagged one business day, held to month-end t+1.</dd><dt>Versions</dt><dd>Authors plan regular updates; record your download date.</dd><dt>How to cite</dt><dd>Free for academic use; cite Della Corte &amp; Riddiough (2026).</dd></dl>
+<h3>Pitfalls</h3><ul><li><b>Revisions</b>: The provider revises history (macro revisions, factor recomputation); results depend on download date. Save the date or use vintages.</li></ul>
+<h3>Source papers</h3><p>Della Corte &amp; Riddiough (2026 ARFE, “Currency Speculation”); Lustig, Roussanov &amp; Verdelhan (2011 RFS); Menkhoff, Sarno, Schmeling &amp; Schrimpf (2012 JF, 2017 RFS)</p>
+
+<section id="zh" lang="zh-CN">
+<h2>中文说明：货币因子与货币组合（Della Corte-Riddiough）</h2>
+<p class="meta">Pasquale Della Corte &amp; Steven Riddiough · 因子与资产定价 · 全球/多国 · 免费</p>
+<p>按远期升贴水、实际汇率、过去收益、波动率、偏度和峰度给货币排序形成的月度组合与多空因子，分交易成本前后两个版本，可直接用于外汇资产定价检验。</p>
+<h3>文件与序列</h3><ul><li>13 组策略：Dollar、Dollar Carry、Carry、Value、1/3/6/12 个月动量、Volatility、Skewness、Kurtosis，以及因子汇总与组合策略（Factors、Combined）</li><li>每组含排序组合与多空因子收益</li><li>两个版本：交易成本前（中间价）与交易成本后（按报价价差的 25% 扣除）</li><li>6 个货币样本：全部、资本账户开放、浮动汇率、高交易量、G20、G10</li></ul>
+<h3>主要变量</h3><p class="tags"><span>美元因子</span><span>套息交易收益</span><span>汇率动量</span><span>汇率价值因子</span><span>外汇波动率因子</span></p>
+<h3>研究用途</h3><ul><li>检验套息、动量、价值等外汇异象及其风险解释</li><li>作为外汇定价因子解释国际资产收益</li><li>教学：复制 Lustig-Roussanov-Verdelhan 美元与套息因子</li></ul>
+<dl><dt>覆盖范围</dt><dd>1976.01–2026.09</dd><dt>频率</dt><dd>月</dd><dt>格式</dt><dd>XLSX（Google Sheets 导出）</dd><dt>标识符与合并</dt><dd>月度时间序列，按月末日期合并；组合在 t 月末用滞后一个交易日的信号构建，持有到 t+1 月末。</dd><dt>版本说明</dt><dd>作者计划定期更新；论文中注明下载日期。</dd><dt>引用方式</dt><dd>可免费用于学术研究，需引用 Della Corte &amp; Riddiough (2026)。</dd></dl>
+<h3>常见陷阱</h3><ul><li><b>数据修订</b>: 发布方会修订历史数值（宏观修订、因子重新计算），不同下载日期结果不同；保存下载日期或用 vintage 数据。</li></ul>
+</section>
+<h2>Related datasets · 相关数据</h2><ul class="list"><li><a href="/d/french/">Kenneth R. French Data Library</a> <span class="m">· Kenneth French (Dartmouth Tuck)</span></li><li><a href="/d/globalq/">Global-q: q-factors and q5</a> <span class="m">· Kewei Hou, Chen Xue, Lu Zhang</span></li><li><a href="/d/jkp/">JKP Global Factor Data</a> <span class="m">· Theis Jensen, Bryan Kelly, Lasse Pedersen</span></li><li><a href="/d/stambaugh/">Robert Stambaugh data (liquidity, mispricing, China factors)</a> <span class="m">· Robert Stambaugh (Wharton)</span></li><li><a href="/d/aqr/">AQR Datasets</a> <span class="m">· AQR Capital Management</span></li><li><a href="/d/kentdaniel/">Kent Daniel data</a> <span class="m">· </span></li></ul>
+</main>
+<footer>This site is an academic index. It only links to and describes external sources; it stores no data. Copyright and terms belong to the original sources.<br>
+本站只提供外部链接与说明，不存储任何数据；版权与使用条款以原始来源为准。<br>
+Cite this catalogue: Sun, Yuanchi (2026). <i>Finance Research Data Dictionary</i>. Zenodo. <a href="https://doi.org/10.5281/zenodo.25074701">https://doi.org/10.5281/zenodo.25074701</a> · Catalogue updated 2026-12-11</footer>
+</body>
+</html>
