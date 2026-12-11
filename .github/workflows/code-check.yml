@@ -1,0 +1,46 @@
+# Runs every download-and-clean snippet in code/ against the live data sources.
+# Monthly (1st of the month) and whenever code/ changes. A failed monthly run opens an issue,
+# which the monthly maintenance run picks up. Nothing is published from here.
+name: code-check
+on:
+  schedule:
+    - cron: "17 5 1 * *"
+  workflow_dispatch:
+  push:
+    paths: ["code/**", "scripts/check_code.py", ".github/workflows/code-check.yml"]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests openpyxl xlrd pyarrow
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - run: Rscript -e 'install.packages(c("readxl", "jsonlite", "curl", "data.table", "arrow"))'
+      - name: Run snippets
+        id: run
+        run: python3 scripts/check_code.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: code-check-report
+          path: code/check_report.*
+      - name: Open an issue when the monthly run fails
+        if: failure() && github.event_name == 'schedule'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.existsSync('code/check_report.md') ? fs.readFileSync('code/check_report.md', 'utf8') : 'See the workflow log.';
+            await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo,
+              title: `Code check failed (${new Date().toISOString().slice(0, 10)})`,
+              body: body + `\n\nRun: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+            });

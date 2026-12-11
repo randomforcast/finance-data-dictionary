@@ -1,0 +1,131 @@
+{
+ "about": "Download-and-clean code shown on the site. status: live = ran end to end against the official source; file = ran on the real file fetched from the official link that day; structure = checked against the file layout only. tested = date of that check. Rebuild the site copy with scripts/build_code.py.",
+ "datasets": {
+  "french": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "",
+   "note_zh": ""
+  },
+  "globalq": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "",
+   "note_zh": ""
+  },
+  "jkp": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "Licence CC BY-NC 4.0: non-commercial use only.",
+   "note_zh": "许可为 CC BY-NC 4.0，仅限非商业用途。"
+  },
+  "osap": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "For reproducible work, pin a release branch instead of main.",
+   "note_zh": "需要可复现时，请把 main 换成具体的发布分支。"
+  },
+  "goyal": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "The file sits on Google Drive; when a new year is posted, copy the new file id from Goyal's page.",
+   "note_zh": "文件存放在 Google Drive；每年更新后文件 id 会变，请从 Goyal 主页复制新的 id。"
+  },
+  "shiller": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "Real (inflation-adjusted) columns change every month as the CPI base moves.",
+   "note_zh": "实际值（经通胀调整）各列每月都会随 CPI 基期变化。"
+  },
+  "fred": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "",
+   "note_zh": ""
+  },
+  "edgar": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "Put your own name and e-mail in the User-Agent line: the SEC requires it.",
+   "note_zh": "请把 User-Agent 一行改成你自己的姓名和邮箱，这是 SEC 的要求。"
+  },
+  "stambaugh": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "",
+   "note_zh": ""
+  },
+  "aqr": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "",
+   "note_zh": ""
+  },
+  "gsw": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "",
+   "note_zh": ""
+  },
+  "ebp": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "",
+   "note_zh": ""
+  },
+  "lm": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "The file sits on Google Drive; when SRAF posts a new version, copy the new file id from its page.",
+   "note_zh": "文件存放在 Google Drive；SRAF 发布新版后，请从其页面复制新的文件 id。"
+  },
+  "bw": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "",
+   "note_zh": ""
+  },
+  "kpss": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "Downloads about 60 MB. The README says dates are mm/dd/yyyy, but the file stores YYYYMMDD; the code handles both.",
+   "note_zh": "约 60MB。官方说明写日期为 mm/dd/yyyy，实际文件是 YYYYMMDD，代码两种都能处理。"
+  },
+  "epu": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "",
+   "note_zh": ""
+  },
+  "hp": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "The TNIC-3 file is about 150 MB (680 MB unzipped); filter by year to save memory.",
+   "note_zh": "TNIC-3 文件约 150MB（解压后 680MB），可按年份筛选以节省内存。"
+  },
+  "ritter": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "",
+   "note_zh": ""
+  },
+  "damodaran": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "",
+   "note_zh": ""
+  },
+  "jst": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "Units differ by variable (returns in decimals, stir/ltrate in percent); read the documentation.",
+   "note_zh": "各变量单位不同（收益率为小数，stir/ltrate 为百分比），请先读文档。"
+  },
+  "currfactors": {
+   "status": "structure",
+   "tested": "2026-12-11",
+   "note_en": "The files sit on Google Drive; if the authors replace them, copy the new ids from the Download links.",
+   "note_zh": "文件存放在 Google Drive；作者替换文件后，请从页面的 Download 链接复制新的 id。"
+  }
+ }
+}
