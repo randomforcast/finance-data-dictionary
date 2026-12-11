@@ -58,6 +58,10 @@ def main():
                 res["r"] = run(["Rscript"], r, wd, 1500)
             report["results"][did] = res
             print(did, {k: ("ok" if v["ok"] else "FAIL") for k, v in res.items()}, flush=True)
+            for k, v in res.items():  # output in the log, folded, so a reviewer can check the values
+                print("::group::%s %s output" % (did, k))
+                print(v["tail"][-1200:])
+                print("::endgroup::", flush=True)
     (CODE / "check_report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
     lines = ["# Code check " + report["run"], "", "| dataset | Python | R |", "|---|---|---|"]
     bad = []

@@ -26,9 +26,9 @@ def load_lm():
     url = "https://drive.usercontent.google.com/download?id=%s&export=download&confirm=t" % FILE_ID
     r = requests.get(url, timeout=120)
     r.raise_for_status()
-    if not r.content[:4].lower().startswith(b"word"):
+    if not r.content.lstrip(b"\xef\xbb\xbf")[:4].lower().startswith(b"word"):  # may start with a BOM
         raise RuntimeError("Google Drive did not return the CSV; check FILE_ID on the SRAF page.")
-    return pd.read_csv(io.BytesIO(r.content), keep_default_na=False, na_values=[""])
+    return pd.read_csv(io.BytesIO(r.content), encoding="utf-8-sig", keep_default_na=False, na_values=[""])
 
 
 def word_lists(md):

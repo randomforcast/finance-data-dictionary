@@ -11,7 +11,7 @@ file_id <- "1iq2RUf8qGFEAk1g8wQntP3habOnR3fXF"
 csv <- tempfile(fileext = ".csv")
 download.file(sprintf("https://drive.usercontent.google.com/download?id=%s&export=download&confirm=t", file_id),
               csv, mode = "wb", quiet = TRUE)
-md <- read.csv(csv, check.names = FALSE, na.strings = "")
+md <- read.csv(csv, check.names = FALSE, na.strings = "", fileEncoding = "UTF-8-BOM")
 lists <- c("Negative", "Positive", "Uncertainty", "Litigious", "Strong_Modal", "Weak_Modal", "Constraining", "Complexity")
 lists <- intersect(lists, names(md))
 words <- lapply(setNames(lists, lists), function(c) toupper(md$Word[!is.na(md[[c]]) & md[[c]] > 0]))
