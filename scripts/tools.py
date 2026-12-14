@@ -16,9 +16,14 @@ V = "2026-12-14"
 GROUPS = [
     ["ts", "时间序列与宏观金融（VAR、贝叶斯、状态空间）", "Time series and macro-finance (VARs, Bayesian, state space)"],
     ["vol", "波动率与金融计量", "Volatility and financial econometrics"],
-    ["panel", "面板回归、固定效应与标准误", "Panel regression, fixed effects and standard errors"],
+    ["panel", "回归、固定效应、标准误与结果表格", "Regression, fixed effects, standard errors and tables"],
     ["causal", "因果推断（DiD、断点回归）", "Causal inference (DiD, regression discontinuity)"],
     ["ap", "资产定价：因子、异象与特征构造", "Asset pricing: factors, anomalies and characteristics"],
+    ["ml", "机器学习与高维估计", "Machine learning and high-dimensional estimation"],
+    ["hf", "高频数据与流动性", "High-frequency data and liquidity"],
+    ["options", "期权与衍生品", "Options and derivatives"],
+    ["corp", "公司金融、会计与事件研究", "Corporate finance, accounting and event studies"],
+    ["china", "中国市场", "China"],
     ["text", "文本与披露数据处理", "Text and disclosure processing"],
     ["spatial", "空间计量", "Spatial econometrics"],
 ]
@@ -419,7 +424,7 @@ add(id="assaying", group="ap", name="Assaying Anomalies toolkit (Novy-Marx and V
         needs="Python；WRDS 订阅（CRSP、Compustat）。没有 WRDS 只能建合成演示库"),
     data=["osap"])
 
-add(id="ipca", group="ap", name="IPCA: Instrumented Principal Components Analysis",
+add(id="ipca", group="ml", name="IPCA: Instrumented Principal Components Analysis",
     author="Bryan Kelly's lab (Kelly, Pruitt and Su)",
     url="https://github.com/bkelly-lab/ipca", lang=["Python"],
     en=dict(
@@ -433,21 +438,19 @@ add(id="ipca", group="ap", name="IPCA: Instrumented Principal Components Analysi
               "在样本外检验中把 IPCA 因子与 Fama-French 或 q 因子比较"],
         needs="Python（pip install ipca）"))
 
-add(id="equitychars", group="ap", name="EquityCharacteristics: firm characteristics toolkit (US and China A-shares)",
+add(id="equitychars", group="ap", name="EquityCharacteristics: firm characteristics toolkit",
     author="Xin He and Guanhao Feng (City University of Hong Kong)",
     url="https://feng-cityuhk.github.io/EquityCharacteristics/", lang=["Python", "SAS"],
     en=dict(
-        what="Python (and SAS) toolkit that computes about 60 stock characteristics at the firm and portfolio level from CRSP, Compustat and IBES: annual, quarterly and monthly accounting characteristics, rolling CAPM beta, residual variance, illiquidity, max daily return, turnover and volume volatility, bid-ask spread, zero-trade days, SUE, analyst revisions and earnings-announcement returns, with imputation and rank standardisation. A companion repository computes about 100 characteristics and sorted portfolios for China A-shares from CSMAR.",
+        what="Python (and SAS) toolkit that computes about 60 stock characteristics at the firm and portfolio level from CRSP, Compustat and IBES: annual, quarterly and monthly accounting characteristics, rolling CAPM beta, residual variance, illiquidity, max daily return, turnover and volume volatility, bid-ask spread, zero-trade days, SUE, analyst revisions and earnings-announcement returns, with imputation and rank standardisation. A China A-share version is listed separately.",
         uses=["Build a characteristics panel for machine-learning return prediction",
-              "Compute the same characteristics for China A-shares as for US stocks"],
-        needs="Python or SAS; WRDS (CRSP, Compustat, IBES) for the US, CSMAR for China"),
+              "Check how a standard characteristic is defined before coding your own"],
+        needs="Python or SAS; WRDS (CRSP, Compustat, IBES)"),
     zh=dict(
-        what="用 CRSP、Compustat 和 IBES 计算约 60 个股票特征（公司层面和组合层面）的 Python（另有 SAS）工具包：年度/季度/月度会计特征、滚动 CAPM beta、残差方差、非流动性、最大日收益、换手率和成交额波动、买卖价差、零交易天数、SUE、分析师预测修正和盈余公告收益，并做缺失值填补和排序标准化。配套仓库用 CSMAR 为中国 A 股计算约 100 个特征和排序组合。",
+        what="用 CRSP、Compustat 和 IBES 计算约 60 个股票特征（公司层面和组合层面）的 Python（另有 SAS）工具包：年度/季度/月度会计特征、滚动 CAPM beta、残差方差、非流动性、最大日收益、换手率和成交额波动、买卖价差、零交易天数、SUE、分析师预测修正和盈余公告收益，并做缺失值填补和排序标准化。中国 A 股版本另列一条。",
         uses=["为机器学习收益预测构建特征面板",
-              "对中国 A 股计算与美股同口径的特征"],
-        needs="Python 或 SAS；美国需要 WRDS（CRSP、Compustat、IBES），中国需要 CSMAR"),
-    more=[["China A-share characteristics (GitHub)", "中国 A 股特征代码（GitHub）", "https://github.com/Quantactix/ChinaAShareEquityCharacteristics"],
-          ["China A-share sorted portfolios (GitHub)", "中国 A 股排序组合（GitHub）", "https://github.com/mlfina/China-A-Sort"]])
+              "自己写代码前，先看标准特征是怎么定义的"],
+        needs="Python 或 SAS；WRDS（CRSP、Compustat、IBES）"))
 
 add(id="tidyfinance", group="ap", name="Tidy Finance (R and Python)",
     author="Christoph Scheuch, Stefan Voigt, Patrick Weiss and Christoph Frey",
@@ -498,6 +501,443 @@ add(id="lesage", group="spatial", name="Econometrics Toolbox and Spatial Econome
         needs="MATLAB"))
 
 
+# ---------------- added 2026-12-14 (second batch) ----------------
+add(id="lpirfs", group="ts", name="lpirfs (R, local projections)",
+    author="Philipp Adämmer",
+    url="https://cran.r-project.org/package=lpirfs", lang=["R"],
+    en=dict(
+        what="R package on CRAN that estimates and plots impulse responses by local projections (Jordà 2005): linear and nonlinear (state-dependent) responses, explained in Adämmer (2019, R Journal).",
+        uses=["Estimate the response of credit spreads or stock returns to a monetary policy shock horizon by horizon",
+              "Compare responses in recessions and expansions with state-dependent local projections"],
+        needs="R"),
+    zh=dict(
+        what="CRAN 上的局部投影（Jordà 2005）脉冲响应 R 包：估计并画出线性和非线性（状态依赖）脉冲响应，方法和用法见 Adämmer (2019, R Journal)。",
+        uses=["逐期估计信用利差或股票收益对货币政策冲击的响应",
+              "用状态依赖局部投影比较衰退期和扩张期的响应"],
+        needs="R"))
+
+add(id="quantecon", group="ts", name="QuantEcon lectures (Python)",
+    author="Thomas J. Sargent and John Stachurski",
+    url="https://python.quantecon.org/intro.html", lang=["Python"],
+    en=dict(
+        what="Free online lecture series with runnable Python code (CC BY-SA 4.0). The intermediate series has an 'Asset Pricing and Finance' part (finite-state asset pricing, consumption-based returns, estimating Euler equations by GMM, Arrow securities, heterogeneous beliefs and bubbles, affine models of asset prices, the recovery theorem), plus Markov chains and three lectures on the Kalman filter and VARs.",
+        uses=["Learn to solve and simulate asset pricing models in code",
+              "Teaching material for a macro-finance or computational methods course"],
+        needs="Python"),
+    zh=dict(
+        what="免费在线讲义，附可运行的 Python 代码（CC BY-SA 4.0）。中级系列有“资产定价与金融”部分（有限状态资产定价、基于消费的收益、用 GMM 估计欧拉方程、Arrow 证券、异质信念与泡沫、仿射资产价格模型、恢复定理），另有马尔可夫链和三讲卡尔曼滤波与 VAR。",
+        uses=["学习用代码求解和模拟资产定价模型",
+              "作为宏观金融或计算方法课程的教材"],
+        needs="Python"),
+    teach=True)
+
+add(id="highfrequency", group="hf", name="highfrequency (R)",
+    author="Kris Boudt, Jonathan Cornelissen, Scott Payseur, Onno Kleen, Emil Sjoerup and others",
+    url="https://cran.r-project.org/package=highfrequency", lang=["R"],
+    en=dict(
+        what="R package for high-frequency trade and quote data: managing, cleaning and matching trades and quotes; liquidity measures; realized volatility and covariance estimators with forecasting models (e.g. HAR); price jump tests; microstructure noise; intraday periodicity. Described in Boudt, Kleen and Sjoerup (2022, Journal of Statistical Software).",
+        uses=["Compute daily realized variance from intraday prices and forecast it with HAR models",
+              "Clean TAQ-style trades and quotes before computing liquidity measures"],
+        needs="R; your own intraday data (e.g. TAQ via WRDS)"),
+    zh=dict(
+        what="处理高频成交和报价数据的 R 包：成交与报价的整理、清洗和匹配；流动性指标；已实现波动率和协方差估计及预测模型（如 HAR）；价格跳跃检验；微观结构噪声；日内周期性。见 Boudt、Kleen 和 Sjoerup (2022, Journal of Statistical Software)。",
+        uses=["用日内价格计算每日已实现方差，并用 HAR 模型预测",
+              "在计算流动性指标前清洗 TAQ 类成交与报价数据"],
+        needs="R；自备日内数据（如通过 WRDS 获取的 TAQ）"))
+
+add(id="holden_taq", group="hf", name="Holden and Jacobsen TAQ liquidity code (SAS)",
+    author="Craig W. Holden and Stacey Jacobsen",
+    url="https://host.kelley.iu.edu/cholden/index.htm", lang=["SAS"],
+    en=dict(
+        what="SAS code from Holden and Jacobsen (2014, Journal of Finance) for Daily TAQ and Monthly TAQ. It pulls TAQ data for the firms and dates you choose, cleans it, builds the complete official NBBO (Daily TAQ's NBBO file alone is incomplete), signs trades (Lee-Ready and other conventions) and computes quoted, effective and realized spreads and price impact. Runs in the WRDS Cloud or on a PC; updated for nanosecond timestamps; step-by-step instructions linked on the page.",
+        uses=["Measure transaction costs and liquidity of US stocks at daily or monthly frequency",
+              "Follow the literature's standard NBBO construction instead of writing your own"],
+        needs="SAS; WRDS access to Daily or Monthly TAQ"),
+    zh=dict(
+        what="Holden 和 Jacobsen (2014, Journal of Finance) 针对 Daily TAQ 和 Monthly TAQ 的 SAS 代码。按你选定的公司和日期提取 TAQ 数据并清洗，构造完整的官方 NBBO（Daily TAQ 自带的 NBBO 文件本身不完整），对交易方向分类（Lee-Ready 等方法），计算报价价差、有效价差、实现价差和价格冲击。可在 WRDS Cloud 或本地运行；已适配纳秒时间戳；页面附分步说明。",
+        uses=["按日或按月度量美国股票的交易成本和流动性",
+              "采用文献通行的 NBBO 构造方法，而不是自己从头写"],
+        needs="SAS；可访问 WRDS 上的 Daily 或 Monthly TAQ"))
+
+add(id="ivreg2", group="panel", name="ivreg2 (Stata)",
+    author="Christopher F. Baum, Mark E. Schaffer and Steven Stillman",
+    url="https://ideas.repec.org/c/boc/bocode/s425401.html", lang=["Stata"],
+    en=dict(
+        what="Stata module for IV/2SLS, two-step GMM, continuously updated GMM and LIML/k-class estimation, with HAC, two-way clustered, Kiefer and Driscoll-Kraay standard errors. Reports Hansen J and Anderson-Rubin overidentification tests, C statistics for instrument exogeneity, Cragg-Donald and Kleibergen-Paap weak-instrument statistics, and tests of instrument redundancy.",
+        uses=["Report the weak-instrument and overidentification statistics referees expect",
+              "IV regressions with two-way clustered standard errors (ivreghdfe adds many fixed effects)"],
+        needs="Stata (ssc install ivreg2)"),
+    zh=dict(
+        what="IV/2SLS、两步 GMM、连续更新 GMM 和 LIML/k-class 估计的 Stata 模块，支持 HAC、双维聚类、Kiefer 和 Driscoll-Kraay 标准误。报告 Hansen J 和 Anderson-Rubin 过度识别检验、工具变量外生性的 C 统计量、Cragg-Donald 和 Kleibergen-Paap 弱工具统计量，以及工具冗余检验。",
+        uses=["报告审稿人常要求的弱工具和过度识别统计量",
+              "带双维聚类标准误的 IV 回归（需要多组固定效应时用 ivreghdfe）"],
+        needs="Stata（ssc install ivreg2）"))
+
+add(id="xtscc", group="panel", name="xtscc (Stata, Driscoll-Kraay standard errors)",
+    author="Daniel Hoechle",
+    url="https://ideas.repec.org/c/boc/bocode/s456787.html", lang=["Stata"],
+    en=dict(
+        what="Stata module that computes Driscoll and Kraay (1998) standard errors, robust to heteroskedasticity, autocorrelation and cross-sectional dependence, for pooled OLS, pooled WLS and fixed-effects panel regressions. Described in Hoechle (2007, Stata Journal).",
+        uses=["Panels where all firms are hit by common shocks (macro or market-wide), so errors are correlated across firms",
+              "Robustness check next to firm- and time-clustered errors"],
+        needs="Stata (ssc install xtscc)"),
+    zh=dict(
+        what="计算 Driscoll-Kraay (1998) 标准误的 Stata 模块，对异方差、自相关和截面相关都稳健，适用于混合 OLS、混合 WLS 和固定效应面板回归。见 Hoechle (2007, Stata Journal)。",
+        uses=["所有公司都受共同冲击（宏观或全市场）影响、误差在公司间相关的面板",
+              "与公司聚类、时间聚类标准误并列做稳健性检验"],
+        needs="Stata（ssc install xtscc）"))
+
+add(id="asreg", group="panel", name="asreg (Stata, rolling and Fama-MacBeth regressions)",
+    author="Attaullah Shah",
+    url="https://ideas.repec.org/c/boc/bocode/s458339.html", lang=["Stata"],
+    en=dict(
+        what="Stata module for rolling or recursive window regressions, by-group (cross-sectional) regressions and two-step Fama-MacBeth regressions. Much faster than looping or Stata's rolling prefix; saves coefficients, standard errors, R-squared, fitted values and residuals.",
+        uses=["Estimate rolling 60-month CAPM betas for every stock",
+              "Run Fama-MacBeth regressions with Newey-West standard errors in Stata"],
+        needs="Stata (ssc install asreg)"),
+    zh=dict(
+        what="做滚动或递归窗口回归、分组（截面）回归和两步 Fama-MacBeth 回归的 Stata 模块。比循环或 Stata 自带的 rolling 快得多；可保存系数、标准误、R²、拟合值和残差。",
+        uses=["为每只股票估计滚动 60 个月的 CAPM beta",
+              "在 Stata 中做带 Newey-West 标准误的 Fama-MacBeth 回归"],
+        needs="Stata（ssc install asreg）"))
+
+add(id="estout", group="panel", name="estout / esttab (Stata regression tables)",
+    author="Ben Jann",
+    url="https://repec.sowi.unibe.ch/stata/estout/", lang=["Stata"],
+    en=dict(
+        what="Stata package that turns stored estimation results from one or several models into publication-style regression tables for LaTeX, HTML, spreadsheets or word processors. Commands: esttab (quick tables), estout, eststo (store results) and estadd (add statistics such as fixed-effect indicators or means).",
+        uses=["Export a multi-column regression table straight to LaTeX",
+              "Add rows such as 'Firm FE: Yes' or the mean of the dependent variable"],
+        needs="Stata (ssc install estout)"),
+    zh=dict(
+        what="把一个或多个模型的估计结果整理成论文格式回归表的 Stata 包，可输出到 LaTeX、HTML、电子表格或文字处理软件。命令包括 esttab（快速出表）、estout、eststo（保存结果）和 estadd（加入固定效应标识、均值等统计量）。",
+        uses=["把多列回归表直接导出成 LaTeX",
+              "加入“公司固定效应：是”或因变量均值等行"],
+        needs="Stata（ssc install estout）"))
+
+add(id="rwolf", group="causal", name="rwolf (Stata, Romano-Wolf multiple testing)",
+    author="Damian Clarke",
+    url="https://ideas.repec.org/c/boc/bocode/s458276.html", lang=["Stata"],
+    en=dict(
+        what="Stata module that computes Romano-Wolf stepdown adjusted p-values for multiple hypothesis testing, using studentized bootstrap replications. Described in Clarke, Romano and Wolf (2020, Stata Journal).",
+        uses=["Adjust p-values when one treatment is tested on many outcomes",
+              "Show a result is not an artefact of testing many specifications"],
+        needs="Stata (ssc install rwolf)"),
+    zh=dict(
+        what="计算 Romano-Wolf 逐步调整 p 值的 Stata 模块，用学生化 bootstrap 做多重假设检验校正。见 Clarke、Romano 和 Wolf (2020, Stata Journal)。",
+        uses=["同一处理变量检验多个结果变量时调整 p 值",
+              "说明结果不是多次尝试设定碰出来的"],
+        needs="Stata（ssc install rwolf）"))
+
+add(id="doubleml", group="ml", name="DoubleML (Python and R)",
+    author="Philipp Bach, Victor Chernozhukov, Malte Kurz, Martin Spindler, Sven Klaassen and others",
+    url="https://github.com/DoubleML/doubleml-for-py", lang=["Python", "R"],
+    en=dict(
+        what="Implementation of double/debiased machine learning (Chernozhukov et al. 2018) built on scikit-learn (Python) and mlr3 (R): partially linear regression, partially linear IV, interactive regression and interactive IV models, with cross-fitting and valid inference on the treatment effect while controls enter through any ML learner. BSD-3 licence.",
+        uses=["Estimate a treatment effect with many controls (e.g. firm characteristics) without picking a functional form",
+              "Robustness check for a regression with high-dimensional controls"],
+        needs="Python (pip install doubleml) or R"),
+    zh=dict(
+        what="双重/去偏机器学习（Chernozhukov 等 2018）的实现，Python 版基于 scikit-learn，R 版基于 mlr3：部分线性回归、部分线性 IV、交互回归和交互 IV 模型，用交叉拟合，在控制变量用任意机器学习方法处理的同时对处理效应做有效推断。BSD-3 许可。",
+        uses=["控制变量很多（如大量公司特征）时估计处理效应，不必指定函数形式",
+              "为含高维控制变量的回归做稳健性检验"],
+        needs="Python（pip install doubleml）或 R"))
+
+add(id="covshrink", group="ml", name="covShrinkage (Ledoit-Wolf covariance shrinkage)",
+    author="Olivier Ledoit and Michael Wolf",
+    url="https://github.com/oledoit/covShrinkage", lang=["MATLAB"],
+    en=dict(
+        what="Reference code for shrinkage estimation of large covariance matrices. Linear shrinkage toward five targets (cov1Para, cov2Para, covCor constant correlation, covDiag, covMarket one-factor) and nonlinear shrinkage (LIS, QIS, GIS). MATLAB in the repository, with R and Python versions credited in its notice. MIT licence.",
+        uses=["Estimate the covariance matrix of hundreds of stocks for minimum-variance portfolios",
+              "Stabilise covariance estimates when the number of assets is close to the number of periods"],
+        needs="MATLAB (R and Python versions also available)"),
+    zh=dict(
+        what="大型协方差矩阵收缩估计的原作者代码。线性收缩可选五种目标（cov1Para、cov2Para、covCor 常相关、covDiag、covMarket 单因子），非线性收缩有 LIS、QIS、GIS。仓库中为 MATLAB 版，版权说明中另注明有 R 和 Python 版本。MIT 许可。",
+        uses=["为最小方差组合估计数百只股票的协方差矩阵",
+              "资产数量接近样本期数时稳定协方差估计"],
+        needs="MATLAB（另有 R 和 Python 版本）"))
+
+add(id="quantlib", group="options", name="QuantLib",
+    author="QuantLib developers",
+    url="https://www.quantlib.org/", lang=["Python", "R"],
+    en=dict(
+        what="Free, open-source C++ library for quantitative finance (modified BSD licence) with bindings for Python, R, C# and Java: pricing engines for options and other derivatives, yield-curve construction, day-count and calendar conventions, interest-rate and volatility models.",
+        uses=["Price options and compute Greeks or implied volatilities with standard models",
+              "Build discount curves with correct market conventions for bond or swap valuation"],
+        needs="Python (pip install QuantLib), R or C++"),
+    zh=dict(
+        what="免费开源的 C++ 量化金融库（修改版 BSD 许可），有 Python、R、C#、Java 接口：期权等衍生品定价引擎、收益率曲线构建、计息天数和交易日历惯例、利率与波动率模型。",
+        uses=["用标准模型给期权定价，计算希腊字母或隐含波动率",
+              "按正确的市场惯例构建贴现曲线，为债券或互换估值"],
+        needs="Python（pip install QuantLib）、R 或 C++"))
+
+add(id="qmoms", group="options", name="qmoms: option-implied moments (Python)",
+    author="Grigory Vilkov",
+    url="https://github.com/vilkovgr/qmoms", lang=["Python"],
+    en=dict(
+        what="Python package that computes option-implied moments and measures from implied volatility surfaces: model-free implied variance (BKM and Britten-Jones-Neuberger), implied skewness and kurtosis, corridor VIX, up and down semivariances, tail loss and tail jump measures, tail slopes, and generalized lower bounds on expected returns. Cites Bakshi-Kapadia-Madan (2003), Martin (2017) and related papers.",
+        uses=["Build firm-level implied variance and skewness from OptionMetrics-style surfaces",
+              "Compute VIX-style or lower-bound expected return measures for a cross-section of stocks"],
+        needs="Python (pip install qmoms); implied volatility surface data (e.g. OptionMetrics via WRDS)"),
+    zh=dict(
+        what="从隐含波动率曲面计算期权隐含矩和相关指标的 Python 包：无模型隐含方差（BKM 与 Britten-Jones-Neuberger）、隐含偏度和峰度、走廊 VIX、上/下半方差、尾部损失和尾部跳跃指标、尾部斜率，以及预期收益的广义下界。引用 Bakshi-Kapadia-Madan (2003)、Martin (2017) 等文献。",
+        uses=["用 OptionMetrics 类曲面数据构造个股隐含方差和偏度",
+              "为一批股票计算 VIX 类指标或预期收益下界"],
+        needs="Python（pip install qmoms）；隐含波动率曲面数据（如 WRDS 上的 OptionMetrics）"))
+
+add(id="gow_era", group="corp", name="Empirical Research in Accounting: Tools and Methods (R and Python)",
+    author="Ian D. Gow and Tongqing Ding (Python edition with Martien Lubberink)",
+    url="https://iangow.github.io/far_book/", lang=["R", "Python"],
+    en=dict(
+        what="Free online book (CRC Press 2024) with code for empirical accounting and corporate finance research: describing data, regression and causal inference basics, linking databases, financial statements, event studies, post-earnings-announcement drift, accruals and earnings management, natural experiments, IV, panel data, regression discontinuity, matching and prediction; appendices on SQL, PostgreSQL and parquet data repositories. R edition plus a Python (Polars) edition.",
+        uses=["Learn how to link CRSP, Compustat and other databases correctly",
+              "Replicate classic capital-markets studies (Ball and Brown, Beaver) as exercises",
+              "Course material for a PhD empirical accounting or corporate finance class"],
+        needs="R or Python; WRDS for many chapters"),
+    zh=dict(
+        what="免费在线书（CRC Press 2024），附实证会计与公司金融研究代码：描述数据、回归与因果推断基础、数据库链接、财务报表、事件研究、盈余公告后漂移、应计与盈余管理、自然实验、工具变量、面板数据、断点回归、匹配和预测；附录讲 SQL、PostgreSQL 和 parquet 数据仓库。有 R 版和 Python（Polars）版。",
+        uses=["学习如何正确链接 CRSP、Compustat 等数据库",
+              "把经典资本市场研究（Ball 和 Brown、Beaver）当练习复现",
+              "博士实证会计或公司金融课程教材"],
+        needs="R 或 Python；许多章节需要 WRDS"),
+    teach=True)
+
+add(id="eventstudy2", group="corp", name="eventstudy2 (Stata)",
+    author="Thomas Kaspereit",
+    url="https://ideas.repec.org/c/boc/bocode/s458086.html", lang=["Stata"],
+    en=dict(
+        what="Stata module for event studies with the models common in finance (raw returns, market model, multi-factor models, buy-and-hold abnormal returns), freely chosen estimation and event windows, cumulative and average abnormal returns over up to 10 windows, and a range of test statistics.",
+        uses=["Measure the stock price reaction to announcements (M&A, earnings, regulation)",
+              "Report parametric and nonparametric significance tests for CARs"],
+        needs="Stata (ssc install eventstudy2); your own return data"),
+    zh=dict(
+        what="做事件研究的 Stata 模块：支持金融文献常用模型（原始收益、市场模型、多因子模型、买入持有异常收益），估计窗口和事件窗口可自由设定，可计算最多 10 个窗口的累计和平均异常收益，并提供多种检验统计量。",
+        uses=["衡量公告（并购、盈余、监管）引起的股价反应",
+              "报告 CAR 的参数和非参数显著性检验"],
+        needs="Stata（ssc install eventstudy2）；自备收益率数据"))
+
+add(id="edgartools", group="text", name="EdgarTools (Python)",
+    author="Dwight Gunning and contributors",
+    url="https://github.com/dgunning/edgartools", lang=["Python"],
+    en=dict(
+        what="MIT-licensed Python library for SEC EDGAR: typed objects for 20+ filing types (10-K, 10-Q, 8-K, proxy, S-1) with section extraction and text conversion, standardized XBRL financial statements and Company Facts, Form 4 insider trades, 13F holdings and full-text search. EDGAR requires you to set an identity (name and email) once.",
+        uses=["Pull 10-K sections (risk factors, MD&A) for text analysis",
+              "Get XBRL income statement and balance sheet items for firms without Compustat",
+              "Build insider-trading or 13F holding panels"],
+        needs="Python (pip install edgartools); free"),
+    zh=dict(
+        what="MIT 许可的 SEC EDGAR Python 库：为 20 多种文件（10-K、10-Q、8-K、委托书、S-1）提供结构化对象，可提取章节并转文本；标准化的 XBRL 财务报表和 Company Facts；Form 4 内部人交易；13F 持仓；全文检索。按 EDGAR 要求需先设置一次身份（姓名和邮箱）。",
+        uses=["提取 10-K 章节（风险因素、MD&A）做文本分析",
+              "没有 Compustat 时获取 XBRL 利润表和资产负债表项目",
+              "构建内部人交易或 13F 持仓面板"],
+        needs="Python（pip install edgartools）；免费"),
+    data=["edgar", "sec13f"])
+
+add(id="akshare_code", group="china", name="AKShare (Python)",
+    author="AKFamily (open-source project)",
+    url="https://github.com/akfamily/akshare", lang=["Python"],
+    en=dict(
+        what="MIT-licensed Python library with functions that download Chinese and other market data from public sources: A-share daily prices, indices, funds, ETFs, convertible bonds, futures from Chinese exchanges, US stocks and economic data. Function names change between versions (e.g. stock_zh_a_hist became stock_zh_a_hist_em), so pin the version you use.",
+        uses=["Download A-share prices and fund data without a CSMAR or Wind licence",
+              "Keep a replicable script that rebuilds a China sample"],
+        needs="Python 3.11+ (pip install akshare)"),
+    zh=dict(
+        what="MIT 许可的 Python 库，提供从公开来源下载中国及其他市场数据的函数：A 股日线行情、指数、基金、ETF、可转债、国内交易所期货、美股以及经济数据。函数名会随版本变化（如 stock_zh_a_hist 改名为 stock_zh_a_hist_em），请固定所用版本。",
+        uses=["没有 CSMAR 或 Wind 授权时下载 A 股行情和基金数据",
+              "保存可复现的脚本，用来重建中国样本"],
+        needs="Python 3.11+（pip install akshare）"),
+    data=["akshare"])
+
+add(id="china_chars", group="china", name="China A-share characteristics and sorted portfolios",
+    author="Xin He and coauthors",
+    url="https://github.com/Quantactix/ChinaAShareEquityCharacteristics", lang=["Python"],
+    en=dict(
+        what="Python code that computes about 100 stock characteristics and a return-characteristics panel for China A-shares from CSMAR tables (main.py builds characteristics, make_panel.py the panel), and makes univariate and bivariate sorted portfolios. A companion repository (China-A-Sort) produces value- and equal-weighted sorted portfolios and long-short factors. Raw data are not shared.",
+        uses=["Build an A-share characteristics panel for anomaly or machine-learning studies",
+              "Construct sorted portfolios and long-short factors for China"],
+        needs="Python; CSMAR (or other A-share data) as input"),
+    zh=dict(
+        what="用 CSMAR 数据表为中国 A 股计算约 100 个股票特征和收益-特征面板的 Python 代码（main.py 计算特征，make_panel.py 生成面板），并做单变量和双变量排序组合。配套仓库 China-A-Sort 生成价值加权和等权排序组合及多空因子。仓库不提供原始数据。",
+        uses=["为异象或机器学习研究构建 A 股特征面板",
+              "构造中国市场的排序组合和多空因子"],
+        needs="Python；输入数据需 CSMAR（或其他 A 股数据）"),
+    more=[["China-A-Sort: sorted portfolios and factors (GitHub)", "China-A-Sort：排序组合与因子（GitHub）", "https://github.com/mlfina/China-A-Sort"],
+          ["US version: EquityCharacteristics", "美股版本：EquityCharacteristics", "https://feng-cityuhk.github.io/EquityCharacteristics/"]])
+
+add(id="spreg", group="spatial", name="spreg (PySAL, Python)",
+    author="PySAL developers",
+    url="https://pysal.org/spreg/", lang=["Python"],
+    en=dict(
+        what="Python package in the PySAL family for simultaneous autoregressive spatial regression: OLS, 2SLS and SLX with spatial diagnostics; spatial lag and spatial error models by ML, IV or GMM; regimes models; spatial SUR; spatial panel models (pooled, fixed and random effects); specification tests and specification search.",
+        uses=["Spatial spillovers across regions, counties or bank branches in Python",
+              "Test whether OLS residuals are spatially correlated before choosing a model"],
+        needs="Python (pip install spreg)"),
+    zh=dict(
+        what="PySAL 系列中做联立自回归空间回归的 Python 包：带空间诊断的 OLS、2SLS 和 SLX；用 ML、IV 或 GMM 估计的空间滞后和空间误差模型；区制模型；空间 SUR；空间面板模型（混合、固定效应、随机效应）；设定检验和设定搜索。",
+        uses=["在 Python 中研究地区、县或银行网点之间的空间溢出",
+              "选模型前先检验 OLS 残差是否存在空间相关"],
+        needs="Python（pip install spreg）"))
+
+
+
+# ---------------- "What do you want to do?" ----------------
+# Each task names 1-2 entries above and one short example. Python examples were run
+# on simulated data on 2026-12-14; Stata and R examples follow each package's help file.
+TASKS = []
+def task(**k):
+    TASKS.append(k)
+
+task(id="fmb", zh="跑 Fama-MacBeth 回归", en="Run Fama-MacBeth regressions", tools=["linearmodels", "asreg"],
+     ex=[["Python", """from linearmodels import FamaMacBeth
+# df: index = (permno, date); columns ret, beta, size, bm
+res = FamaMacBeth.from_formula("ret ~ 1 + beta + size + bm", data=df).fit(cov_type="kernel")  # Newey-West
+print(res)"""],
+         ["Stata", """xtset permno mdate
+asreg ret beta size bm, fmb newey(4)"""]])
+
+task(id="fe", zh="多组固定效应 + 聚类标准误", en="Fixed effects with clustered standard errors", tools=["reghdfe", "fixest"],
+     ex=[["Stata", """reghdfe y x1 x2, absorb(firm year) vce(cluster firm year)"""],
+         ["R", """library(fixest)
+feols(y ~ x1 + x2 | firm + year, data = df, cluster = ~firm + year)"""]])
+
+task(id="dk", zh="面板有截面相关：Driscoll-Kraay 标准误", en="Driscoll-Kraay standard errors (cross-sectional dependence)", tools=["xtscc", "fixest"],
+     ex=[["Stata", """xtset firm year
+xtscc y x1 x2, fe lag(3)"""],
+         ["R", """feols(y ~ x1 + x2 | firm, data = df, panel.id = ~firm + year, vcov = "DK")"""]])
+
+task(id="fewclust", zh="聚类数很少时的推断", en="Inference with few clusters", tools=["boottest", "pyfixest"],
+     ex=[["Stata", """regress y treat x1, cluster(state)
+boottest treat, reps(9999)"""]])
+
+task(id="iv", zh="工具变量回归 + 弱工具检验", en="IV regression with weak-instrument tests", tools=["ivreg2", "linearmodels"],
+     ex=[["Stata", """ivreg2 y x1 (x2 = z1 z2), cluster(firm) first"""],
+         ["Python", """from linearmodels import IV2SLS
+res = IV2SLS.from_formula("y ~ 1 + x1 + [x2 ~ z1 + z2]", df).fit(cov_type="clustered", clusters=df.firm)
+print(res.first_stage)"""]])
+
+task(id="tables", zh="把回归结果导出成论文表格", en="Export regression tables", tools=["estout", "fixest"],
+     ex=[["Stata", """eststo clear
+eststo: reghdfe y x1, absorb(firm year) vce(cluster firm)
+eststo: reghdfe y x1 x2, absorb(firm year) vce(cluster firm)
+esttab using table1.tex, se star(* 0.10 ** 0.05 *** 0.01) replace"""]])
+
+task(id="sorts", zh="组合排序与多空组合", en="Portfolio sorts and long-short returns", tools=["tidyfinance", "assaying"],
+     ex=[["Python", """import numpy as np, pandas as pd
+# df: one row per stock-month; signal known at t, ret_fwd = return in t+1, me_lag = market cap at t
+df["decile"] = df.groupby("date")["signal"].transform(lambda s: pd.qcut(s, 10, labels=False) + 1)
+vw = df.groupby(["date", "decile"]).apply(lambda g: np.average(g["ret_fwd"], weights=g["me_lag"])).unstack()
+long_short = vw[10] - vw[1]"""]])
+
+task(id="rollbeta", zh="滚动窗口估计 beta", en="Rolling-window betas", tools=["asreg", "tidyfinance"],
+     ex=[["Stata", """bys permno: asreg exret mktrf, window(mdate 60) min(36)"""]])
+
+task(id="factortest", zh="检验因子模型（GRS / GMM）", en="Test a factor model (GRS-type / GMM)", tools=["linearmodels"],
+     ex=[["Python", """from linearmodels.asset_pricing import TradedFactorModel
+# portfolios: T x N excess returns; factors: T x K traded factors (e.g. Mkt-RF, SMB, HML)
+res = TradedFactorModel(portfolios, factors).fit()
+print(res.alphas, res.j_statistic)  # J test that all alphas are zero"""]])
+
+task(id="anomaly", zh="检验一个新的收益预测信号", en="Test a new return predictor", tools=["assaying", "osap_code"])
+
+task(id="event", zh="事件研究（CAR）", en="Event study (CARs)", tools=["eventstudy2", "gow_era"],
+     ex=[["Python", """import numpy as np
+# est: days -250..-30 before the event; win: days -1..+1 (columns ret, mkt)
+slope, intercept = np.polyfit(est["mkt"], est["ret"], 1)    # market model
+ar = win["ret"] - (intercept + slope * win["mkt"])          # abnormal returns
+car = ar.sum()"""]])
+
+task(id="did", zh="交错双重差分 / 事件研究图", en="Staggered difference-in-differences", tools=["did_cs", "did_naqvi"],
+     ex=[["R", """library(did)
+# first_treat = year a firm is first treated, 0 if never treated
+out <- att_gt(yname = "y", tname = "year", idname = "firm_id", gname = "first_treat", data = df)
+es <- aggte(out, type = "dynamic")
+ggdid(es)"""]])
+
+task(id="rd", zh="断点回归", en="Regression discontinuity", tools=["rdpackages"],
+     ex=[["Stata", """rdrobust y x, c(0)
+rddensity x, c(0)
+rdplot y x, c(0)"""],
+         ["Python", """from rdrobust import rdrobust
+print(rdrobust(y=df["y"], x=df["x"], c=0))"""]])
+
+task(id="binscatter", zh="分箱散点图并检验形状", en="Binscatter with valid inference", tools=["binsreg"],
+     ex=[["Stata", """binsreg y x w1 w2
+binstest y x w1 w2, testmodelpoly(1)"""]])
+
+task(id="mtest", zh="多重检验校正", en="Correct for multiple testing", tools=["rwolf"],
+     ex=[["Stata", """rwolf y1 y2 y3 y4, indepvar(treat) controls(x1 x2) reps(1000) seed(1)"""]])
+
+task(id="dml", zh="高维控制变量下估计处理效应", en="Treatment effect with many controls (double ML)", tools=["doubleml"],
+     ex=[["Python", """import doubleml as dml
+from sklearn.ensemble import RandomForestRegressor
+data = dml.DoubleMLData(df, y_col="y", d_cols="d", x_cols=controls)
+plr = dml.DoubleMLPLR(data, ml_l=RandomForestRegressor(), ml_m=RandomForestRegressor())
+print(plr.fit().summary)"""]])
+
+task(id="garch", zh="估计 GARCH、预测波动率", en="Fit GARCH and forecast volatility", tools=["arch", "rugarch"],
+     ex=[["Python", """from arch import arch_model
+res = arch_model(100 * r, vol="GARCH", p=1, q=1, dist="t").fit(disp="off")  # r: daily returns
+print(res.summary())
+print(res.forecast(horizon=5).variance.iloc[-1])"""],
+         ["R", """library(rugarch)
+spec <- ugarchspec(variance.model = list(model = "sGARCH", garchOrder = c(1, 1)), distribution.model = "std")
+fit <- ugarchfit(spec, data = r)
+ugarchforecast(fit, n.ahead = 5)"""]])
+
+task(id="rv", zh="用高频数据算已实现波动率", en="Realized volatility from intraday data", tools=["highfrequency"],
+     ex=[["R", """library(highfrequency)
+# daily realized variance from 5-minute returns (sampleTData ships with the package)
+rv <- rRVar(sampleTData[, list(DT, PRICE)], alignBy = "minutes", alignPeriod = 5, makeReturns = TRUE)"""]])
+
+task(id="spread", zh="用 TAQ 算价差和流动性", en="Spreads and liquidity from TAQ", tools=["holden_taq", "highfrequency"])
+
+task(id="cov", zh="大规模协方差矩阵估计", en="Estimate a large covariance matrix", tools=["covshrink"],
+     ex=[["MATLAB", """% Y: T x N matrix of returns (rows = dates)
+Sigma_lin = covCor(Y);   % linear shrinkage to constant correlation
+Sigma_nl  = QIS(Y);      % nonlinear (quadratic-inverse) shrinkage"""]])
+
+task(id="option", zh="期权定价与隐含波动率", en="Price options and get implied volatility", tools=["quantlib", "qmoms"],
+     ex=[["Python", """import QuantLib as ql
+today = ql.Date(15, 1, 2026); ql.Settings.instance().evaluationDate = today
+dc = ql.Actual365Fixed()
+opt = ql.EuropeanOption(ql.PlainVanillaPayoff(ql.Option.Call, 100), ql.EuropeanExercise(ql.Date(15, 7, 2026)))
+spot = ql.QuoteHandle(ql.SimpleQuote(100))
+rf = ql.YieldTermStructureHandle(ql.FlatForward(today, 0.04, dc))
+div = ql.YieldTermStructureHandle(ql.FlatForward(today, 0.01, dc))
+vol = ql.BlackVolTermStructureHandle(ql.BlackConstantVol(today, ql.TARGET(), 0.20, dc))
+process = ql.BlackScholesMertonProcess(spot, div, rf, vol)
+opt.setPricingEngine(ql.AnalyticEuropeanEngine(process))
+print(opt.NPV(), opt.delta(), opt.impliedVolatility(7.0, process))"""]])
+
+task(id="bvar", zh="估计贝叶斯 VAR", en="Estimate a Bayesian VAR", tools=["bvar_r", "bear"],
+     ex=[["R", """library(BVAR)
+x <- fred_qd[, c("GDPC1", "CPIAUCSL", "FEDFUNDS")]
+x <- fred_transform(x, codes = c(4, 4, 1))   # logs for GDP and CPI, level for the rate
+run <- bvar(x, lags = 4)                     # hierarchical Minnesota prior
+plot(irf(run))"""]])
+
+task(id="lp", zh="局部投影 / 结构 VAR 脉冲响应", en="Impulse responses: local projections or SVAR", tools=["lpirfs", "vartoolbox"],
+     ex=[["R", """library(lpirfs)
+res <- lp_lin(endog_data = df, lags_endog_lin = 4, trend = 0, shock_type = 1, confint = 1.96, hor = 12)
+plot(res)"""]])
+
+task(id="dsge", zh="求解和估计 DSGE 模型", en="Solve and estimate a DSGE model", tools=["dynare", "quantecon"])
+
+task(id="text10k", zh="批量下载 10-K 并提取章节", en="Download 10-Ks and extract sections", tools=["edgartools", "edgarcrawler"],
+     ex=[["Python", """from edgar import Company, set_identity
+set_identity("Your Name your.email@university.edu")   # required by SEC
+tenk = Company("AAPL").get_filings(form="10-K").latest().obj()
+text = tenk.risk_factors                              # Item 1A"""]])
+
+task(id="china", zh="下载 A 股行情", en="Download China A-share prices", tools=["akshare_code", "china_chars"],
+     ex=[["Python", """import akshare as ak
+df = ak.stock_zh_a_hist_em(symbol="600519", period="daily", start_date="20200101", end_date="20241231", adjust="qfq")"""]])
+
+task(id="threshold", zh="门槛效应 / 结构突变", en="Threshold effects and structural breaks", tools=["bhansen"])
+
+task(id="spatial", zh="空间溢出（空间计量）", en="Spatial spillovers", tools=["spreg", "lesage"])
+
+
 def main():
     root = pathlib.Path(__file__).resolve().parent.parent
     data = json.loads((root / "public" / "data.json").read_text())
@@ -513,10 +953,16 @@ def main():
             assert e[k]["what"] and e[k]["uses"] and e[k]["needs"], (e["id"], k)
         bad = [d for d in e["data"] if d not in ids]
         assert not bad, (e["id"], bad)
-    out = {"updated": max(e["verified"] for e in E), "groups": GROUPS, "langs": LANGS, "entries": E}
+    tids = set()
+    for t in TASKS:
+        assert t["id"] not in tids, t["id"]; tids.add(t["id"])
+        assert t["tools"] and all(x in seen for x in t["tools"]), t["id"]
+        for lang, code in t.get("ex", []):
+            assert lang in LANGS, (t["id"], lang)
+    out = {"updated": max(e["verified"] for e in E), "groups": GROUPS, "langs": LANGS, "tasks": TASKS, "entries": E}
     p = root / "public" / "tools.json"
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
-    print(f"wrote {p} with {len(E)} entries")
+    print(f"wrote {p} with {len(E)} entries and {len(TASKS)} tasks")
 
 
 if __name__ == "__main__":
