@@ -119,7 +119,7 @@ table.cmp{min-width:640px;table-layout:fixed}table.cmp td,table.cmp thead th{fon
 {
 let D=null,CODE={},codeLang=localStorage.getItem("sfdh-codelang")||"py",R=null,RT=[],openR=null,db=null,isOwner=false,reports=[],recentCm=[],adminTok=localStorage.getItem("sfdh-admin")||"",prefs={watch:[],seen:""},openId=null,comments={},cmUnsub=null,approved=[],queue=[],decisions={},mySubs=[];
 let L=localStorage.getItem("sfdh-lang")||"en";
-const F={cat:"",country:"",tag:"",sort:"score",rt:"",yr:"",ry:""};
+const F={cat:"",country:"",tag:"",sort:"score",rt:"",yr:"",ry:"",tl:"",tg:""};let TOOLS=null;
 const YB=[["a",0,1900,"1900 年及以前","1900 or earlier"],["b",1901,1949,"1901–1949","1901–1949"],["c",1950,1979,"1950–1979","1950–1979"],["d",1980,1999,"1980–1999","1980–1999"],["e",2000,2009,"2000–2009","2000–2009"],["f",2010,2100,"2010 年及以后","2010 or later"],["x",-1,-1,"不定/截面","Varies / cross-section"]];
 const inYB=(e,k)=>{const b=YB.find(b=>b[0]===k);if(!b)return true;if(k==="x")return e.start==null;return e.start!=null&&e.start>=b[1]&&e.start<=b[2]};
 const ryear=r=>(r.date||"").slice(0,4);
@@ -133,7 +133,7 @@ const hl=(t,q)=>{if(!q||!Q||!Q.re)return esc(t);return String(t??"").split(Q.re)
 const U={
  tag:["免费、可靠的学术金融数据与报告索引 · 只收录链接，不转存数据","Free, reliable academic finance data and reports · links only, nothing rehosted"],
  q:["搜索数据集、作者、论文、变量（如 动量、PERMNO、EPU、日本国债、AI）","Search datasets, authors, papers, variables (e.g. momentum, PERMNO, EPU, JGB, AI)"],
- data:["数据","Data"],reports:["报告","Reports"],ai:["人工智能","AI"],starter:["入门路径","Starter paths"],factors:["因子对比","Factor comparison"],vars:["按变量反查","Variable lookup"],journals:["期刊复制包","Replication packages"],more:["更多","More"],
+ data:["数据","Data"],reports:["报告","Reports"],ai:["人工智能","AI"],starter:["入门路径","Starter paths"],factors:["因子对比","Factor comparison"],vars:["按变量反查","Variable lookup"],journals:["期刊复制包","Replication packages"],more:["更多","More"],tools:["免费代码","Free code"],
  compare:["数据集对比","Compare datasets"],pit:["数据陷阱","Pitfalls"],freealt:["免费替代","Free alternatives"],deadlines:["会议截止日期","Conference deadlines"],submit:["提交数据","Submit data"],queue:["审核队列","Moderation queue"],watch:["我的关注","My watchlist"],changes:["更新日志","Changelog"],news:["邮件订阅","Newsletter"],about:["关于与免责","About & disclaimer"],
  topics:["研究主题","Topics"],browse:["浏览","Browse"],all:["全部","All"],country:["国家/市场","Country/market"],sort:["排序","Sort"],tagf:["标签","Tag"],
  sScore:["影响力与可用性","Influence & usability"],sName:["名称","Name"],sNew:["最新收录","Newest"],
@@ -232,7 +232,7 @@ function qnote(){
 }
 const strHit=s=>{if(!Q)return true;const f=fld([s]);return Q.toks.every(k=>k.alts.some(a=>hitIn(f,a)))};
 // ---- Filters and search in the address, so a result list can be shared: #data?q=momentum&country=US
-const SKEYS={data:["q","cat","country","tag","yr","sort"],reports:["q","rt","ry","country","sort"],vars:["q"],compare:["ids"]};
+const SKEYS={data:["q","cat","country","tag","yr","sort"],reports:["q","rt","ry","country","sort"],vars:["q"],tools:["q","tl","tg"],compare:["ids"]};
 function hparts(){const h=location.hash.slice(1),i=h.indexOf("?");return {v:i<0?h:h.slice(0,i),p:new URLSearchParams(i<0?"":h.slice(i+1))}}
 function applyHash(){
  const {v,p}=hparts(),ks=SKEYS[v||"data"];if(!ks||![...p.keys()].length)return;
@@ -306,10 +306,10 @@ const fwrap=(h,n)=>`<details class="fbox" ${(FOPEN??(matchMedia("(min-width:761p
 // The page first loads app/list.json (what the list and filters need), draws it, then fetches
 // app/detail.json and reports.json. Both are built from data.json by scripts/build_app_data.py;
 // if they are missing the page falls back to data.json.
-const APPV=/*APPV*/"0b3be3be13"/*APPV*/;
+const APPV=/*APPV*/"b8a1b86b38"/*APPV*/;
 let DET=false,detP=null,repP=null,RFAIL=false;
 fetch("app/list.json?v="+APPV).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch("data.json").then(r=>r.json()).then(j=>{DET=true;return j}))
- .then(j=>{D=j;CMP=CMP.filter(byId);applyHash();deepOpen();applyLang();deepScroll();loadDetail();loadReports();loadCode();initDb()})
+ .then(j=>{D=j;CMP=CMP.filter(byId);applyHash();deepOpen();applyLang();deepScroll();loadDetail();loadReports();loadCode();loadTools();initDb()})
  .catch(()=>{$("#main").innerHTML='<p class="empty">Failed to load the catalogue. Please reload.</p>'});
 function loadDetail(){
  if(DET)return Promise.resolve();
@@ -321,6 +321,10 @@ function loadDetail(){
 }
 function loadCode(){
  return fetch("code.json").then(r=>r.ok?r.json():{}).catch(()=>({})).then(c=>{CODE=c||{};if(openId&&CODE[openId])route()});
+}
+// Curated free research code (the "Free code" tab). Built by scripts/tools.py.
+function loadTools(){
+ return fetch("tools.json").then(r=>r.ok?r.json():null).catch(()=>null).then(t=>{TOOLS=t&&t.entries?t:{entries:[],groups:[],langs:[],fail:true};if(view()==="tools"||openId)route()});
 }
 function loadReports(){
  return repP=repP||fetch("reports.json").then(r=>r.ok?r.json():null).catch(()=>null).then(r=>{
@@ -346,7 +350,7 @@ function view(){const h=hparts().v;return h.startsWith("d/")?"data":(h||"data")}
 function deepId(){const m=location.hash.match(/^#d\/([A-Za-z0-9_.-]+)$/);return m&&D&&D.entries.some(e=>e.id===m[1])?m[1]:null}
 function deepOpen(){const id=deepId();if(!id)return false;$("#q").value="";F.cat=F.country=F.tag=F.yr="";F.sort="score";openId=id;return true}
 function deepScroll(){if(!deepId())return;const r=document.getElementById("r-"+openId);r&&r.scrollIntoView({block:"start"})}
-const TABS=["data","reports","ai","starter","factors","vars","journals","pit","freealt","deadlines","submit","watch","changes","news","about"];
+const TABS=["data","reports","ai","tools","starter","factors","vars","journals","pit","freealt","deadlines","submit","watch","changes","news","about"];
 function tabs(){
  const v=view().split("/")[0],t=TABS.slice();if(CMP.length)t.splice(t.indexOf("factors")+1,0,"compare");if(isOwner)t.push("queue");
  const lab=k=>esc(u(k))+(k==="queue"&&pending().length?` (${pending().length})`:"")+(k==="compare"?` (${CMP.length})`:""),hr=k=>"#"+(k==="compare"?"compare?ids="+CMP.join(","):k),main=["data","reports","ai"];
@@ -377,7 +381,7 @@ function route(){
  if(!D)return;tabs();const v=view(),q=$("#q").value.trim(),w=$("#wrap");setQ(q);
  const full=v!=="data"&&v!=="reports";w.classList.toggle("full",full&&!(v==="reports"&&!R));
  if(v==="data")nav(allEntries());if(v==="reports"&&R)rnav();
- const map={compare:renderCompare,reports:renderReports,ai:renderAI,starter:renderStarter,factors:renderFactors,vars:renderVars,journals:renderJournals,pit:renderPits,freealt:renderFreeAlt,deadlines:renderDeadlines,submit:renderSubmit,queue:renderQueue,watch:renderWatch,changes:renderChanges,news:renderNews,about:renderAbout};
+ const map={compare:renderCompare,reports:renderReports,ai:renderAI,tools:renderTools,starter:renderStarter,factors:renderFactors,vars:renderVars,journals:renderJournals,pit:renderPits,freealt:renderFreeAlt,deadlines:renderDeadlines,submit:renderSubmit,queue:renderQueue,watch:renderWatch,changes:renderChanges,news:renderNews,about:renderAbout};
  if(map[v])map[v](q);else renderData(q);
  syncHash();
 }
@@ -423,6 +427,7 @@ function card(e){
  ${e.pit&&e.pit.length?Fd(T("注意陷阱","Pitfalls"),e.pit.map(p=>`<a href="#pit">${esc(pitName(p))}</a>`).join(", ")):""}
  ${e.freealt?Fd(T("可替代","Free alternative to"),esc(P(e.freealt))):""}
  ${Fd(T("相关变量","Related variables"),e.vars.map(v=>`<button class="chip" data-var="${esc(P(v))}">${esc(P(v))}</button>`).join(""))}
+ ${(()=>{const ts=TOOLS?TOOLS.entries.filter(t=>(t.data||[]).includes(e.id)):[];return ts.length?Fd(T("相关免费代码","Free code for it"),ts.map(t=>`<a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(t.name)}</a> <small>· ${esc(t.lang.join(", "))}</small>`).join("<br>")):""})()}
  ${rel.length?Fd(T("使用该数据的报告","Reports using it"),rel.map(r=>`<a href="#reports" data-rgoto="${esc(r.id)}">${esc(zh()?r.zh.name:r.en.name)}</a> <small>· ${esc(r.prov)} ${esc(r.date)}</small>`).join("<br>")):""}
  ${CODE[e.id]?Fd(T("下载与清洗代码","Download and clean code"),codeHtml(e.id)):e.snip?Fd(T("读取代码","Loading code"),`<pre>${esc(e.snip)}</pre>`):""}
  </dl>${DET?"":`<p class="meta">${esc(T("正在加载详细信息…","Loading details…"))}</p>`}
@@ -508,6 +513,24 @@ function renderPits(){
  $("#main").innerHTML=`<h2>${esc(u("pit"))}</h2><div class="note">${esc(T("条目上的陷阱标签说明使用该数据时最常见的偏差。","Pitfall tags on entries mark the most common biases when using the data."))}</div>`+
  D.pits.map(p=>{const es=D.entries.filter(e=>(e.pit||[]).includes(p[0]));return `<h4>${esc(zh()?p[1]:p[2])}</h4><p>${esc(zh()?p[3]:p[4])}</p><p><small>${esc(T("相关条目：","Entries: "))}</small>${es.map(e=>`<a href="#data" data-goto="${e.id}">${esc(nm(e))}</a>`).join(" · ")}</p>`}).join("");
 }
+function renderTools(q){
+ const h2=`<h2>${esc(u("tools"))}</h2>`;
+ if(!TOOLS||TOOLS.fail){$("#main").innerHTML=h2+`<p class="empty">${esc(TOOLS?T("代码列表加载失败。","Could not load the code list."):T("正在加载…","Loading…"))}</p>`;return}
+ setQ(q);const o=(v,t,s)=>`<option value="${esc(v)}" ${s===v?"selected":""}>${esc(t)}</option>`,gn=g=>{const x=TOOLS.groups.find(y=>y[0]===g);return x?(zh()?x[1]:x[2]):g};
+ const txt=t=>{const x=zh()?t.zh:t.en;return [t.name,t.author,t.lang.join(" "),x.what,x.uses.join(" "),x.needs,t.zh.what,t.en.what,gn(t.group)].join(" ")};
+ const l=TOOLS.entries.filter(t=>(!F.tl||t.lang.includes(F.tl))&&(!F.tg||t.group===F.tg)&&(!q||strHit(txt(t))));
+ const Fd=(k,v)=>v?`<dt>${esc(k)}</dt><dd>${v}</dd>`:"";
+ const card=t=>{const x=zh()?t.zh:t.en,ds=(t.data||[]).map(byId).filter(Boolean);
+  return `<div class="row" id="t-${esc(t.id)}" style="padding:10px 4px 4px"><div><a class="nm" href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener"><b>${hl(t.name,q)}</b></a>${t.lang.map(g=>`<span class="b">${esc(g)}</span>`).join("")}${t.teach?`<span class="b">${esc(T("教学","Teaching"))}</span>`:""}</div><p class="meta" style="margin:2px 0 6px">${hl(t.author,q)}</p>
+  <div class="card"><dl>${Fd(T("内容","What it does"),hl(x.what,q))}${Fd(T("研究中怎么用","Research uses"),li(x.uses))}${Fd(T("需要","Needs"),esc(x.needs))}
+  ${Fd(T("相关数据","Related data"),ds.map(e=>`<a href="#data" data-goto="${esc(e.id)}">${esc(nm(e))}</a>`).join(" · "))}
+  ${Fd(T("更多链接","More links"),(t.more||[]).map(m=>`<a href="${esc(safeUrl(m[2]))}" target="_blank" rel="noopener">${esc(zh()?m[1]:m[0])}</a>`).join("<br>"))}
+  ${Fd(T("链接","Link"),`<a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(t.url)}</a> <small>· ${esc(T("链接已核实","Link verified"))} ${esc(t.verified)}</small>`)}</dl></div></div>`};
+ const flt=fwrap(`<div class="flt"><label>${esc(T("语言","Language"))} <select data-sel="tl">${o("",u("all"),F.tl)}${TOOLS.langs.filter(g=>TOOLS.entries.some(t=>t.lang.includes(g))).map(g=>o(g,g,F.tl)).join("")}</select></label><label>${esc(T("方向","Area"))} <select data-sel="tg">${o("",u("all"),F.tg)}${TOOLS.groups.map(g=>o(g[0],zh()?g[1]:g[2],F.tg)).join("")}</select></label></div>`,[F.tl,F.tg].filter(Boolean).length);
+ $("#main").innerHTML=h2+`<div class="note">${esc(T("精选的免费、通用研究代码：工具箱、软件包和整理好的代码页，换成自己的数据就能用。只收通用性强的代码，单篇论文的复现包请到“期刊复制包”里找。每条都写明能做什么、用什么语言、需要什么数据或软件；部分代码本身免费，但要配合 WRDS 等订阅数据运行，已在“需要”里注明。","Selected free, general-purpose research code: toolboxes, packages and curated code pages you can adapt to your own data. Only broadly reusable code is listed; for single-paper replication packages see Replication packages. Each entry says what it does, which language it uses and what data or software it needs; some code is free but runs on subscription data such as WRDS, as noted under Needs."))}</div>`+flt+
+  `<p class="meta">${l.length} ${esc(T("个代码来源","code sources"))}${q?` · “${esc(q)}”`:""}</p>`+
+  (l.length?TOOLS.groups.map(g=>{const xs=l.filter(t=>t.group===g[0]);return xs.length?`<h4>${esc(zh()?g[1]:g[2])} (${xs.length})</h4>`+xs.map(card).join(""):""}).join(""):`<p class="empty">${esc(T("没有匹配的代码。","No matching code."))}</p>`);
+}
 function renderFreeAlt(){
  const es=D.entries.filter(e=>e.freealt);
  $("#main").innerHTML=`<h2>${esc(u("freealt"))}</h2><div class="note">${esc(T("没有 WRDS 或 Wind 时可以先用的免费数据。免费替代通常只覆盖付费库的一部分，论文中应说明差异。","Free data to start with when you lack WRDS or Wind. Free alternatives usually cover only part of the paid source; note the difference in your paper."))}</div><div class="scroll"><table class="stack"><thead><tr><th>${esc(T("付费来源","Paid source"))}</th><th>${esc(T("免费替代","Free alternative"))}</th></tr></thead><tbody>`+
@@ -543,7 +566,7 @@ function renderAbout(){
  <h4>${esc(T("给 AI 工具和程序读取","For AI tools and scripts"))}</h4><p>${esc(T("整个目录可以直接被 AI 助手和程序读取，无需注册，允许跨域访问：","The whole catalogue can be read directly by AI assistants and scripts, with no key and open CORS:"))}</p>
  <ul><li><a href="/llms.txt" target="_blank">/llms.txt</a> · ${esc(T("网站简介和全部条目链接（英文纯文本）","site summary and links to every entry (English plain text)"))}</li>
  <li><a href="/llms-full.txt" target="_blank">/llms-full.txt</a> · ${esc(T("全部数据和报告条目的完整说明（英文纯文本）","full descriptions of every dataset and report (English plain text)"))}</li>
- <li><a href="/data.json" target="_blank">/data.json</a> · <a href="/reports.json" target="_blank">/reports.json</a> · ${esc(T("数据和报告目录（中英双语 JSON，字段说明见 llms.txt）","dataset and report catalogues (bilingual JSON; fields described in llms.txt)"))}</li>
+ <li><a href="/data.json" target="_blank">/data.json</a> · <a href="/reports.json" target="_blank">/reports.json</a> · <a href="/tools.json" target="_blank">/tools.json</a> · ${esc(T("数据和报告目录（中英双语 JSON，字段说明见 llms.txt）","dataset and report catalogues (bilingual JSON; fields described in llms.txt)"))}</li>
  <li>${esc(T("单个条目的链接：","Link to a single entry:"))} <code>${esc(location.origin)}/#d/&lt;id&gt;</code></li></ul>
  <p>${esc(T("AI 引用本站时，请同样使用上面的引用格式和 DOI。","AI tools citing this site should use the same citation and DOI as above."))}</p>`;
 }
@@ -670,7 +693,7 @@ document.addEventListener("toggle",ev=>{const d=ev.target;if(d.classList&&d.clas
 document.addEventListener("change",ev=>{const ts=ev.target.closest("select[data-tabsel]");if(ts){if(ts.value)location.hash=ts.value.slice(1);return}const a=ev.target.closest("select[data-cmpadd]");if(a){if(a.value&&CMP.length<3&&!CMP.includes(a.value)){CMP.push(a.value);saveCmp()}route();return}const s=ev.target.closest("select[data-sel]");if(s){F[s.dataset.sel]=s.value;route()}});
 // "/" jumps to the search box; Esc clears it
 document.addEventListener("keydown",ev=>{const q=$("#q");if(ev.key==="/"&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||"")&&!document.activeElement?.isContentEditable){ev.preventDefault();q.focus();q.select()}else if(ev.key==="Escape"&&document.activeElement===q&&q.value){q.value="";route()}});
-let tm;$("#q").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{const v=view();if(!["data","vars","reports","ai"].includes(v))location.hash="data";route()},150)});
+let tm;$("#q").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{const v=view();if(!["data","vars","reports","ai","tools"].includes(v))location.hash="data";route()},150)});
 window.addEventListener("hashchange",()=>{openId=null;openR=null;applyHash();const d=deepOpen();route();if(d){subComments(openId);deepScroll()}else window.scrollTo(0,0)});
 
 async function api(path,opt={}){

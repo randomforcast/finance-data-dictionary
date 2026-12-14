@@ -44,6 +44,7 @@ Plain static files, no key, no rate limit beyond normal hosting, CORS open (Acce
 
 - [data.json]({SITE}/data.json): all dataset entries. Per entry: `id`, `cat` (topic), `url` (original source), `prov` (provider), `papers` (source papers), `vars` (key variables, [zh, en] pairs), `countries` (ISO-like codes), `en` / `zh` objects with `name`, `what`, `files`, `uses`, `ids` (identifiers and merge notes), `ver` (version notes), `cov` (coverage), `freq`, `fmt`, `cite`; plus `pit` (pitfall codes), `freealt` (free alternative to a paid database), `teach`, `ai`, `score` (ranking), `verified` (date link last checked), `hand` (date hand-checked, or null). Top-level keys: `cats`, `countries`, `pits`, `factors`, `starter`, `journals`, `deadlines`, `changes`.
 - [reports.json]({SITE}/reports.json): all report entries. Per entry: `id`, `url`, `prov`, `date`, `countries`, `topics`, `en` / `zh` with `name`, `what`, `uses`; `datasets` cross-links to data.json ids.
+- [tools.json]({SITE}/tools.json): curated free research code (toolboxes and packages). Per entry: `id`, `group`, `name`, `author`, `url`, `lang`, `en` / `zh` with `what`, `uses`, `needs`; `data` cross-links to data.json ids; `verified`. Built by scripts/tools.py.
 - [llms-full.txt]({SITE}/llms-full.txt): every entry in English as plain text, for reading in one pass.
 - Archived release with DOI: https://doi.org/{DOI}
 
@@ -65,6 +66,7 @@ def llms_txt():
         out += [short_line(e) for e in g]
     out.append("\n\n## Optional\n")
     out.append(f"- [Research reports, 2022-2026]({SITE}/#reports): {len(reps)} free reports from central banks, international organisations, regulators and research institutes; full list in reports.json and llms-full.txt.")
+    out.append(f"- [Free research code]({SITE}/#tools): curated free toolboxes and packages (MATLAB, Python, R, Stata) for time series, volatility, panel regression, causal inference, asset pricing, text and spatial econometrics; full list in tools.json.")
     out.append(f"- [Factor comparison]({SITE}/#factors), [Starter paths]({SITE}/#starter), [Pitfalls]({SITE}/#pit), [Free alternatives to paid databases]({SITE}/#freealt), [Variable lookup]({SITE}/#vars), [Replication packages by journal]({SITE}/#journals)")
     return "\n".join(out) + "\n"
 
