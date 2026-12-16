@@ -24,6 +24,8 @@ SITE = "https://finance-data-dictionary.pages.dev"
 HOST = "finance-data-dictionary.pages.dev"
 KEY = "895c60dae08a28a2f2aba9aa36ba649b"
 ENDPOINT = "https://api.indexnow.org/indexnow"
+# Cloudflare refuses Python's default "Python-urllib" user agent, so send a named one.
+UA = {"User-Agent": "finance-data-dictionary-indexnow/1.0 (+https://finance-data-dictionary.pages.dev/)"}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 
@@ -53,14 +55,18 @@ def changed_urls(since):
     return sorted(urls)
 
 
-def wait_until_live(url, tries=30, pause=20):
+def wait_until_live(url, tries=20, pause=15):
     for _ in range(tries):
         try:
-            with urllib.request.urlopen(url, timeout=20) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
                 if r.status == 200 and r.read().decode().strip() == KEY:
+                    print("Key file is live.")
                     return True
-        except (urllib.error.URLError, TimeoutError):
-            pass
+                print(f"Key file: HTTP {r.status}, content does not match yet")
+        except urllib.error.HTTPError as e:
+            print(f"Key file: HTTP {e.code}")
+        except (urllib.error.URLError, TimeoutError) as e:
+            print(f"Key file: {e}")
         time.sleep(pause)
     return False
 
@@ -75,7 +81,7 @@ def submit(urls):
         }).encode()
         req = urllib.request.Request(
             ENDPOINT, data=body, method="POST",
-            headers={"Content-Type": "application/json; charset=utf-8"},
+            headers={"Content-Type": "application/json; charset=utf-8", **UA},
         )
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
