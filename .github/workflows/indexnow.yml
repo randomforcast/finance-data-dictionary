@@ -1,0 +1,35 @@
+# After each push to main that changes the site, tells Bing (and the other IndexNow engines)
+# which pages changed, so they are recrawled within hours instead of weeks.
+# The first run after the key file is added sends every URL in sitemap.xml.
+# Run it by hand from the Actions tab ("Run workflow") to resend everything.
+# A failed submission does not fail the job (no e-mail); the log says what happened.
+name: indexnow
+on:
+  push:
+    branches: [main]
+    paths: ["public/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Submit changed pages
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          KEYFILE=public/895c60dae08a28a2f2aba9aa36ba649b.txt
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] \
+             || [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] \
+             || ! git cat-file -e "$BEFORE" 2>/dev/null \
+             || ! git cat-file -e "$BEFORE:$KEYFILE" 2>/dev/null; then
+            python3 scripts/indexnow.py --all
+          else
+            python3 scripts/indexnow.py --since "$BEFORE"
+          fi
