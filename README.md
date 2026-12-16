@@ -29,6 +29,7 @@ After changing `data.json` or `reports.json`, run `python3 scripts/build_llms.py
 ## Hosting (Cloudflare Pages)
 - Build command: none. Build output directory: `public`.
 - Bindings: D1 database bound as `DB`. Tables are created automatically.
+- Search engines: Google Search Console and Bing Webmaster Tools (imported from Search Console) both read `sitemap.xml`. Keep `public/googlecd28ca0072d47f40.html` and `public/895c60dae08a28a2f2aba9aa36ba649b.txt` (the IndexNow key). After every push to `main` that changes `public/`, GitHub Actions (`.github/workflows/indexnow.yml`, `scripts/indexnow.py`) sends the changed page URLs to IndexNow, so Bing recrawls them within hours.
 - Secret `ADMIN_TOKEN`: the owner's admin password (12+ characters). Open `/#queue` on the site and enter it to review submissions.
 
 ## Community rules
