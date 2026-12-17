@@ -34,14 +34,40 @@ async function init(db) {
   ready = true;
 }
 
+// One rate-limit bucket per IPv4 address, and per /64 for IPv6: a single IPv6 connection
+// usually controls a whole /64, so counting each address separately would let one visitor
+// rotate addresses and skip the per-visitor limits.
+function ipKey(ip) {
+  if (!ip.includes(":")) return ip;
+  const [a, b = ""] = ip.split("::");
+  const head = a ? a.split(":") : [], tail = b ? b.split(":") : [];
+  const full = head.concat(Array(Math.max(0, 8 - head.length - tail.length)).fill("0"), tail);
+  return full.slice(0, 4).map(h => (h || "0").toLowerCase().replace(/^0+(?=.)/, "")).join(":") + "::/64";
+}
+
 async function ipHash(req, env) {
-  const ip = req.headers.get("cf-connecting-ip") || "";
+  const ip = ipKey(req.headers.get("cf-connecting-ip") || "");
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip + "|" + (env.ADMIN_TOKEN || "fd")));
   return [...new Uint8Array(d)].slice(0, 8).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
+// Site-wide daily caps, whatever the number of visitors: they bound how many rows anyone can
+// write to the database in a day, so a flood from many addresses cannot run up usage.
+// Once a cap is reached, further requests that day are refused with a read only, no write.
+const CAP = { submit: 50, comment: 300, broken: 300, adminfail: 100 };
+
+async function capped(db, kind) {
+  const day = new Date().toISOString().slice(0, 10);
+  const r = await db.prepare("SELECT n FROM hits WHERE ip='*' AND kind=? AND day=?").bind(kind, day).first();
+  return !!r && r.n >= CAP[kind];
+}
+
 async function allow(db, ip, kind, max) {
   const day = new Date().toISOString().slice(0, 10);
+  if (await capped(db, kind)) return false;
+  await db.prepare(
+    "INSERT INTO hits(ip,kind,day,n) VALUES('*',?,?,1) ON CONFLICT(ip,kind,day) DO UPDATE SET n=n+1"
+  ).bind(kind, day).run();
   const r = await db.prepare(
     "INSERT INTO hits(ip,kind,day,n) VALUES(?,?,?,1) ON CONFLICT(ip,kind,day) DO UPDATE SET n=n+1 RETURNING n"
   ).bind(ip, kind, day).first();
@@ -68,8 +94,23 @@ export async function onRequest({ request, env, params }) {
   const post = request.method === "POST";
   let body = {};
   if (post) {
+    // Read at most 20 kB, whether or not the sender states a length.
     if ((request.headers.get("content-length") | 0) > 20000) return J({ error: "bad" }, 413);
-    try { body = await request.json(); } catch { return J({ error: "bad" }, 400); }
+    let raw = "";
+    if (request.body) {
+      const reader = request.body.getReader(), dec = new TextDecoder();
+      let size = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > 20000) { await reader.cancel(); return J({ error: "bad" }, 413); }
+        raw += dec.decode(value, { stream: true });
+      }
+      raw += dec.decode();
+    }
+    try { body = JSON.parse(raw); } catch { return J({ error: "bad" }, 400); }
+    if (!body || typeof body !== "object" || Array.isArray(body)) return J({ error: "bad" }, 400);
   }
 
   // ---- public
@@ -81,9 +122,9 @@ export async function onRequest({ request, env, params }) {
   if (path === "status" && !post) {
     const ks = (url.searchParams.get("k") || "").split(",").filter(k => /^s[a-z0-9]{6,20}$/.test(k)).slice(0, 50);
     const s = {};
-    for (const k of ks) {
-      const r = await db.prepare("SELECT status FROM subs WHERE id=?").bind(k).first();
-      if (r && r.status !== "pending") s[k] = r.status;
+    if (ks.length) {
+      const { results } = await db.prepare(`SELECT id,status FROM subs WHERE id IN (${ks.map(() => "?").join(",")})`).bind(...ks).all();
+      for (const r of results) if (r.status !== "pending") s[r.id] = r.status;
     }
     return J({ s });
   }
@@ -128,10 +169,11 @@ export async function onRequest({ request, env, params }) {
 
   // ---- owner only
   if (path.startsWith("admin/")) {
-    // Brute-force guard: at most 10 wrong passwords per visitor per day.
+    // Brute-force guard: at most 10 wrong passwords per visitor per day, and 100 site-wide.
+    // If someone uses up the site-wide 100, sign-in pauses until the next day (UTC) for everyone, owner included.
     const ip = await ipHash(request, env), day = new Date().toISOString().slice(0, 10);
     const f = await db.prepare("SELECT n FROM hits WHERE ip=? AND kind='adminfail' AND day=?").bind(ip, day).first();
-    if (f && f.n >= 10) return J({ error: "rate" }, 429);
+    if ((f && f.n >= 10) || (await capped(db, "adminfail"))) return J({ error: "rate" }, 429);
     if (!isAdmin(request, env)) { await allow(db, ip, "adminfail", 10); return J({ error: "auth" }, 401); }
     const act = path.slice(6);
     if (act === "queue" && !post) {
